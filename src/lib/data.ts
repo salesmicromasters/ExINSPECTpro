@@ -107,6 +107,70 @@ export const visitorMonthlyChecks: ChecklistItem[] = [
     { id: 'access_card_audit', label: 'Audit long-term visitor access cards', type: 'boolean' },
 ];
 
+// General Admin - Pantry Checks
+export const pantryDailyChecks: ChecklistItem[] = [
+    { id: 'pantry_stock_levels', label: 'Verify pantry stock levels (tea, coffee, sugar, milk, snacks)', type: 'boolean' },
+    { id: 'pantry_expiry_dates', label: 'Check expiry dates of consumables', type: 'boolean' },
+    { id: 'pantry_clean_coffee_machine', label: 'Clean coffee vending machine tray and nozzle', type: 'boolean' },
+    { id: 'pantry_refill_water', label: 'Refill water dispensers and log quantity', type: 'text' },
+    { id: 'pantry_fridge_cleanliness', label: 'Inspect refrigerator cleanliness and temperature', type: 'boolean' },
+    { id: 'pantry_counters_hygiene', label: 'Confirm hygiene of pantry counters and sink', type: 'boolean' },
+    { id: 'pantry_submit_report', label: 'Submit pantry report with photos and comments', type: 'boolean' },
+];
+
+export const pantryWeeklyChecks: ChecklistItem[] = [
+    { id: 'pantry_deep_clean_appliances', label: 'Deep clean pantry appliances (microwave, fridge, vending machine)', type: 'boolean' },
+    { id: 'pantry_check_inventory', label: 'Check inventory against consumption logs', type: 'boolean' },
+    { id: 'pantry_inspect_pest_control', label: 'Inspect pest control status', type: 'boolean' },
+    { id: 'pantry_submit_weekly_audit', label: 'Submit weekly pantry audit', type: 'boolean' },
+];
+
+// General Admin - Mailroom Audits
+export const mailroomDailyChecks: ChecklistItem[] = [
+    { id: 'mailroom_clear_incoming', label: 'Clear incoming mail and courier packages', type: 'boolean' },
+    { id: 'mailroom_log_delivery', label: 'Log sender, recipient, and delivery time', type: 'boolean' },
+    { id: 'mailroom_verify_handover', label: 'Verify recipient handover and signature', type: 'boolean' },
+    { id: 'mailroom_check_cleanliness', label: 'Check mailroom cleanliness and organization', type: 'boolean' },
+    { id: 'mailroom_submit_report', label: 'Submit mailroom report', type: 'boolean' },
+];
+
+export const mailroomWeeklyChecks: ChecklistItem[] = [
+    { id: 'mailroom_audit_logbook', label: 'Audit courier logbook entries', type: 'boolean' },
+    { id: 'mailroom_verify_undelivered', label: 'Verify undelivered items and escalation status', type: 'boolean' },
+    { id: 'mailroom_inspect_equipment', label: 'Inspect mailroom equipment (scanner, weighing scale)', type: 'boolean' },
+    { id: 'mailroom_submit_audit_report', label: 'Submit mailroom audit report', type: 'boolean' },
+];
+
+// General Admin - Asset Tagging
+export const assetTaggingDailyChecks: ChecklistItem[] = [
+    { id: 'asset_tag_new', label: 'Tag new assets with QR/barcode labels', type: 'boolean' },
+    { id: 'asset_verify_details', label: 'Verify asset details in registry (type, location, owner)', type: 'boolean' },
+    { id: 'asset_check_condition', label: 'Check physical condition of tagged assets', type: 'boolean' },
+    { id: 'asset_submit_report', label: 'Submit asset tagging report', type: 'boolean' },
+];
+
+export const assetTaggingMonthlyChecks: ChecklistItem[] = [
+    { id: 'asset_conduct_verification', label: 'Conduct asset verification walkthrough', type: 'boolean' },
+    { id: 'asset_flag_missing', label: 'Flag missing or relocated assets', type: 'boolean' },
+    { id: 'asset_update_registry', label: 'Update asset registry with photos and remarks', type: 'boolean' },
+    { id: 'asset_submit_audit_report', label: 'Submit asset audit report', type: 'boolean' },
+];
+
+// General Admin - Admin Logs
+export const adminLogsDailyChecks: ChecklistItem[] = [
+    { id: 'admin_log_visitor_entries', label: 'Record visitor entries and exits', type: 'boolean' },
+    { id: 'admin_log_incidents', label: 'Log facility incidents or maintenance requests', type: 'boolean' },
+    { id: 'admin_update_handover_notes', label: 'Update shift handover notes', type: 'boolean' },
+    { id: 'admin_submit_daily_log', label: 'Submit daily admin log', type: 'boolean' },
+];
+
+export const adminLogsWeeklyChecks: ChecklistItem[] = [
+    { id: 'admin_review_logbook', label: 'Review logbook completeness and accuracy', type: 'boolean' },
+    { id: 'admin_verify_compliance', label: 'Verify checklist compliance across departments', type: 'boolean' },
+    { id: 'admin_submit_weekly_summary', label: 'Submit weekly admin summary', type: 'boolean' },
+];
+
+
 // Housekeeping Checklists
 export const generalHousekeepingDaily: ChecklistItem[] = [
     { id: 'gh_bin_liners', label: 'Replace waste bin liners', type: 'boolean' },

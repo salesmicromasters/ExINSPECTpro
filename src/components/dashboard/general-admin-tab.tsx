@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { VisitorManagementChecklist } from "./visitor-management-checklist";
+import { PantryChecklist } from "./general-admin/pantry-checklist";
+import { MailroomChecklist } from "./general-admin/mailroom-checklist";
+import { AssetTaggingChecklist } from "./general-admin/asset-tagging-checklist";
+import { AdminLogsChecklist } from "./general-admin/admin-logs-checklist";
 import { Users, Utensils, Mail, Tag, BookText, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -28,6 +32,14 @@ export function GeneralAdminTab() {
     switch (selectedModule) {
       case "visitor":
         return <VisitorManagementChecklist />;
+      case "pantry":
+        return <PantryChecklist />;
+      case "mailroom":
+        return <MailroomChecklist />;
+      case "assetTagging":
+        return <AssetTaggingChecklist />;
+      case "adminLogs":
+        return <AdminLogsChecklist />;
       default:
         return (
           <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
@@ -38,11 +50,12 @@ export function GeneralAdminTab() {
   };
 
   if (selectedModule) {
+    const moduleName = modules.find(m => m.id === selectedModule)?.name || "General Admin";
     return (
       <div>
         <Button variant="ghost" onClick={() => setSelectedModule(null)} className="mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to General Admin
+          Back to {moduleName}
         </Button>
         {renderModuleContent()}
       </div>
