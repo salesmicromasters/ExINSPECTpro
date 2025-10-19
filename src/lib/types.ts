@@ -1,9 +1,21 @@
+
 export interface Asset {
   id: string;
+  name: string;
   type: string;
-  code: string;
-  location: string;
   status: 'active' | 'inactive' | 'maintenance';
+  location: {
+    country: string;
+    city: string;
+    facility: string;
+    building: string;
+    floor: string;
+    room?: string;
+  };
+  mapPosition?: {
+    x: number;
+    y: number;
+  }
 }
 
 export interface Inspection {

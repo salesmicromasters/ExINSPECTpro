@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState } from "react";
@@ -60,9 +61,11 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" isActive>
-              <LayoutDashboard />
-              Dashboard
+            <SidebarMenuButton href="/" asChild>
+              <Link href="/">
+                <LayoutDashboard />
+                Dashboard
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <Collapsible open={onboardOpen} onOpenChange={setOnboardOpen}>
@@ -108,9 +111,11 @@ export function AppSidebar() {
             </CollapsibleContent>
           </Collapsible>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#">
-              <Building2 />
-              Assets
+            <SidebarMenuButton href="/assets" asChild>
+              <Link href="/assets">
+                <Building2 />
+                Assets
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
