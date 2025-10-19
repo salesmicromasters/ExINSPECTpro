@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   Flame,
@@ -15,6 +17,13 @@ import {
   Thermometer,
   Layers,
   UserPlus,
+  ChevronDown,
+  MapPin,
+  Building,
+  Landmark,
+  Layers2,
+  HardDrive,
+  Monitor,
 } from "lucide-react";
 import {
   Sidebar,
@@ -26,10 +35,16 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
+  const [onboardOpen, setOnboardOpen] = useState(false);
   return (
     <Sidebar>
       <SidebarHeader>
@@ -48,12 +63,42 @@ export function AppSidebar() {
               Dashboard
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="#">
-              <UserPlus />
-              Onboard
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          <Collapsible open={onboardOpen} onOpenChange={setOnboardOpen}>
+            <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                        <UserPlus />
+                        Onboard
+                        <ChevronDown className={cn("ml-auto size-4 transition-transform", onboardOpen && "rotate-180")} />
+                    </SidebarMenuButton>
+                </CollapsibleTrigger>
+            </SidebarMenuItem>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><MapPin />City</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><Landmark />Location</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><Building />Facility</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                 <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><Building2 />Building</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><Layers2 />Floor</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><HardDrive />Equipment</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><Monitor />Device</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </Collapsible>
           <SidebarMenuItem>
             <SidebarMenuButton href="#">
               <Building2 />
