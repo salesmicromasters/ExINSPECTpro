@@ -195,11 +195,14 @@ export const dgTankChecklist: ChecklistItem[] = [
 ];
 
 export const pumpsChecklist: ChecklistItem[] = [
-  { id: 'p_pressure', label: 'Check pump pressure levels', type: 'text' },
-  { id: 'p_vibration', label: 'Monitor for abnormal noise or vibration', type: 'boolean' },
-  { id: 'p_leakage', label: 'Inspect for any water leakage', type: 'boolean' },
-  { id: 'p_auto_mode', label: 'Verify pumps are in auto mode', type: 'boolean' },
-  { id: 'p_report', label: 'Submit Pumps report', type: 'boolean' },
+  { id: 'dp_fuel_level', label: 'Check diesel fuel level in the tank', type: 'text' },
+  { id: 'dp_oil_level', label: 'Check engine oil level', type: 'text' },
+  { id: 'dp_coolant_level', label: 'Check coolant level in radiator', type: 'text' },
+  { id: 'dp_battery_voltage', label: 'Check battery voltage and terminals', type: 'text' },
+  { id: 'dp_leak_check', label: 'Inspect for any fuel, oil, or coolant leaks', type: 'boolean' },
+  { id: 'dp_auto_mode', label: 'Verify pump is in auto mode', type: 'boolean' },
+  { id: 'dp_run_test', label: 'Perform a 5-minute test run', type: 'boolean' },
+  { id: 'dp_report', label: 'Submit Diesel Pump report', type: 'boolean' },
 ];
 
 export const transformerChecklist: ChecklistItem[] = [
