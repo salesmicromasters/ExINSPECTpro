@@ -189,10 +189,21 @@ export const washroomCleaningDaily: ChecklistItem[] = [
 ];
 
 export const coffeeMachineDaily: ChecklistItem[] = [
-    { id: 'cm_refill', label: 'Refill coffee, sugar, milk', type: 'boolean' },
-    { id: 'cm_clean_tray', label: 'Clean dispensing tray and nozzle', type: 'boolean' },
-    { id: 'cm_check_temp', label: 'Check temperature and hygiene', type: 'boolean' },
-    { id: 'cm_submit_log', label: 'Submit hygiene log', type: 'boolean' },
+    { id: 'cm_stock_levels', label: 'Check stock levels of tea, coffee, and milk premix', type: 'boolean' },
+    { id: 'cm_refill_stirrer', label: 'Refill sugar and stirrers', type: 'boolean' },
+    { id: 'cm_verify_expiry', label: 'Verify expiry dates of all consumables', type: 'boolean' },
+    { id: 'cm_log_refill_qty', label: 'Log refill quantities in the pantry register', type: 'boolean' },
+    { id: 'cm_clean_tray_nozzle', label: 'Clean dispensing tray and nozzle to prevent blockages', type: 'boolean' },
+    { id: 'cm_wipe_surfaces', label: 'Wipe external surfaces to remove spills and dust', type: 'boolean' },
+    { id: 'cm_check_drip_tray', label: 'Check drip tray and empty if full', type: 'boolean' },
+    { id: 'cm_sanitize_panel', label: 'Sanitize touch buttons and panel', type: 'boolean' },
+    { id: 'cm_test_buttons', label: 'Test all buttons (tea, coffee, sugar level, etc.)', type: 'boolean' },
+    { id: 'cm_verify_temp', label: 'Verify temperature and dispensing speed', type: 'boolean' },
+    { id: 'cm_check_indicators', label: 'Check LED indicators and display messages', type: 'boolean' },
+    { id: 'cm_reset_counter', label: 'Reset usage counter to zero (if applicable)', type: 'boolean' },
+    { id: 'cm_upload_photo', label: 'Upload photo of cleaned machine', type: 'boolean' },
+    { id: 'cm_record_faults', label: 'Record any faults or service alerts', type: 'boolean' },
+    { id: 'cm_submit_log', label: 'Submit hygiene log with multilingual audio feedback', type: 'boolean' },
 ];
 
 export const waterDispenserWeekly: ChecklistItem[] = [
@@ -350,7 +361,7 @@ export const dgSetMonthlyChecklist: ChecklistItem[] = [
 
 
 export const pumpsChecklist: ChecklistItem[] = [
-  { id: 'p_log_diesel_level', label: 'Log generator running hours', type: 'text' },
+  { id: 'p_log_diesel_level', label: 'Log Diesel Pump running hours', type: 'text' },
   { id: 'p_assess_seal', label: 'Assess pump seal for leakage', type: 'boolean' },
   { id: 'p_check_motor_alignment', label: 'Check motor and pump alignment', type: 'boolean' },
   { id: 'p_verify_panel_status', label: 'Verify starter panel status', type: 'boolean' },

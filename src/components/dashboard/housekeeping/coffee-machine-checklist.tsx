@@ -24,7 +24,7 @@ export function CoffeeMachineChecklist() {
       <CardHeader>
         <CardTitle>Coffee Vending Machine</CardTitle>
         <CardDescription>
-          Refill, clean tray/nozzles, check temperature, hygiene log.
+          Daily checks for hygiene, stock, and machine functionality.
         </CardDescription>
       </CardHeader>
       <CardContent>
