@@ -39,3 +39,19 @@ export const complianceData = [
   { month: 'Sep', score: 91 },
   { month: 'Oct', score: 92 },
 ];
+
+export const visitorDailyChecks: ChecklistItem[] = [
+    { id: 'visitor_log_review', label: 'Review visitor log for discrepancies', type: 'boolean' },
+    { id: 'badge_check', label: 'Ensure all returned badges are accounted for', type: 'boolean' },
+    { id: 'reception_area_tidy', label: 'Reception area is clean and presentable', type: 'boolean' },
+];
+
+export const visitorWeeklyChecks: ChecklistItem[] = [
+    { id: 'badge_inventory', label: 'Conduct inventory of visitor badges', type: 'numeric' },
+    { id: 'system_backup', label: 'Backup visitor management system data', type: 'boolean' },
+];
+
+export const visitorMonthlyChecks: ChecklistItem[] = [
+    { id: 'report_summary', label: 'Generate and review monthly visitor report', type: 'boolean' },
+    { id: 'access_card_audit', label: 'Audit long-term visitor access cards', type: 'boolean' },
+];

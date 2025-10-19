@@ -11,6 +11,7 @@ import {
   Home,
   Wrench,
   BadgeCheck,
+  ClipboardList,
 } from "lucide-react";
 import {
   Sidebar,
@@ -60,6 +61,11 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel>Modules</SidebarGroupLabel>
           <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <ClipboardList /> General Admin
+              </SidebarMenuButton>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="#">
                 <Home /> Housekeeping
