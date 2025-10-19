@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useSearchParams } from 'next/navigation';
@@ -36,16 +37,16 @@ export function DashboardPage() {
           Welcome back, here's an overview of your facility's status.
         </p>
       </div>
-      <Tabs value={tab}>
+      <Tabs value={tab} className="w-full">
         <TabsList>
           <TabsTrigger value="overview">Overview</TabsTrigger>
-          {settings.fireProtection && <TabsTrigger value="fire">Fire Protection</TabsTrigger>}
-          {settings.generalAdmin && <TabsTrigger value="admin">General Admin</TabsTrigger>}
-          {settings.housekeeping && <TabsTrigger value="housekeeping">Housekeeping</TabsTrigger>}
-          {settings.security && <TabsTrigger value="security">Security</TabsTrigger>}
-          {settings.eAndM && <TabsTrigger value="eandm">E & M</TabsTrigger>}
-          {settings.hvac && <TabsTrigger value="hvac">HVAC</TabsTrigger>}
-          {settings.utilities && <TabsTrigger value="utilities">Utilities</TabsTrigger>}
+          {settings.fireProtection && <TabsTrigger value="fire" data-color="fire">Fire Protection</TabsTrigger>}
+          {settings.generalAdmin && <TabsTrigger value="admin" data-color="admin">General Admin</TabsTrigger>}
+          {settings.housekeeping && <TabsTrigger value="housekeeping" data-color="housekeeping">Housekeeping</TabsTrigger>}
+          {settings.security && <TabsTrigger value="security" data-color="security">Security</TabsTrigger>}
+          {settings.eAndM && <TabsTrigger value="eandm" data-color="eandm">E & M</TabsTrigger>}
+          {settings.hvac && <TabsTrigger value="hvac" data-color="hvac">HVAC</TabsTrigger>}
+          {settings.utilities && <TabsTrigger value="utilities" data-color="utilities">Utilities</TabsTrigger>}
         </TabsList>
         <TabsContent value="overview">
           <OverviewTab />
