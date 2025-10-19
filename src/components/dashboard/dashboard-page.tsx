@@ -1,8 +1,11 @@
+"use client";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OverviewTab } from "@/components/dashboard/overview-tab";
 import { FireProtectionTab } from "@/components/dashboard/fire-protection-tab";
 import { GeneralAdminTab } from "./general-admin-tab";
 import { HousekeepingTab } from "./housekeeping-tab";
+import { SecurityTab } from "./security-tab";
 
 export function DashboardPage() {
   return (
@@ -36,9 +39,7 @@ export function DashboardPage() {
           <HousekeepingTab />
         </TabsContent>
         <TabsContent value="security">
-          <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
-            <p>Security module coming soon.</p>
-          </div>
+          <SecurityTab />
         </TabsContent>
       </Tabs>
     </div>

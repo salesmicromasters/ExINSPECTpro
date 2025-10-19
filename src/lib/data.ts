@@ -95,3 +95,21 @@ export const officeUpkeepingMonthly: ChecklistItem[] = [
     { id: 'ou_polish_furniture', label: 'Polish furniture', type: 'boolean' },
     { id: 'ou_submit_report', label: 'Submit report', type: 'boolean' },
 ];
+
+// Security Checklists
+export const accessControlDailyChecks: ChecklistItem[] = [
+  { id: 'ac_log_visitor', label: 'Log visitor check-in and checkout', type: 'boolean' },
+  { id: 'ac_verify_badges', label: 'Verify visitor ID badges', type: 'boolean' },
+  { id: 'ac_monitor_entry', label: 'Monitor entry and exit points', type: 'boolean' },
+  { id: 'ac_submit_report', label: 'Submit access report', type: 'boolean' },
+];
+
+export const accessControlWeeklyChecks: ChecklistItem[] = [
+  { id: 'ac_audit_logs', label: 'Audit access logs for anomalies', type: 'boolean' },
+  { id: 'ac_test_alarms', label: 'Test door and gate alarms', type: 'boolean' },
+];
+
+export const accessControlMonthlyChecks: ChecklistItem[] = [
+  { id: 'ac_review_permissions', label: 'Review and update access permissions', type: 'boolean' },
+  { id: 'ac_check_hardware', label: 'Check physical condition of locks and readers', type: 'boolean' },
+];
