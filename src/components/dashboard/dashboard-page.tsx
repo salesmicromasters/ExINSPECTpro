@@ -6,6 +6,7 @@ import { FireProtectionTab } from "@/components/dashboard/fire-protection-tab";
 import { GeneralAdminTab } from "./general-admin-tab";
 import { HousekeepingTab } from "./housekeeping-tab";
 import { SecurityTab } from "./security-tab";
+import { EAndMTab } from "./e-and-m-tab";
 
 export function DashboardPage() {
   return (
@@ -25,6 +26,7 @@ export function DashboardPage() {
           <TabsTrigger value="admin">General Admin</TabsTrigger>
           <TabsTrigger value="housekeeping">Housekeeping</TabsTrigger>
           <TabsTrigger value="security">Security</TabsTrigger>
+          <TabsTrigger value="eandm">E & M</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <OverviewTab />
@@ -40,6 +42,9 @@ export function DashboardPage() {
         </TabsContent>
         <TabsContent value="security">
           <SecurityTab />
+        </TabsContent>
+        <TabsContent value="eandm">
+          <EAndMTab />
         </TabsContent>
       </Tabs>
     </div>

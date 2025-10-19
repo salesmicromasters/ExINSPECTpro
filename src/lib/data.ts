@@ -168,3 +168,96 @@ export const emergencyProceduresChecklist: ChecklistItem[] = [
   { id: 'ep_conduct_assembly', label: 'Conduct assembly point verification', type: 'boolean' },
   { id: 'ep_submit_report', label: 'Submit emergency readiness report', type: 'boolean' },
 ];
+
+
+// E&M Checklists
+export const incomerMainsChecklist: ChecklistItem[] = [
+  { id: 'im_voltage', label: 'Check voltage levels (Phase-to-Phase & Phase-to-Neutral)', type: 'text' },
+  { id: 'im_current', label: 'Check current on all phases', type: 'text' },
+  { id: 'im_breaker_status', label: 'Check ACB/VCB breaker status', type: 'boolean' },
+  { id: 'im_cable_temp', label: 'Check cable termination temperature', type: 'text' },
+  { id: 'im_report', label: 'Submit Incomer Mains report', type: 'boolean' },
+];
+
+export const dgRoomChecklist: ChecklistItem[] = [
+  { id: 'dgr_cleanliness', label: 'Ensure DG room is clean and clutter-free', type: 'boolean' },
+  { id: 'dgr_ventilation', label: 'Check for proper ventilation', type: 'boolean' },
+  { id: 'dgr_exhaust', label: 'Inspect exhaust system for leaks', type: 'boolean' },
+  { id: 'dgr_lighting', label: 'Verify adequate lighting', type: 'boolean' },
+  { id: 'dgr_report', label: 'Submit DG Room report', type: 'boolean' },
+];
+
+export const dgTankChecklist: ChecklistItem[] = [
+  { id: 'dgt_fuel_level', label: 'Check diesel fuel level', type: 'text' },
+  { id: 'dgt_leak_check', label: 'Inspect tank for any leaks', type: 'boolean' },
+  { id: 'dgt_pipe_integrity', label: 'Check fuel pipes and valves integrity', type: 'boolean' },
+  { id: 'dgt_report', label: 'Submit DG Tank report', type: 'boolean' },
+];
+
+export const pumpsChecklist: ChecklistItem[] = [
+  { id: 'p_pressure', label: 'Check pump pressure levels', type: 'text' },
+  { id: 'p_vibration', label: 'Monitor for abnormal noise or vibration', type: 'boolean' },
+  { id: 'p_leakage', label: 'Inspect for any water leakage', type: 'boolean' },
+  { id: 'p_auto_mode', label: 'Verify pumps are in auto mode', type: 'boolean' },
+  { id: 'p_report', label: 'Submit Pumps report', type: 'boolean' },
+];
+
+export const transformerChecklist: ChecklistItem[] = [
+  { id: 'tr_oil_level', label: 'Check transformer oil level', type: 'text' },
+  { id: 'tr_oil_temp', label: 'Check oil temperature', type: 'text' },
+  { id: 'tr_winding_temp', label: 'Check winding temperature', type: 'text' },
+  { id: 'tr_breather', label: 'Check silica gel breather color', type: 'text' },
+  { id: 'tr_leakage', label: 'Inspect for any oil leakage', type: 'boolean' },
+  { id: 'tr_report', label: 'Submit Transformer report', type: 'boolean' },
+];
+
+export const mccPanelsChecklist: ChecklistItem[] = [
+  { id: 'mcc_cleanliness', label: 'Ensure panel rooms are clean', type: 'boolean' },
+  { id: 'mcc_indicators', label: 'Check all indicators and meters', type: 'boolean' },
+  { id: 'mcc_breaker_status', label: 'Verify breaker/contactor status', type: 'boolean' },
+  { id: 'mcc_temp', label: 'Check for any overheating signs', type: 'boolean' },
+  { id: 'mcc_report', label: 'Submit MCC Panels report', type: 'boolean' },
+];
+
+export const distributionPanelsChecklist: ChecklistItem[] = [
+  { id: 'dp_load', label: 'Check load on each phase', type: 'text' },
+  { id: 'dp_mcb_status', label: 'Verify MCB/fuse status', type: 'boolean' },
+  { id: 'dp_cleanliness', label: 'Ensure DBs are clean and covered', type: 'boolean' },
+  { id: 'dp_report', label: 'Submit Distribution Panels report', type: 'boolean' },
+];
+
+export const lightingPanelsChecklist: ChecklistItem[] = [
+  { id: 'lp_timers', label: 'Check lighting contactors/timers', type: 'boolean' },
+  { id: 'lp_voltage', label: 'Verify output voltage', type: 'text' },
+  { id: 'lp_report', label: 'Submit Lighting Panels report', type: 'boolean' },
+];
+
+export const upsChecklist: ChecklistItem[] = [
+  { id: 'ups_input_voltage', label: 'Check input voltage', type: 'text' },
+  { id: 'ups_output_voltage', label: 'Check output voltage', type: 'text' },
+  { id: 'ups_load', label: 'Check UPS load percentage', type: 'text' },
+  { id: 'ups_battery_status', label: 'Check battery status and health', type: 'text' },
+  { id: 'ups_bypass_mode', label: 'Verify UPS is not in bypass mode', type: 'boolean' },
+  { id: 'ups_report', label: 'Submit UPS report', type: 'boolean' },
+];
+
+export const batteriesChecklist: ChecklistItem[] = [
+  { id: 'bat_voltage', label: 'Check individual battery cell voltage', type: 'text' },
+  { id: 'bat_gravity', label: 'Check specific gravity of electrolyte', type: 'text' },
+  { id: 'bat_water_level', label: 'Check electrolyte level and top up if needed', type: 'boolean' },
+  { id: 'bat_terminals', label: 'Inspect terminals for corrosion', type: 'boolean' },
+  { id: 'bat_report', label: 'Submit Batteries report', type: 'boolean' },
+];
+
+export const yardFacadeLightingChecklist: ChecklistItem[] = [
+  { id: 'yfl_functionality', label: 'Check all lights are functional', type: 'boolean' },
+  { id: 'yfl_timers', label: 'Verify timers/photocells are working', type: 'boolean' },
+  { id: 'yfl_cleanliness', label: 'Clean fixtures if necessary', type: 'boolean' },
+  { id: 'yfl_report', label: 'Submit Lighting report', type: 'boolean' },
+];
+
+export const emergencyLightingChecklist: ChecklistItem[] = [
+  { id: 'el_functionality', label: 'Perform functional test on all emergency lights', type: 'boolean' },
+  { id: 'el_battery_duration', label: 'Check battery duration (monthly test)', type: 'text' },
+  { id: 'el_report', label: 'Submit Emergency Lighting report', type: 'boolean' },
+];
