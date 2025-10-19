@@ -25,5 +25,5 @@ export interface Alert {
 export interface ChecklistItem {
   id: string;
   label: string;
-  type: 'boolean' | 'numeric';
+  type: 'boolean' | 'numeric' | 'text';
 }

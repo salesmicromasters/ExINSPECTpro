@@ -55,3 +55,43 @@ export const visitorMonthlyChecks: ChecklistItem[] = [
     { id: 'report_summary', label: 'Generate and review monthly visitor report', type: 'boolean' },
     { id: 'access_card_audit', label: 'Audit long-term visitor access cards', type: 'boolean' },
 ];
+
+// Housekeeping Checklists
+export const generalHousekeepingDaily: ChecklistItem[] = [
+    { id: 'gh_bin_liners', label: 'Replace waste bin liners', type: 'boolean' },
+    { id: 'gh_dust_cubicles', label: 'Dust cubicles and desks', type: 'boolean' },
+    { id: 'gh_wipe_windows', label: 'Wipe windows and glass partitions', type: 'boolean' },
+    { id: 'gh_mop_common', label: 'Mop common areas', type: 'boolean' },
+    { id: 'gh_submit_report', label: 'Submit report with photos', type: 'boolean' },
+];
+
+export const washroomCleaningDaily: ChecklistItem[] = [
+    { id: 'wc_wipe_fixtures', label: 'Wipe fixtures and mirrors', type: 'boolean' },
+    { id: 'wc_supply_toiletries', label: 'Supply toiletries (soap, tissue, sanitizer)', type: 'boolean' },
+    { id: 'wc_deodorize', label: 'Deodorize urinals and toilet', type: 'boolean' },
+    { id: 'wc_dry_mop', label: 'Dry mop all areas', type: 'boolean' },
+    { id: 'wc_log_refills', label: 'Log refill quantities', type: 'text' },
+];
+
+export const coffeeMachineDaily: ChecklistItem[] = [
+    { id: 'cm_refill', label: 'Refill coffee, sugar, milk', type: 'boolean' },
+    { id: 'cm_clean_tray', label: 'Clean dispensing tray and nozzle', type: 'boolean' },
+    { id: 'cm_check_temp', label: 'Check temperature and hygiene', type: 'boolean' },
+    { id: 'cm_submit_log', label: 'Submit hygiene log', type: 'boolean' },
+];
+
+export const waterDispenserWeekly: ChecklistItem[] = [
+    { id: 'wd_clean_exterior', label: 'Clean dispenser exterior', type: 'boolean' },
+    { id: 'wd_flush_drain', label: 'Flush drain waste pipe', type: 'boolean' },
+    { id: 'wd_check_filter', label: 'Check filter status', type: 'boolean' },
+    { id: 'wd_refill_bottle', label: 'Refill water bottle', type: 'boolean' },
+    { id: 'wd_submit_report', label: 'Submit report', type: 'boolean' },
+];
+
+export const officeUpkeepingMonthly: ChecklistItem[] = [
+    { id: 'ou_dust_shelves', label: 'Dust shelves and cabinets', type: 'boolean' },
+    { id: 'ou_activate_fresheners', label: 'Activate air fresheners', type: 'boolean' },
+    { id: 'ou_clean_curtains', label: 'Clean curtains/blinds', type: 'boolean' },
+    { id: 'ou_polish_furniture', label: 'Polish furniture', type: 'boolean' },
+    { id: 'ou_submit_report', label: 'Submit report', type: 'boolean' },
+];

@@ -2,6 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OverviewTab } from "@/components/dashboard/overview-tab";
 import { FireProtectionTab } from "@/components/dashboard/fire-protection-tab";
 import { GeneralAdminTab } from "./general-admin-tab";
+import { HousekeepingTab } from "./housekeeping-tab";
 
 export function DashboardPage() {
   return (
@@ -19,8 +20,8 @@ export function DashboardPage() {
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="fire">Fire Protection</TabsTrigger>
           <TabsTrigger value="admin">General Admin</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
           <TabsTrigger value="housekeeping">Housekeeping</TabsTrigger>
+          <TabsTrigger value="security">Security</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <OverviewTab />
@@ -31,14 +32,12 @@ export function DashboardPage() {
         <TabsContent value="admin">
           <GeneralAdminTab />
         </TabsContent>
+        <TabsContent value="housekeeping">
+          <HousekeepingTab />
+        </TabsContent>
         <TabsContent value="security">
           <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
             <p>Security module coming soon.</p>
-          </div>
-        </TabsContent>
-        <TabsContent value="housekeeping">
-          <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
-            <p>Housekeeping module coming soon.</p>
           </div>
         </TabsContent>
       </Tabs>
