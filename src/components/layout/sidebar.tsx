@@ -122,9 +122,11 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#">
-              <FileText />
-              Reports
+            <SidebarMenuButton href="/reports" asChild>
+              <Link href="/reports">
+                <FileText />
+                Reports
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
