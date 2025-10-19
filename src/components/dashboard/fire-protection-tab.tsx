@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Flame, Droplets, Wind, Siren, CheckSquare, SprayCan, Fan, HardHat } from "lucide-react";
+import { ArrowLeft, Flame, Droplets, Wind, Siren, CheckSquare, SprayCan, Fan, HardHat, Shield } from "lucide-react";
 
 import { HydrantChecklist } from "./fire-protection/hydrant-checklist";
 import { PumpHouseChecklist } from "./fire-protection/pump-house-checklist";
@@ -13,6 +13,7 @@ import { HoseReelChecklist } from "./fire-protection/hose-reel-checklist";
 import { ValvesChecklist } from "./fire-protection/valves-checklist";
 import { WaterTankChecklist } from "./fire-protection/water-tank-checklist";
 import { YardHydrantChecklist } from "./fire-protection/yard-hydrant-checklist";
+import { FireExtinguisherChecklist } from "./fire-protection/fire-extinguisher-checklist";
 
 type FireProtectionModule =
   | "hydrants"
@@ -22,7 +23,8 @@ type FireProtectionModule =
   | "hoseReels"
   | "valves"
   | "waterTanks"
-  | "yardHydrants";
+  | "yardHydrants"
+  | "fireExtinguishers";
 
 const modules: { id: FireProtectionModule; name: string; icon: React.ElementType }[] = [
   { id: "hydrants", name: "Fire Hydrants", icon: Flame },
@@ -33,6 +35,7 @@ const modules: { id: FireProtectionModule; name: string; icon: React.ElementType
   { id: "valves", name: "Valves", icon: Siren },
   { id: "waterTanks", name: "Water Tanks", icon: HardHat },
   { id: "yardHydrants", name: "Yard Hydrants", icon: CheckSquare },
+  { id: "fireExtinguishers", name: "Fire Extinguishers", icon: Shield },
 ];
 
 export function FireProtectionTab() {
@@ -56,6 +59,8 @@ export function FireProtectionTab() {
         return <WaterTankChecklist />;
       case "yardHydrants":
         return <YardHydrantChecklist />;
+      case "fireExtinguishers":
+        return <FireExtinguisherChecklist />;
       default:
         return (
           <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">

@@ -77,6 +77,18 @@ export const yardHydrantChecklist: ChecklistItem[] = [
     { id: 'yh_physical_damage', label: 'Inspect for any physical damage from vehicles', type: 'boolean' },
 ];
 
+export const fireExtinguisherChecklist: ChecklistItem[] = [
+  { id: 'fe_visible_accessible', label: 'Visible & Accessible', type: 'boolean' },
+  { id: 'fe_correct_height', label: 'Mounted at correct height', type: 'boolean' },
+  { id: 'fe_mounting_brackets', label: 'Mounting brackets & support secure', type: 'boolean' },
+  { id: 'fe_pressure_gauge', label: 'Pressure gauge in correct zone', type: 'boolean' },
+  { id: 'fe_safety_pin', label: 'Safety pin & tamper seal intact', type: 'boolean' },
+  { id: 'fe_nozzle_ok', label: 'Nozzle & hose unobstructed', type: 'boolean' },
+  { id: 'fe_label_legible', label: 'Label & instructions legible', type: 'boolean' },
+  { id: 'fe_weight_match', label: 'Weight matches label', type: 'boolean' },
+  { id: 'fe_seal_intact', label: 'Seal intact', type: 'boolean' },
+];
+
 
 export const complianceData = [
   { month: 'Jan', score: 85 },
@@ -231,25 +243,38 @@ export const waterDispenserDaily: ChecklistItem[] = [
 
 export const officeUpkeepingDaily: ChecklistItem[] = [
     { id: 'ou_empty_bins', label: 'Empty trash bins and replace liners', type: 'boolean' },
-    { id: 'ou_dust_surfaces', label: 'Dust desks, chairs, and open surfaces', type: 'boolean' },
-    { id: 'ou_wipe_touchpoints', label: 'Wipe down tables and touchpoints', type: 'boolean' },
-    { id: 'ou_clean_floors', label: 'Vacuum carpets or mop hard floors', type: 'boolean' },
-    { id: 'ou_tidy_common_areas', label: 'Straighten and tidy reception and meeting rooms', type: 'boolean' },
-    { id: 'ou_check_lighting', label: 'Check lighting and report issues', type: 'boolean' },
+    { id: 'ou_dust_surfaces', label: 'Dust desks, chairs, shelves, and open surfaces', type: 'boolean' },
+    { id: 'ou_wipe_touchpoints', label: 'Wipe down tables, workstations, and touchpoints (handles, switches)', type: 'boolean' },
+    { id: 'ou_clean_floors', label: 'Vacuum carpets / mop hard floors and treat high-traffic spots', type: 'boolean' },
+    { id: 'ou_clean_windowsills', label: 'Clean windowsills, glass partitions, and mirrors', type: 'boolean' },
+    { id: 'ou_replenish_supplies', label: 'Replenish basic supplies (pens, notepads, staplers) in common areas', type: 'boolean' },
+    { id: 'ou_check_pantry', label: 'Check pantry counters, sinks, and water dispensers for cleanliness', type: 'boolean' },
+    { id: 'ou_tidy_common_areas', label: 'Straighten and tidy reception, meeting rooms, and break areas', type: 'boolean' },
+    { id: 'ou_check_lighting', label: 'Check lighting and report flickers or failed lamps', type: 'boolean' },
+    { id: 'ou_check_hvac', label: 'Confirm HVAC vents and visible filters are free of large dust buildup', type: 'boolean' },
+    { id: 'ou_check_walkways', label: 'Remove obvious obstructions from walkways and emergency exits', type: 'boolean' },
+    { id: 'ou_submit_report', label: 'Submit end-of-shift report with photo(s) and short notes', type: 'boolean' },
 ];
 
 export const officeUpkeepingWeekly: ChecklistItem[] = [
-    { id: 'ou_deep_clean_surfaces', label: 'Deep-clean communal surfaces', type: 'boolean' },
+    { id: 'ou_deep_clean_surfaces', label: 'Deep-clean communal surfaces and disinfectant wipe-down', type: 'boolean' },
     { id: 'ou_polish_furniture', label: 'Polish furniture and clean upholstery as needed', type: 'boolean' },
-    { id: 'ou_clean_high_low', label: 'Dust high/low shelves and light fixtures', type: 'boolean' },
-    { id: 'ou_test_emergency_lights', label: 'Test emergency lighting', type: 'boolean' },
+    { id: 'ou_clean_high_low', label: 'Dust and clean high/low shelves, top of cabinets, and light fixtures', type: 'boolean' },
+    { id: 'ou_inspect_blinds', label: 'Inspect blinds and curtains; clean or schedule washing if required', type: 'boolean' },
+    { id: 'ou_check_pantry_consumables', label: 'Check and top up pantry consumables, cross-check inventory', type: 'boolean' },
+    { id: 'ou_test_emergency_lights', label: 'Test emergency lighting and replace depleted batteries', type: 'boolean' },
+    { id: 'ou_inspect_ergonomic', label: 'Inspect ergonomic equipment for wear (chairs, mats)', type: 'boolean' },
+    { id: 'ou_walkthrough_supervisor', label: 'Run a walkthrough with supervisor and log exceptions', type: 'boolean' },
 ];
 
 export const officeUpkeepingMonthly: ChecklistItem[] = [
-    { id: 'ou_inspect_furniture', label: 'Full furniture inspection and minor repairs', type: 'boolean' },
+    { id: 'ou_inspect_furniture', label: 'Full furniture inspection and minor repairs (loose screws, casters)', type: 'boolean' },
     { id: 'ou_deep_clean_carpets', label: 'Deep-clean carpets or schedule professional cleaning', type: 'boolean' },
-    { id: 'ou_verify_fire_extinguishers', label: 'Verify fire extinguisher seals and signage', type: 'boolean' },
-    { id: 'ou_audit_supplies', label: 'Audit office supplies against consumption trends', type: 'boolean' },
+    { id: 'ou_service_sensors', label: 'Service and calibrate temperature/humidity sensors if applicable', type: 'boolean' },
+    { id: 'ou_verify_fire_extinguishers', label: 'Verify fire extinguisher seals and visible signage in common areas', type: 'boolean' },
+    { id: 'ou_audit_supplies', label: 'Audit office supplies against consumption trends and reorder list', type: 'boolean' },
+    { id: 'ou_inspect_drainage', label: 'Inspect drainage near sinks and mop points for slow drains', type: 'boolean' },
+    { id: 'ou_update_asset_register', label: 'Update asset register for moved or newly issued items', type: 'boolean' },
 ];
 
 
