@@ -1,67 +1,100 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { HydrantChecklist } from "./hydrant-checklist";
-import { Flame, Droplets, Wind, Siren, CheckSquare, SprayCan, Fan, HardHat } from "lucide-react";
+"use client";
 
-const modules = [
-  { name: "Fire Hydrants", icon: Flame },
-  { name: "Pump House", icon: Droplets },
-  { name: "Sprinklers", icon: SprayCan },
-  { name: "Wet Risers", icon: Wind },
-  { name: "Hose Reels", icon: Fan },
-  { name: "Valves", icon: Siren },
-  { name: "Water Tanks", icon: HardHat },
-  { name: "Yard Hydrants", icon: CheckSquare },
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, Flame, Droplets, Wind, Siren, CheckSquare, SprayCan, Fan, HardHat } from "lucide-react";
+
+import { HydrantChecklist } from "./fire-protection/hydrant-checklist";
+import { PumpHouseChecklist } from "./fire-protection/pump-house-checklist";
+import { SprinklerChecklist } from "./fire-protection/sprinkler-checklist";
+import { WetRiserChecklist } from "./fire-protection/wet-riser-checklist";
+import { HoseReelChecklist } from "./fire-protection/hose-reel-checklist";
+import { ValvesChecklist } from "./fire-protection/valves-checklist";
+import { WaterTankChecklist } from "./fire-protection/water-tank-checklist";
+import { YardHydrantChecklist } from "./fire-protection/yard-hydrant-checklist";
+
+type FireProtectionModule =
+  | "hydrants"
+  | "pumpHouse"
+  | "sprinklers"
+  | "wetRisers"
+  | "hoseReels"
+  | "valves"
+  | "waterTanks"
+  | "yardHydrants";
+
+const modules: { id: FireProtectionModule; name: string; icon: React.ElementType }[] = [
+  { id: "hydrants", name: "Fire Hydrants", icon: Flame },
+  { id: "pumpHouse", name: "Pump House", icon: Droplets },
+  { id: "sprinklers", name: "Sprinklers", icon: SprayCan },
+  { id: "wetRisers", name: "Wet Risers", icon: Wind },
+  { id: "hoseReels", name: "Hose Reels", icon: Fan },
+  { id: "valves", name: "Valves", icon: Siren },
+  { id: "waterTanks", name: "Water Tanks", icon: HardHat },
+  { id: "yardHydrants", name: "Yard Hydrants", icon: CheckSquare },
 ];
 
 export function FireProtectionTab() {
+  const [selectedModule, setSelectedModule] = useState<FireProtectionModule | null>(null);
+
+  const renderModuleContent = () => {
+    switch (selectedModule) {
+      case "hydrants":
+        return <HydrantChecklist />;
+      case "pumpHouse":
+        return <PumpHouseChecklist />;
+      case "sprinklers":
+        return <SprinklerChecklist />;
+      case "wetRisers":
+        return <WetRiserChecklist />;
+      case "hoseReels":
+        return <HoseReelChecklist />;
+      case "valves":
+        return <ValvesChecklist />;
+      case "waterTanks":
+        return <WaterTankChecklist />;
+      case "yardHydrants":
+        return <YardHydrantChecklist />;
+      default:
+        return (
+          <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
+            <p>Checklist for this module is coming soon.</p>
+          </div>
+        );
+    }
+  };
+
+  if (selectedModule) {
+    const moduleName = modules.find(m => m.id === selectedModule)?.name || "Fire Protection";
+    return (
+      <div>
+        <Button variant="ghost" onClick={() => setSelectedModule(null)} className="mb-4">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Fire Protection Modules
+        </Button>
+        {renderModuleContent()}
+      </div>
+    );
+  }
+
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <div className="lg:col-span-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Module Dashboard</CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {modules.map((mod) => (
-              <Card
-                key={mod.name}
-                className="flex cursor-pointer flex-col items-center justify-center p-6 transition-all hover:shadow-lg hover:ring-2 hover:ring-primary"
-              >
-                <mod.icon className="mb-2 h-8 w-8 text-primary" />
-                <p className="text-center text-sm font-medium">{mod.name}</p>
-              </Card>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
-      <div className="lg:col-span-1">
-        <HydrantChecklist />
-      </div>
-      <div className="lg:col-span-3">
-        <Card>
-          <CardHeader>
-            <CardTitle>Pump House Status</CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-2 gap-4 md:grid-cols-4">
-             <div className="flex flex-col items-center p-4 rounded-lg bg-card-foreground/5">
-                <p className="text-sm text-muted-foreground">Auto Mode</p>
-                <p className="text-2xl font-bold text-green-500">✅ Enabled</p>
-             </div>
-             <div className="flex flex-col items-center p-4 rounded-lg bg-card-foreground/5">
-                <p className="text-sm text-muted-foreground">Battery Backup</p>
-                <p className="text-2xl font-bold">85%</p>
-             </div>
-             <div className="flex flex-col items-center p-4 rounded-lg bg-card-foreground/5">
-                <p className="text-sm text-muted-foreground">Controller</p>
-                <p className="text-2xl font-bold">OK</p>
-             </div>
-             <div className="flex flex-col items-center p-4 rounded-lg bg-card-foreground/5">
-                <p className="text-sm text-muted-foreground">Last Test</p>
-                <p className="text-lg font-semibold">12 Oct 2025</p>
-             </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Module Dashboard</CardTitle>
+      </CardHeader>
+      <CardContent className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {modules.map((mod) => (
+          <Card
+            key={mod.id}
+            onClick={() => setSelectedModule(mod.id)}
+            className="flex cursor-pointer flex-col items-center justify-center p-6 transition-all hover:shadow-lg hover:ring-2 hover:ring-primary"
+          >
+            <mod.icon className="mb-2 h-8 w-8 text-primary" />
+            <p className="text-center text-sm font-medium">{mod.name}</p>
+          </Card>
+        ))}
+      </CardContent>
+    </Card>
   );
 }

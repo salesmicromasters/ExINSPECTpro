@@ -20,12 +20,63 @@ export const alerts: Alert[] = [
 ];
 
 export const hydrantChecklist: ChecklistItem[] = [
-  { id: "valve_op", label: "Valve opens smoothly", type: "boolean" },
-  { id: "pressure", label: "Pressure gauge > 7 bar", type: "boolean" },
-  { id: "hose_coupling", label: "Hose coupling intact", type: "boolean" },
-  { id: "signage", label: "Signage visible", type: "boolean" },
-  { id: "area_clear", label: "Area clear", type: "boolean" },
+  { id: "fh_valve_op", label: "Valve opens smoothly", type: "boolean" },
+  { id: "fh_pressure", label: "Pressure gauge > 7 bar", type: "boolean" },
+  { id: "fh_hose_coupling", label: "Hose coupling intact", type: "boolean" },
+  { id: "fh_signage", label: "Signage visible", type: "boolean" },
+  { id: "fh_area_clear", label: "Area clear of obstructions", type: "boolean" },
 ];
+
+export const pumpHouseChecklist: ChecklistItem[] = [
+    { id: 'ph_auto_mode', label: 'Verify system is in Auto mode', type: 'boolean' },
+    { id: 'ph_battery_backup', label: 'Check battery backup voltage', type: 'numeric' },
+    { id: 'ph_controller_status', label: 'Confirm controller status is normal', type: 'boolean' },
+    { id: 'ph_diesel_level', label: 'Check diesel fuel level for pump', type: 'numeric' },
+    { id: 'ph_last_test_date', label: 'Log last test date', type: 'text' },
+];
+
+export const sprinklerChecklist: ChecklistItem[] = [
+    { id: 'sp_head_condition', label: 'Inspect sprinkler heads for damage or paint', type: 'boolean' },
+    { id: 'sp_pipe_leaks', label: 'Check pipes for leaks or corrosion', type: 'boolean' },
+    { id: 'sp_pressure_gauge', label: 'Verify pressure gauge is in the green zone', type: 'boolean' },
+    { id: 'sp_control_valve', label: 'Ensure control valve is open and locked', type: 'boolean' },
+];
+
+export const wetRiserChecklist: ChecklistItem[] = [
+    { id: 'wr_inlet_condition', label: 'Inspect inlet connections for damage', type: 'boolean' },
+    { id: 'wr_outlet_valves', label: 'Check outlet valves on all floors', type: 'boolean' },
+    { id: 'wr_pressure_reading', label: 'Log pressure reading at the top floor', type: 'numeric' },
+    { id: 'wr_pipe_integrity', label: 'Inspect piping for leaks or damage', type: 'boolean' },
+];
+
+export const hoseReelChecklist: ChecklistItem[] = [
+    { id: 'hr_nozzle_condition', label: 'Check nozzle for correct spray pattern', type: 'boolean' },
+    { id: 'hr_hose_condition', label: 'Inspect hose for cracks or kinks', type: 'boolean' },
+    { id: 'hr_drum_rotation', label: 'Ensure drum rotates freely', type: 'boolean' },
+    { id: 'hr_water_flow', label: 'Test water flow and pressure', type: 'boolean' },
+];
+
+export const valvesChecklist: ChecklistItem[] = [
+    { id: 'v_valve_open', label: 'Verify all sectional valves are in the open position', type: 'boolean' },
+    { id: 'v_valve_locked', label: 'Check that valves are locked or supervised', type: 'boolean' },
+    { id: 'v_accessibility', label: 'Ensure valves are accessible and not obstructed', type: 'boolean' },
+    { id: 'v_labeling', label: 'Confirm correct labeling of valves', type: 'boolean' },
+];
+
+export const waterTankChecklist: ChecklistItem[] = [
+    { id: 'wt_water_level', label: 'Check water level is full', type: 'boolean' },
+    { id: 'wt_tank_integrity', label: 'Inspect tank for leaks or corrosion', type: 'boolean' },
+    { id: 'wt_inlet_valve', label: 'Verify ballcock/inlet valve is working', type: 'boolean' },
+    { id: 'wt_overflow_pipe', label: 'Ensure overflow pipe is clear', type: 'boolean' },
+];
+
+export const yardHydrantChecklist: ChecklistItem[] = [
+    { id: 'yh_accessibility', label: 'Ensure hydrant is accessible to fire brigade', type: 'boolean' },
+    { id: 'yh_outlet_caps', label: 'Check that outlet caps are in place and not damaged', type: 'boolean' },
+    { id: 'yh_drainage', label: 'Verify proper drainage around the hydrant', type: 'boolean' },
+    { id: 'yh_physical_damage', label: 'Inspect for any physical damage from vehicles', type: 'boolean' },
+];
+
 
 export const complianceData = [
   { month: 'Jan', score: 85 },
@@ -198,10 +249,11 @@ export const dgTankChecklist: ChecklistItem[] = [
 ];
 
 export const pumpsChecklist: ChecklistItem[] = [
-  { id: 'p_log_hours', label: 'Log generator running hours', type: 'text' },
+  { id: 'p_log_diesel_level', label: 'Log diesel level and top up if required', type: 'text' },
+  { id: 'p_check_oil_level', label: 'Check engine oil level', type: 'boolean' },
   { id: 'p_assess_seal', label: 'Assess pump seal for leakage', type: 'boolean' },
-  { id: 'p_check_alignment', label: 'Check motor and pump alignment', type: 'boolean' },
-  { id: 'p_verify_panel_status', label: 'Verify starter panel status', type: 'boolean' },
+  { id: 'p_check_battery_voltage', label: 'Check battery voltage and terminal tightness', type: 'boolean' },
+  { id: 'p_verify_panel_status', label: 'Verify starter panel status is in Auto', type: 'boolean' },
   { id: 'p_submit_report', label: 'Submit pump report', type: 'boolean' },
 ];
 
