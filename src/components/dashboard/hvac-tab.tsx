@@ -3,13 +3,17 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Thermometer, Wind, Snowflake, Droplets, ToyBrick, Gauge } from "lucide-react";
+import { ArrowLeft, Thermometer, Wind, Snowflake, Droplets, ToyBrick, Gauge, Fan, Leaf } from "lucide-react";
 
 import { ChillerChecklist } from "./hvac/chiller-checklist";
 import { CoolingTowerChecklist } from "./hvac/cooling-tower-checklist";
 import { CondenserChecklist } from "./hvac/condenser-checklist";
 import { AHUChecklist } from "./hvac/ahu-checklist";
 import { FCUChecklist } from "./hvac/fcu-checklist";
+import { RoomTemperatureChecklist } from "./hvac/room-temperature-checklist";
+import { VentilationFansChecklist } from "./hvac/ventilation-fans-checklist";
+import { AirQualitySensorsChecklist } from "./hvac/air-quality-sensors-checklist";
+
 
 type HVACModule =
   | "chiller"
@@ -17,7 +21,9 @@ type HVACModule =
   | "condenser"
   | "ahu"
   | "fcu"
-  | "roomTemp";
+  | "roomTemp"
+  | "ventilation"
+  | "airQuality";
 
 const modules: { id: HVACModule; name: string; icon: React.ElementType }[] = [
   { id: "chiller", name: "Chiller", icon: Snowflake },
@@ -26,6 +32,8 @@ const modules: { id: HVACModule; name: string; icon: React.ElementType }[] = [
   { id: "ahu", name: "AHUs", icon: ToyBrick },
   { id: "fcu", name: "FCUs", icon: Gauge },
   { id: "roomTemp", name: "Room Temperature", icon: Thermometer },
+  { id: "ventilation", name: "Ventilation Fans", icon: Fan },
+  { id: "airQuality", name: "Air Quality Sensors", icon: Leaf },
 ];
 
 export function HVACTab() {
@@ -43,6 +51,12 @@ export function HVACTab() {
         return <AHUChecklist />;
       case "fcu":
         return <FCUChecklist />;
+      case "roomTemp":
+        return <RoomTemperatureChecklist />;
+      case "ventilation":
+        return <VentilationFansChecklist />;
+      case "airQuality":
+        return <AirQualitySensorsChecklist />;
       default:
         return (
           <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">

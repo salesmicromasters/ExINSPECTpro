@@ -267,36 +267,65 @@ export const emergencyLightingChecklist: ChecklistItem[] = [
 
 // HVAC Checklists
 export const chillerChecklist: ChecklistItem[] = [
-  { id: 'chiller_pressure', label: 'Check condenser and evaporator pressure', type: 'text' },
-  { id: 'chiller_oil_level', label: 'Check compressor oil level', type: 'text' },
-  { id: 'chiller_approach_temp', label: 'Check approach temperature', type: 'text' },
-  { id: 'chiller_report', label: 'Submit Chiller report', type: 'boolean' },
+  { id: 'chiller_hours', label: 'Log compressor running hours', type: 'text' },
+  { id: 'chiller_pressure', label: 'Check refrigerant pressure levels', type: 'text' },
+  { id: 'chiller_coil_clean', label: 'Verify condenser coil cleanliness', type: 'boolean' },
+  { id: 'chiller_oil_level', label: 'Inspect oil level and temperature', type: 'text' },
+  { id: 'chiller_water_temp', label: 'Confirm chilled water inlet/outlet temp', type: 'text' },
+  { id: 'chiller_vibration', label: 'Check vibration and noise levels', type: 'boolean' },
+  { id: 'chiller_report', label: 'Submit chiller report', type: 'boolean' },
 ];
 
 export const coolingTowerChecklist: ChecklistItem[] = [
-  { id: 'ct_water_level', label: 'Check water level in basin', type: 'text' },
-  { id: 'ct_fan_motor', label: 'Check fan motor for noise/vibration', type: 'boolean' },
-  { id: 'ct_water_quality', label: 'Check water quality and TDS', type: 'text' },
-  { id: 'ct_report', label: 'Submit Cooling Tower report', type: 'boolean' },
+  { id: 'ct_motor_amps', label: 'Log motor amps and fan status', type: 'text' },
+  { id: 'ct_fill_drift', label: 'Check fill and drift condition', type: 'boolean' },
+  { id: 'ct_water_dist', label: 'Verify water distribution uniformity', type: 'boolean' },
+  { id: 'ct_basin_debris', label: 'Inspect basin for algae or debris', type: 'boolean' },
+  { id: 'ct_bleed_off', label: 'Confirm bleed-off valve operation', type: 'boolean' },
+  { id: 'ct_report', label: 'Submit cooling tower report', type: 'boolean' },
 ];
 
 export const condenserChecklist: ChecklistItem[] = [
-  { id: 'cond_pressure', label: 'Check pump pressures (in/out)', type: 'text' },
-  { id: 'cond_flow_rate', label: 'Check water flow rate', type: 'text' },
-  { id: 'cond_leak_check', label: 'Inspect for water leakage', type: 'boolean' },
-  { id: 'cond_report', label: 'Submit Condenser report', type: 'boolean' },
+  { id: 'cond_coil_clean', label: 'Inspect coil cleanliness', type: 'boolean' },
+  { id: 'cond_fan_motor', label: 'Check fan motor operation (Noise, vibration, RPM)', type: 'text' },
+  { id: 'cond_drain_clear', label: 'Verify drain line clearance', type: 'boolean' },
+  { id: 'cond_report', label: 'Submit condenser report', type: 'boolean' },
 ];
 
 export const ahuChecklist: ChecklistItem[] = [
-  { id: 'ahu_filter_pressure', label: 'Check filter pressure drop', type: 'text' },
-  { id: 'ahu_belt_tension', label: 'Check fan belt tension and condition', type: 'boolean' },
-  { id: 'ahu_coil_cleaning', label: 'Check cooling coil for cleanliness', type: 'boolean' },
+  { id: 'ahu_filter_inspect', label: 'Inspect air filters (Replace if clogged)', type: 'boolean' },
+  { id: 'ahu_coil_clean', label: 'Check coil fin cleanliness', type: 'boolean' },
+  { id: 'ahu_damper_op', label: 'Verify damper operation', type: 'boolean' },
+  { id: 'ahu_belt_tension', label: 'Confirm belt tension and alignment', type: 'boolean' },
+  { id: 'ahu_air_temp', label: 'Log supply and return air temp (Delta T)', type: 'text' },
   { id: 'ahu_report', label: 'Submit AHU report', type: 'boolean' },
 ];
 
 export const fcuChecklist: ChecklistItem[] = [
-  { id: 'fcu_filter_clean', label: 'Check and clean filter', type: 'boolean' },
-  { id: 'fcu_thermostat', label: 'Verify thermostat operation', type: 'boolean' },
-  { id: 'fcu_condensate_drain', label: 'Check condensate drain for blockage', type: 'boolean' },
+  { id: 'fcu_drain_pan', label: 'Check drain pan and line for blockage', type: 'boolean' },
+  { id: 'fcu_fan_motor', label: 'Inspect fan motor and noise', type: 'boolean' },
+  { id: 'fcu_thermostat', label: 'Verify thermostat response', type: 'boolean' },
+  { id: 'fcu_room_temp', label: 'Log room air temperature', type: 'text' },
   { id: 'fcu_report', label: 'Submit FCU report', type: 'boolean' },
+];
+
+export const roomTemperatureChecklist: ChecklistItem[] = [
+  { id: 'rt_log_temp', label: 'Log room temperature (sensor/manual)', type: 'text' },
+  { id: 'rt_diffuser_flow', label: 'Verify diffuser airflow', type: 'boolean' },
+  { id: 'rt_humidity', label: 'Confirm humidity levels (if applicable)', type: 'text' },
+  { id: 'rt_report', label: 'Submit room climate report', type: 'boolean' },
+];
+
+export const ventilationFansChecklist: ChecklistItem[] = [
+  { id: 'vf_fan_blades', label: 'Inspect fan blades and motor (Clean/lubricate)', type: 'boolean' },
+  { id: 'vf_duct_insulation', label: 'Check duct insulation integrity', type: 'boolean' },
+  { id: 'vf_airflow', label: 'Verify airflow across zones (Anemometer)', type: 'text' },
+  { id: 'vf_report', label: 'Submit ventilation report', type: 'boolean' },
+];
+
+export const airQualitySensorsChecklist: ChecklistItem[] = [
+  { id: 'aqs_test_iaq', label: 'Test indoor air quality (IAQ) sensor (CO₂, PM2.5, VOCs)', type: 'text' },
+  { id: 'aqs_verify_cal', label: 'Verify sensor calibration', type: 'boolean' },
+  { id: 'aqs_check_sensors', label: 'Check humidity and temperature sensors', type: 'boolean' },
+  { id: 'aqs_report', label: 'Submit IAQ report', type: 'boolean' },
 ];
