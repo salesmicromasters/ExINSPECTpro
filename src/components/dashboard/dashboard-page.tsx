@@ -9,8 +9,11 @@ import { SecurityTab } from "./security-tab";
 import { EAndMTab } from "./e-and-m-tab";
 import { HVACTab } from "./hvac-tab";
 import { UtilitiesTab } from "./utilities-tab";
+import { useModuleSettings } from "@/context/module-settings-context";
 
 export function DashboardPage() {
+  const { settings } = useModuleSettings();
+
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -24,38 +27,52 @@ export function DashboardPage() {
       <Tabs defaultValue="overview">
         <TabsList>
           <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="fire">Fire Protection</TabsTrigger>
-          <TabsTrigger value="admin">General Admin</TabsTrigger>
-          <TabsTrigger value="housekeeping">Housekeeping</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="eandm">E & M</TabsTrigger>
-          <TabsTrigger value="hvac">HVAC</TabsTrigger>
-          <TabsTrigger value="utilities">Utilities</TabsTrigger>
+          {settings.fireProtection && <TabsTrigger value="fire">Fire Protection</TabsTrigger>}
+          {settings.generalAdmin && <TabsTrigger value="admin">General Admin</TabsTrigger>}
+          {settings.housekeeping && <TabsTrigger value="housekeeping">Housekeeping</TabsTrigger>}
+          {settings.security && <TabsTrigger value="security">Security</TabsTrigger>}
+          {settings.eAndM && <TabsTrigger value="eandm">E & M</TabsTrigger>}
+          {settings.hvac && <TabsTrigger value="hvac">HVAC</TabsTrigger>}
+          {settings.utilities && <TabsTrigger value="utilities">Utilities</TabsTrigger>}
         </TabsList>
         <TabsContent value="overview">
           <OverviewTab />
         </TabsContent>
-        <TabsContent value="fire">
-          <FireProtectionTab />
-        </TabsContent>
-        <TabsContent value="admin">
-          <GeneralAdminTab />
-        </TabsContent>
-        <TabsContent value="housekeeping">
-          <HousekeepingTab />
-        </TabsContent>
-        <TabsContent value="security">
-          <SecurityTab />
-        </TabsContent>
-        <TabsContent value="eandm">
-          <EAndMTab />
-        </TabsContent>
-        <TabsContent value="hvac">
-          <HVACTab />
-        </TabsContent>
-        <TabsContent value="utilities">
-          <UtilitiesTab />
-        </TabsContent>
+        {settings.fireProtection && (
+          <TabsContent value="fire">
+            <FireProtectionTab />
+          </TabsContent>
+        )}
+        {settings.generalAdmin && (
+          <TabsContent value="admin">
+            <GeneralAdminTab />
+          </TabsContent>
+        )}
+        {settings.housekeeping && (
+          <TabsContent value="housekeeping">
+            <HousekeepingTab />
+          </TabsContent>
+        )}
+        {settings.security && (
+          <TabsContent value="security">
+            <SecurityTab />
+          </TabsContent>
+        )}
+        {settings.eAndM && (
+          <TabsContent value="eandm">
+            <EAndMTab />
+          </TabsContent>
+        )}
+        {settings.hvac && (
+          <TabsContent value="hvac">
+            <HVACTab />
+          </TabsContent>
+        )}
+        {settings.utilities && (
+          <TabsContent value="utilities">
+            <UtilitiesTab />
+          </TabsContent>
+        )}
       </Tabs>
     </div>
   );

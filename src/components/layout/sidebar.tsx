@@ -45,9 +45,12 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
+import { useModuleSettings } from "@/context/module-settings-context";
 
 export function AppSidebar() {
   const [onboardOpen, setOnboardOpen] = useState(false);
+  const { settings } = useModuleSettings();
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -128,46 +131,62 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel>Modules</SidebarGroupLabel>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <ClipboardList /> General Admin
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Home /> Housekeeping
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Shield /> Security
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Flame /> Fire Protection
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Wrench /> E & M
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Thermometer /> HVAC
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <BadgeCheck /> Safety & Compliance
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Layers /> Utilities
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {settings.generalAdmin && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <ClipboardList /> General Admin
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.housekeeping && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <Home /> Housekeeping
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.security && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <Shield /> Security
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.fireProtection && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <Flame /> Fire Protection
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.eAndM && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <Wrench /> E & M
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.hvac && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <Thermometer /> HVAC
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.safetyAndCompliance && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <BadgeCheck /> Safety & Compliance
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {settings.utilities && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                  <Layers /> Utilities
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
@@ -175,9 +194,11 @@ export function AppSidebar() {
         <Separator className="mb-2" />
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#">
-              <Settings />
-              Settings
+            <SidebarMenuButton href="/settings" asChild>
+              <Link href="/settings">
+                <Settings />
+                Settings
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
