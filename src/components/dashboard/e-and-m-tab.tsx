@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Zap, CircuitBoard, Lightbulb, BatteryCharging, Wind, Waves, Network, Rss, Combine, Sigma } from "lucide-react";
+import { ArrowLeft, Zap, Rss, Combine, Waves, Network, Lightbulb, BatteryCharging, Wind, Sigma } from "lucide-react";
 
 import { IncomerMainsChecklist } from "./e-and-m/incomer-mains-checklist";
-import { DGRoomChecklist } from "./e-and-m/dg-room-checklist";
-import { DGTankChecklist } from "./e-and-m/dg-tank-checklist";
+import { DGSetChecklist } from "./e-and-m/dg-set-checklist";
 import { PumpsChecklist } from "./e-and-m/pumps-checklist";
 import { TransformerChecklist } from "./e-and-m/transformer-checklist";
 import { MCCPanelsChecklist } from "./e-and-m/mcc-panels-checklist";
@@ -20,8 +19,7 @@ import { EmergencyLightingChecklist } from "./e-and-m/emergency-lighting-checkli
 
 type EAndMModule =
   | "incomerMains"
-  | "dgRoom"
-  | "dgTank"
+  | "dgSet"
   | "pumps"
   | "transformer"
   | "mccPanels"
@@ -34,11 +32,10 @@ type EAndMModule =
 
 const modules: { id: EAndMModule; name: string; icon: React.ElementType }[] = [
   { id: "incomerMains", name: "Incomer Mains", icon: Zap },
-  { id: "dgRoom", name: "DG Room", icon: Rss },
-  { id: "dgTank", name: "DG Tank", icon: Combine },
+  { id: "dgSet", name: "DG Set", icon: Rss },
   { id: "pumps", name: "Pumps", icon: Waves },
   { id: "transformer", name: "Transformer", icon: Sigma },
-  { id: "mccPanels", name: "MCC Panels", icon: CircuitBoard },
+  { id: "mccPanels", name: "MCC Panels", icon: Combine },
   { id: "distributionPanels", name: "Distribution Panels", icon: Network },
   { id: "lightingPanels", name: "Lighting Panels", icon: Lightbulb },
   { id: "ups", name: "UPS", icon: Wind },
@@ -54,10 +51,8 @@ export function EAndMTab() {
     switch (selectedModule) {
       case "incomerMains":
         return <IncomerMainsChecklist />;
-      case "dgRoom":
-        return <DGRoomChecklist />;
-      case "dgTank":
-        return <DGTankChecklist />;
+      case "dgSet":
+        return <DGSetChecklist />;
       case "pumps":
         return <PumpsChecklist />;
       case "transformer":
@@ -91,7 +86,7 @@ export function EAndMTab() {
       <div>
         <Button variant="ghost" onClick={() => setSelectedModule(null)} className="mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to {moduleName}
+          Back to E & M Modules
         </Button>
         {renderModuleContent()}
       </div>

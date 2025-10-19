@@ -295,29 +295,65 @@ export const incomerMainsChecklist: ChecklistItem[] = [
   { id: 'im_submit_report', label: 'Submit incomer report', type: 'boolean' },
 ];
 
-export const dgRoomChecklist: ChecklistItem[] = [
-  { id: 'dgr_check_meters', label: 'Check DG meters for normal readings', type: 'boolean' },
-  { id: 'dgr_verify_status', label: 'Verify engine and alternator stop status', type: 'boolean' },
-  { id: 'dgr_assess_terminals', label: 'Assess battery terminals for oxidation', type: 'boolean' },
-  { id: 'dgr_inspect_filters', label: 'Inspect exhaust and air filters', type: 'boolean' },
-  { id: 'dgr_confirm_mode', label: 'Confirm auto/manual mode status', type: 'boolean' },
-  { id: 'dgr_submit_report', label: 'Submit DG room report', type: 'boolean' },
+export const dgSetDailyChecklist: ChecklistItem[] = [
+    { id: 'dgd_eng_hours_rpm', label: 'Log DG running hours and RPM readings', type: 'text' },
+    { id: 'dgd_eng_pressure_temp', label: 'Check oil pressure, coolant temperature, and fuel pressure', type: 'text' },
+    { id: 'dgd_eng_mode', label: 'Verify auto/manual mode status', type: 'boolean' },
+    { id: 'dgd_eng_stop_status', label: 'Confirm engine stop status indicator', type: 'boolean' },
+    { id: 'dgd_alt_readings', label: 'Check voltage, frequency, and load readings', type: 'text' },
+    { id: 'dgd_bat_terminals', label: 'Inspect terminals for corrosion and tightness', type: 'boolean' },
+    { id: 'dgd_bat_voltage', label: 'Verify battery voltage and charging status', type: 'text' },
+    { id: 'dgd_fuel_level', label: 'Check fuel level and refill log', type: 'text' },
+    { id: 'dgd_fuel_leaks', label: 'Inspect for leaks or seepage', type: 'boolean' },
+    { id: 'dgd_exhaust_pipe', label: 'Confirm exhaust pipe secure and leak-free', type: 'boolean' },
+    { id: 'dgd_exhaust_filter', label: 'Check air filter cleanliness', type: 'boolean' },
+    { id: 'dgd_cool_fan', label: 'Verify radiator fan operation', type: 'boolean' },
+    { id: 'dgd_cool_level', label: 'Check coolant level and overflow tank', type: 'boolean' },
+    { id: 'dgd_panel_indicators', label: 'Confirm indicator lights and alarms are normal', type: 'boolean' },
+    { id: 'dgd_panel_breaker', label: 'Check breaker status and earthing', type: 'boolean' },
+    { id: 'dgd_acoustic_insulation', label: 'Inspect for noise insulation integrity', type: 'boolean' },
+    { id: 'dgd_acoustic_locks', label: 'Check door locks and ventilation louvers', type: 'boolean' },
+    { id: 'dgd_general_clean', label: 'Clean DG area and remove debris', type: 'boolean' },
+    { id: 'dgd_general_submit', label: 'Submit DG daily report with photos and comments', type: 'boolean' },
 ];
 
-export const dgTankChecklist: ChecklistItem[] = [
-  { id: 'dgt_assess_corrosion', label: 'Assess external corrosion status', type: 'boolean' },
-  { id: 'dgt_ensure_vent', label: 'Ensure vent is open for breathing', type: 'boolean' },
-  { id: 'dgt_verify_leakages', label: 'Verify leakages in or near tank', type: 'boolean' },
-  { id: 'dgt_check_fuel_level', label: 'Check fuel level and refill log', type: 'text' },
-  { id: 'dgt_submit_report', label: 'Submit DG tank report', type: 'boolean' },
+export const dgSetWeeklyChecklist: ChecklistItem[] = [
+    { id: 'dgw_fuel_vent', label: 'Ensure vent is open for breathing', type: 'boolean' },
+    { id: 'dgw_fuel_corrosion', label: 'Check for corrosion on tank surface', type: 'boolean' },
+    { id: 'dgw_fuel_bund', label: 'Inspect bund wall and drain valve', type: 'boolean' },
+    { id: 'dgw_lube_grease', label: 'Apply grease to moving parts', type: 'boolean' },
+    { id: 'dgw_lube_oil', label: 'Check engine oil level and top-up', type: 'boolean' },
+    { id: 'dgw_exhaust_silencer', label: 'Inspect silencer and vibration mounts', type: 'boolean' },
+    { id: 'dgw_cool_flush', label: 'Flush radiator if needed', type: 'boolean' },
+    { id: 'dgw_general_signage', label: 'Verify signage and safety labels', type: 'boolean' },
+    { id: 'dgw_general_submit', label: 'Submit DG weekly audit', type: 'boolean' },
 ];
+
+export const dgSetMonthlyChecklist: ChecklistItem[] = [
+    { id: 'dgm_eng_hours', label: 'Log cumulative running hours', type: 'text' },
+    { id: 'dgm_eng_pm', label: 'Perform preventive maintenance (PM)', type: 'boolean' },
+    { id: 'dgm_eng_oil_filters', label: 'Replace engine oil and filters', type: 'boolean' },
+    { id: 'dgm_alt_insulation', label: 'Check insulation resistance', type: 'text' },
+    { id: 'dgm_alt_avr', label: 'Inspect AVR and excitation system', type: 'boolean' },
+    { id: 'dgm_bat_load_test', label: 'Perform load test', type: 'boolean' },
+    { id: 'dgm_bat_electrolyte', label: 'Replace electrolyte (if applicable)', type: 'boolean' },
+    { id: 'dgm_fuel_filters', label: 'Clean fuel filters and strainers', type: 'boolean' },
+    { id: 'dgm_fuel_lines', label: 'Inspect fuel lines and clamps', type: 'boolean' },
+    { id: 'dgm_cool_coolant', label: 'Replace coolant (if due)', type: 'boolean' },
+    { id: 'dgm_cool_thermostat', label: 'Check thermostat operation', type: 'boolean' },
+    { id: 'dgm_panel_alarms', label: 'Test alarms and auto-start logic', type: 'boolean' },
+    { id: 'dgm_panel_logs', label: 'Review event logs and faults', type: 'boolean' },
+    { id: 'dgm_acoustic_foam', label: 'Inspect soundproofing foam', type: 'boolean' },
+    { id: 'dgm_acoustic_rust', label: 'Check for rust or water ingress', type: 'boolean' },
+    { id: 'dgm_general_submit', label: 'Submit DG monthly health report', type: 'boolean' },
+];
+
 
 export const pumpsChecklist: ChecklistItem[] = [
-  { id: 'p_log_diesel_level', label: 'Log diesel level and top up if required', type: 'text' },
-  { id: 'p_check_oil_level', label: 'Check engine oil level', type: 'boolean' },
+  { id: 'p_log_diesel_level', label: 'Log generator running hours', type: 'text' },
   { id: 'p_assess_seal', label: 'Assess pump seal for leakage', type: 'boolean' },
-  { id: 'p_check_battery_voltage', label: 'Check battery voltage and terminal tightness', type: 'boolean' },
-  { id: 'p_verify_panel_status', label: 'Verify starter panel status is in Auto', type: 'boolean' },
+  { id: 'p_check_motor_alignment', label: 'Check motor and pump alignment', type: 'boolean' },
+  { id: 'p_verify_panel_status', label: 'Verify starter panel status', type: 'boolean' },
   { id: 'p_submit_report', label: 'Submit pump report', type: 'boolean' },
 ];
 
