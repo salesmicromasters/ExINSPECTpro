@@ -78,10 +78,10 @@ export function AppSidebar() {
             <CollapsibleContent>
               <SidebarMenuSub>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><MapPin />City</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="#"><Landmark />Country</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><Landmark />Location</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="#"><MapPin />City</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
                   <SidebarMenuSubButton href="#"><Building />Facility</SidebarMenuSubButton>
