@@ -1,3 +1,4 @@
+
 export type UserRole = "corporate-head" | "facility-manager" | "supervisor" | "operator" | "technician";
 
 export type Permission = 
