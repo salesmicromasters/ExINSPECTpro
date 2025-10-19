@@ -10,9 +10,16 @@ import { EAndMTab } from "./e-and-m-tab";
 import { HVACTab } from "./hvac-tab";
 import { UtilitiesTab } from "./utilities-tab";
 import { useModuleSettings } from "@/context/module-settings-context";
+import { useUser } from "@/context/user-context";
+import { CorporateDashboard } from "./corporate-dashboard";
 
 export function DashboardPage() {
   const { settings } = useModuleSettings();
+  const { hasPermission } = useUser();
+
+  if (hasPermission("view:corporate-dashboard")) {
+    return <CorporateDashboard />;
+  }
 
   return (
     <div className="flex flex-col gap-4">

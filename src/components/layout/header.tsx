@@ -9,11 +9,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useUser } from "@/context/user-context";
+import { USERS, USER_ROLES } from "@/lib/roles";
 
 export function AppHeader() {
+  const { user, setUser } = useUser();
+
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm lg:px-6">
       <div className="md:hidden">
@@ -40,13 +46,21 @@ export function AppHeader() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar>
-                <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" />
-                <AvatarFallback>FM</AvatarFallback>
+                <AvatarImage src={user.avatar} />
+                <AvatarFallback>{user.fallback}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Facility Manager</DropdownMenuLabel>
+            <DropdownMenuLabel>{user.name}</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{USER_ROLES[user.role].name}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>Switch User</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={user.id} onValueChange={(id) => setUser(USERS.find(u => u.id === id)!)}>
+              {USERS.map(u => (
+                <DropdownMenuRadioItem key={u.id} value={u.id}>{u.name}</DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
