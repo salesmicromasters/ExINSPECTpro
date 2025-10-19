@@ -161,7 +161,7 @@ export const adminLogsDailyChecks: ChecklistItem[] = [
     { id: 'admin_log_visitor_entries', label: 'Record visitor entries and exits', type: 'boolean' },
     { id: 'admin_log_incidents', label: 'Log facility incidents or maintenance requests', type: 'boolean' },
     { id: 'admin_update_handover_notes', label: 'Update shift handover notes', type: 'boolean' },
-    { id: 'admin_submit_daily_log', type: 'boolean' },
+    { id: 'admin_submit_daily_log', label: 'Submit daily admin log', type: 'boolean' },
 ];
 
 export const adminLogsWeeklyChecks: ChecklistItem[] = [
@@ -190,6 +190,7 @@ export const washroomCleaningDaily: ChecklistItem[] = [
     { id: 'wc_refill_soap', label: 'Refill soap and sanitizer dispensers', type: 'boolean' },
     { id: 'wc_check_lights', label: 'Check lighting and exhaust fans for proper function', type: 'boolean' },
     { id: 'wc_report_leaks', label: 'Report any plumbing leaks or broken fixtures', type: 'boolean' },
+    { id: 'wc_report_electrical', label: 'Report any Electrical problems', type: 'boolean' },
 ];
 
 
