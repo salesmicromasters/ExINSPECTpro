@@ -113,3 +113,58 @@ export const accessControlMonthlyChecks: ChecklistItem[] = [
   { id: 'ac_review_permissions', label: 'Review and update access permissions', type: 'boolean' },
   { id: 'ac_check_hardware', label: 'Check physical condition of locks and readers', type: 'boolean' },
 ];
+
+export const buildingPatrolsChecklist: ChecklistItem[] = [
+  { id: 'bp_check_doors', label: 'Check all entry/exit doors are locked', type: 'boolean' },
+  { id: 'bp_inspect_windows', label: 'Inspect windows and glass partitions', type: 'boolean' },
+  { id: 'bp_verify_lighting', label: 'Verify lighting in corridors and stairwells', type: 'boolean' },
+  { id: 'bp_check_fire_exits', label: 'Confirm fire exits are unobstructed', type: 'boolean' },
+  { id: 'bp_check_server_logs', label: 'Check server room access logs', type: 'boolean' },
+  { id: 'bp_log_unauthorized', label: 'Log unauthorized access attempts', type: 'boolean' },
+  { id: 'bp_submit_report', label: 'Submit patrol report', type: 'boolean' },
+];
+
+export const perimeterChecksChecklist: ChecklistItem[] = [
+  { id: 'pc_inspect_fence', label: 'Inspect fence integrity and fastenings', type: 'boolean' },
+  { id: 'pc_verify_locks', label: 'Verify gate locks and hinges', type: 'boolean' },
+  { id: 'pc_test_sensors', label: 'Test perimeter motion sensors', type: 'boolean' },
+  { id: 'pc_confirm_cctv', label: 'Confirm CCTV coverage of perimeter', type: 'boolean' },
+  { id: 'pc_check_signage', label: 'Check signage visibility (No Trespassing, etc.)', type: 'boolean' },
+  { id: 'pc_submit_audit', label: 'Submit perimeter audit', type: 'boolean' },
+];
+
+export const parcelScreeningChecklist: ChecklistItem[] = [
+  { id: 'ps_inspect_package', label: 'Inspect package exterior for damage', type: 'boolean' },
+  { id: 'ps_verify_details', label: 'Verify sender and recipient details', type: 'boolean' },
+  { id: 'ps_conduct_scan', label: 'Conduct X-ray scan (if available)', type: 'boolean' },
+  { id: 'ps_check_prohibited', label: 'Check for prohibited items', type: 'boolean' },
+  { id: 'ps_log_delivery', label: 'Log delivery time and handover', type: 'boolean' },
+  { id: 'ps_submit_report', label: 'Submit parcel screening report', type: 'boolean' },
+];
+
+export const surveillanceSystemChecklist: ChecklistItem[] = [
+  { id: 'ss_verify_cameras', label: 'Verify all cameras are online', type: 'boolean' },
+  { id: 'ss_review_logs', label: 'Review recording logs for gaps', type: 'boolean' },
+  { id: 'ss_adjust_angles', label: 'Adjust camera angles for coverage', type: 'boolean' },
+  { id: 'ss_clean_lenses', label: 'Clean camera lenses', type: 'boolean' },
+  { id: 'ss_test_playback', label: 'Test playback and export functionality', type: 'boolean' },
+  { id: 'ss_submit_report', label: 'Submit surveillance health report', type: 'boolean' },
+];
+
+export const incidentReportingChecklist: ChecklistItem[] = [
+  { id: 'ir_capture_details', label: 'Capture incident details (time, location, type, severity)', type: 'text' },
+  { id: 'ir_attach_evidence', label: 'Attach photo or video evidence', type: 'boolean' },
+  { id: 'ir_classify_incident', label: 'Classify incident (e.g., theft, fire)', type: 'text' },
+  { id: 'ir_assign_investigator', label: 'Assign investigator or escalation path', type: 'text' },
+  { id: 'ir_log_witness', label: 'Log witness statements (audio/text)', type: 'boolean' },
+  { id: 'ir_submit_report', label: 'Submit incident report', type: 'boolean' },
+];
+
+export const emergencyProceduresChecklist: ChecklistItem[] = [
+  { id: 'ep_schedule_drill', label: 'Schedule fire drill', type: 'boolean' },
+  { id: 'ep_test_alarms', label: 'Test alarm systems', type: 'boolean' },
+  { id: 'ep_verify_lighting', label: 'Verify emergency lighting', type: 'boolean' },
+  { id: 'ep_confirm_routes', label: 'Confirm evacuation routes are clear', type: 'boolean' },
+  { id: 'ep_conduct_assembly', label: 'Conduct assembly point verification', type: 'boolean' },
+  { id: 'ep_submit_report', label: 'Submit emergency readiness report', type: 'boolean' },
+];

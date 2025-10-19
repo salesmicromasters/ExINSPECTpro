@@ -5,6 +5,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, DoorOpen, Fence, Building, PackageSearch, Video, ShieldAlert, AlarmClock } from "lucide-react";
 import { AccessControlChecklist } from "./security/access-control-checklist";
+import { BuildingPatrolsChecklist } from "./security/building-patrols-checklist";
+import { PerimeterChecksChecklist } from "./security/perimeter-checks-checklist";
+import { ParcelScreeningChecklist } from "./security/parcel-screening-checklist";
+import { SurveillanceSystemChecklist } from "./security/surveillance-system-checklist";
+import { IncidentReportingChecklist } from "./security/incident-reporting-checklist";
+import { EmergencyProceduresChecklist } from "./security/emergency-procedures-checklist";
+
 
 type SecurityModule =
   | "accessControl"
@@ -32,6 +39,18 @@ export function SecurityTab() {
     switch (selectedModule) {
       case "accessControl":
         return <AccessControlChecklist />;
+      case "patrols":
+        return <BuildingPatrolsChecklist />;
+      case "perimeter":
+        return <PerimeterChecksChecklist />;
+      case "parcels":
+        return <ParcelScreeningChecklist />;
+      case "surveillance":
+        return <SurveillanceSystemChecklist />;
+      case "incidents":
+        return <IncidentReportingChecklist />;
+      case "emergency":
+        return <EmergencyProceduresChecklist />;
       default:
         return (
           <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
@@ -47,7 +66,7 @@ export function SecurityTab() {
       <div>
         <Button variant="ghost" onClick={() => setSelectedModule(null)} className="mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to {moduleName}
+          Back to Security Modules
         </Button>
         {renderModuleContent()}
       </div>
