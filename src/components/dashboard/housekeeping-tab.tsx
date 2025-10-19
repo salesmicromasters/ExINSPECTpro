@@ -9,6 +9,7 @@ import { WashroomCleaningChecklist } from "./housekeeping/washroom-cleaning-chec
 import { CoffeeMachineChecklist } from "./housekeeping/coffee-machine-checklist";
 import { WaterDispenserChecklist } from "./housekeeping/water-dispenser-checklist";
 import { OfficeUpkeepingChecklist } from "./housekeeping/office-upkeeping-checklist";
+import { ConsumablesManagementChecklist } from "./housekeeping/consumables-management-checklist";
 
 type HousekeepingModule =
   | "general"
@@ -44,6 +45,8 @@ export function HousekeepingTab() {
         return <WaterDispenserChecklist />;
       case "office":
         return <OfficeUpkeepingChecklist />;
+      case "consumables":
+        return <ConsumablesManagementChecklist />;
       default:
         return (
           <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">

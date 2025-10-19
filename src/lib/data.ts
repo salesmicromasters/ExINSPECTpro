@@ -277,6 +277,19 @@ export const officeUpkeepingMonthly: ChecklistItem[] = [
     { id: 'ou_update_asset_register', label: 'Update asset register for moved or newly issued items', type: 'boolean' },
 ];
 
+export const consumablesManagementChecklist: ChecklistItem[] = [
+  { id: "cm_toilet_paper", label: "Check and log toilet paper stock", type: "numeric" },
+  { id: "cm_paper_towels", label: "Check and log paper towel stock", type: "numeric" },
+  { id: "cm_hand_soap", label: "Check and log hand soap stock", type: "numeric" },
+  { id: "cm_sanitizer", label: "Check and log hand sanitizer stock", type: "numeric" },
+  { id: "cm_trash_bags", label: "Check and log trash bag stock", type: "numeric" },
+  { id: "cm_coffee_beans", label: "Check and log coffee bean/premix stock", type: "numeric" },
+  { id: "cm_tea_bags", label: "Check and log tea bag stock", type: "numeric" },
+  { id: "cm_sugar", label: "Check and log sugar/sweetener stock", type: "numeric" },
+  { id: "cm_water_bottles", label: "Check and log water cooler bottle stock", type: "numeric" },
+  { id: "cm_cleaning_chemicals", label: "Check and log cleaning chemical stock", type: "numeric" },
+];
+
 
 // Security Checklists
 export const accessControlDailyChecks: ChecklistItem[] = [
