@@ -264,3 +264,39 @@ export const emergencyLightingChecklist: ChecklistItem[] = [
   { id: 'el_battery_duration', label: 'Check battery duration (monthly test)', type: 'text' },
   { id: 'el_report', label: 'Submit Emergency Lighting report', type: 'boolean' },
 ];
+
+// HVAC Checklists
+export const chillerChecklist: ChecklistItem[] = [
+  { id: 'chiller_pressure', label: 'Check condenser and evaporator pressure', type: 'text' },
+  { id: 'chiller_oil_level', label: 'Check compressor oil level', type: 'text' },
+  { id: 'chiller_approach_temp', label: 'Check approach temperature', type: 'text' },
+  { id: 'chiller_report', label: 'Submit Chiller report', type: 'boolean' },
+];
+
+export const coolingTowerChecklist: ChecklistItem[] = [
+  { id: 'ct_water_level', label: 'Check water level in basin', type: 'text' },
+  { id: 'ct_fan_motor', label: 'Check fan motor for noise/vibration', type: 'boolean' },
+  { id: 'ct_water_quality', label: 'Check water quality and TDS', type: 'text' },
+  { id: 'ct_report', label: 'Submit Cooling Tower report', type: 'boolean' },
+];
+
+export const condenserChecklist: ChecklistItem[] = [
+  { id: 'cond_pressure', label: 'Check pump pressures (in/out)', type: 'text' },
+  { id: 'cond_flow_rate', label: 'Check water flow rate', type: 'text' },
+  { id: 'cond_leak_check', label: 'Inspect for water leakage', type: 'boolean' },
+  { id: 'cond_report', label: 'Submit Condenser report', type: 'boolean' },
+];
+
+export const ahuChecklist: ChecklistItem[] = [
+  { id: 'ahu_filter_pressure', label: 'Check filter pressure drop', type: 'text' },
+  { id: 'ahu_belt_tension', label: 'Check fan belt tension and condition', type: 'boolean' },
+  { id: 'ahu_coil_cleaning', label: 'Check cooling coil for cleanliness', type: 'boolean' },
+  { id: 'ahu_report', label: 'Submit AHU report', type: 'boolean' },
+];
+
+export const fcuChecklist: ChecklistItem[] = [
+  { id: 'fcu_filter_clean', label: 'Check and clean filter', type: 'boolean' },
+  { id: 'fcu_thermostat', label: 'Verify thermostat operation', type: 'boolean' },
+  { id: 'fcu_condensate_drain', label: 'Check condensate drain for blockage', type: 'boolean' },
+  { id: 'fcu_report', label: 'Submit FCU report', type: 'boolean' },
+];

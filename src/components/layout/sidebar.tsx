@@ -12,6 +12,7 @@ import {
   Wrench,
   BadgeCheck,
   ClipboardList,
+  Thermometer,
 } from "lucide-react";
 import {
   Sidebar,
@@ -84,6 +85,11 @@ export function AppSidebar() {
             <SidebarMenuItem>
               <SidebarMenuButton href="#">
                 <Wrench /> E & M
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Thermometer /> HVAC
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
