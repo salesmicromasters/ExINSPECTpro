@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useSearchParams } from 'next/navigation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OverviewTab } from "@/components/dashboard/overview-tab";
 import { FireProtectionTab } from "@/components/dashboard/fire-protection-tab";
@@ -16,6 +18,9 @@ import { CorporateDashboard } from "./corporate-dashboard";
 export function DashboardPage() {
   const { settings } = useModuleSettings();
   const { hasPermission } = useUser();
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab') || 'overview';
+
 
   if (hasPermission("view:corporate-dashboard")) {
     return <CorporateDashboard />;
@@ -31,7 +36,7 @@ export function DashboardPage() {
           Welcome back, here's an overview of your facility's status.
         </p>
       </div>
-      <Tabs defaultValue="overview">
+      <Tabs value={tab}>
         <TabsList>
           <TabsTrigger value="overview">Overview</TabsTrigger>
           {settings.fireProtection && <TabsTrigger value="fire">Fire Protection</TabsTrigger>}

@@ -1,10 +1,11 @@
+
+import { Suspense } from "react";
 import { AppSidebar } from "@/components/layout/sidebar";
 import { AppHeader } from "@/components/layout/header";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { DashboardPage } from "@/components/dashboard/dashboard-page";
-import Link from "next/link";
 
-export default function Home() {
+function Dashboard() {
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -15,5 +16,13 @@ export default function Home() {
         </main>
       </SidebarInset>
     </SidebarProvider>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Dashboard />
+    </Suspense>
   );
 }

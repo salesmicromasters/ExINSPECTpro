@@ -133,59 +133,73 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel>Modules</SidebarGroupLabel>
           <SidebarMenu>
+            {settings.fireProtection && (
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/?tab=fire" asChild>
+                   <Link href="/?tab=fire">
+                      <Flame /> Fire Protection
+                   </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
             {settings.generalAdmin && (
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <ClipboardList /> General Admin
+                <SidebarMenuButton href="/?tab=admin" asChild>
+                  <Link href="/?tab=admin">
+                    <ClipboardList /> General Admin
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
             {settings.housekeeping && (
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <Home /> Housekeeping
+                <SidebarMenuButton href="/?tab=housekeeping" asChild>
+                  <Link href="/?tab=housekeeping">
+                    <Home /> Housekeeping
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
             {settings.security && (
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <Shield /> Security
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            )}
-            {settings.fireProtection && (
-              <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <Flame /> Fire Protection
+                <SidebarMenuButton href="/?tab=security" asChild>
+                  <Link href="/?tab=security">
+                    <Shield /> Security
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
             {settings.eAndM && (
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <Wrench /> E & M
+                <SidebarMenuButton href="/?tab=eandm" asChild>
+                  <Link href="/?tab=eandm">
+                    <Wrench /> E & M
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
             {settings.hvac && (
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <Thermometer /> HVAC
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            )}
-            {settings.safetyAndCompliance && (
-              <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                  <BadgeCheck /> Safety & Compliance
+                <SidebarMenuButton href="/?tab=hvac" asChild>
+                  <Link href="/?tab=hvac">
+                    <Thermometer /> HVAC
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
             {settings.utilities && (
               <SidebarMenuItem>
+                <SidebarMenuButton href="/?tab=utilities" asChild>
+                  <Link href="/?tab=utilities">
+                    <Layers /> Utilities
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+             {settings.safetyAndCompliance && (
+              <SidebarMenuItem>
                 <SidebarMenuButton href="#">
-                  <Layers /> Utilities
+                  <BadgeCheck /> Safety & Compliance
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
