@@ -25,6 +25,7 @@ import {
   HardDrive,
   Monitor,
   User,
+  LayoutGrid,
 } from "lucide-react";
 import {
   Sidebar,
@@ -90,6 +91,9 @@ export function AppSidebar() {
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
                   <SidebarMenuSubButton href="#"><Layers2 />Floor</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><LayoutGrid />Room / Zone</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
                   <SidebarMenuSubButton href="#"><HardDrive />Equipment</SidebarMenuSubButton>
