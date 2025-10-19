@@ -1,0 +1,41 @@
+import type { Asset, Inspection, Alert, ChecklistItem } from '@/lib/types';
+
+export const assets: Asset[] = [
+  { id: '1', type: 'hydrant', code: 'HYD-001', location: 'Gate A', status: 'active' },
+  { id: '2', type: 'pump', code: 'PMP-001', location: 'Pump House 1', status: 'active' },
+  { id: '3', type: 'sprinkler', code: 'SPK-L1-01', location: 'Level 1, Zone A', status: 'maintenance' },
+  { id: '4', type: 'hose_reel', code: 'HREEL-005', location: 'Basement 1', status: 'active' },
+];
+
+export const inspections: Inspection[] = [
+  { id: '1', assetCode: 'HYD-001', performedBy: 'John Doe', completedAt: '2025-10-19 10:30', status: 'submitted' },
+  { id: '2', assetCode: 'PMP-001', performedBy: 'Jane Smith', completedAt: '2025-10-19 09:45', status: 'approved' },
+  { id: '3', assetCode: 'SPK-L1-01', performedBy: 'John Doe', completedAt: '2025-10-18 14:00', status: 'approved' },
+];
+
+export const alerts: Alert[] = [
+  { id: '1', title: 'Hydrant pressure below threshold', severity: 'critical', assetCode: 'HYD-001', status: 'open' },
+  { id: '2', title: 'Pump battery backup low', severity: 'high', assetCode: 'PMP-001', status: 'in-progress' },
+  { id: '3', title: 'Sprinkler head damaged', severity: 'medium', assetCode: 'SPK-L1-01', status: 'closed' },
+];
+
+export const hydrantChecklist: ChecklistItem[] = [
+  { id: "valve_op", label: "Valve opens smoothly", type: "boolean" },
+  { id: "pressure", label: "Pressure gauge > 7 bar", type: "boolean" },
+  { id: "hose_coupling", label: "Hose coupling intact", type: "boolean" },
+  { id: "signage", label: "Signage visible", type: "boolean" },
+  { id: "area_clear", label: "Area clear", type: "boolean" },
+];
+
+export const complianceData = [
+  { month: 'Jan', score: 85 },
+  { month: 'Feb', score: 88 },
+  { month: 'Mar', score: 86 },
+  { month: 'Apr', score: 90 },
+  { month: 'May', score: 91 },
+  { month: 'Jun', score: 89 },
+  { month: 'Jul', score: 92 },
+  { month: 'Aug', score: 93 },
+  { month: 'Sep', score: 91 },
+  { month: 'Oct', score: 92 },
+];
