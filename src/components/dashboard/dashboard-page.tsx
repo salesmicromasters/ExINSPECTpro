@@ -8,6 +8,7 @@ import { HousekeepingTab } from "./housekeeping-tab";
 import { SecurityTab } from "./security-tab";
 import { EAndMTab } from "./e-and-m-tab";
 import { HVACTab } from "./hvac-tab";
+import { UtilitiesTab } from "./utilities-tab";
 
 export function DashboardPage() {
   return (
@@ -29,6 +30,7 @@ export function DashboardPage() {
           <TabsTrigger value="security">Security</TabsTrigger>
           <TabsTrigger value="eandm">E & M</TabsTrigger>
           <TabsTrigger value="hvac">HVAC</TabsTrigger>
+          <TabsTrigger value="utilities">Utilities</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <OverviewTab />
@@ -50,6 +52,9 @@ export function DashboardPage() {
         </TabsContent>
         <TabsContent value="hvac">
           <HVACTab />
+        </TabsContent>
+        <TabsContent value="utilities">
+          <UtilitiesTab />
         </TabsContent>
       </Tabs>
     </div>

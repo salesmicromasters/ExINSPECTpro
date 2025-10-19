@@ -13,6 +13,7 @@ import {
   BadgeCheck,
   ClipboardList,
   Thermometer,
+  Layers,
 } from "lucide-react";
 import {
   Sidebar,
@@ -95,6 +96,11 @@ export function AppSidebar() {
              <SidebarMenuItem>
               <SidebarMenuButton href="#">
                 <BadgeCheck /> Safety & Compliance
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Layers /> Utilities
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

@@ -330,3 +330,59 @@ export const airQualitySensorsChecklist: ChecklistItem[] = [
   { id: 'aqs_check_sensors', label: 'Check humidity and temperature sensors', type: 'boolean' },
   { id: 'aqs_report', label: 'Submit IAQ report', type: 'boolean' },
 ];
+
+// Utilities Checklists
+export const parkingLotDailyChecklist: ChecklistItem[] = [
+  { id: 'pl_lines_visible', label: 'Parking lines clearly visible and not faded', type: 'boolean' },
+  { id: 'pl_gates_operational', label: 'Entry/exit gates operational', type: 'boolean' },
+  { id: 'pl_no_spills', label: 'No oil spills or debris in parking zones', type: 'boolean' },
+  { id: 'pl_signage_intact', label: 'Signage (speed limit, direction) intact', type: 'boolean' },
+  { id: 'pl_lighting_functional', label: 'Lighting functional during night hours', type: 'boolean' },
+  { id: 'pl_submit_report', label: 'Submit parking lot report', type: 'boolean' },
+];
+
+export const parkingLotWeeklyChecklist: ChecklistItem[] = [
+  { id: 'pl_bollards_check', label: 'Check bollards and barriers for damage', type: 'boolean' },
+  { id: 'pl_cctv_coverage', label: 'Verify CCTV coverage of parking area', type: 'boolean' },
+  { id: 'pl_fire_extinguishers', label: 'Inspect fire extinguishers in parking zones', type: 'boolean' },
+  { id: 'pl_emergency_exits', label: 'Confirm emergency exits are accessible', type: 'boolean' },
+  { id: 'pl_submit_audit', label: 'Submit weekly audit', type: 'boolean' },
+];
+
+export const gardenDailyChecklist: ChecklistItem[] = [
+  { id: 'gd_water_plants', label: 'Water plants and lawn (manual or sprinkler)', type: 'boolean' },
+  { id: 'gd_remove_litter', label: 'Remove dry leaves and litter', type: 'boolean' },
+  { id: 'gd_check_plant_health', label: 'Check plant health and report pest signs', type: 'boolean' },
+  { id: 'gd_clean_paths', label: 'Clean walking paths and benches', type: 'boolean' },
+  { id: 'gd_submit_report', label: 'Submit garden upkeep report', type: 'boolean' },
+];
+
+export const gardenWeeklyChecklist: ChecklistItem[] = [
+  { id: 'gd_trim_hedges', label: 'Trim hedges and prune trees', type: 'boolean' },
+  { id: 'gd_inspect_irrigation', label: 'Inspect irrigation system (sprinklers, drip lines)', type: 'boolean' },
+  { id: 'gd_replace_plants', label: 'Replace dead plants or flowers', type: 'boolean' },
+  { id: 'gd_check_lighting', label: 'Check lighting around garden paths', type: 'boolean' },
+  { id: 'gd_submit_audit', label: 'Submit landscaping audit', type: 'boolean' },
+];
+
+export const waterSupplyDailyChecklist: ChecklistItem[] = [
+  { id: 'ws_check_tank_level', label: 'Check tank water level', type: 'boolean' },
+  { id: 'ws_verify_pump_op', label: 'Verify pump operation', type: 'boolean' },
+  { id: 'ws_inspect_float_valve', label: 'Inspect float valve and overflow', type: 'boolean' },
+  { id: 'ws_submit_report', label: 'Submit water supply report', type: 'boolean' },
+];
+
+export const drainageWeeklyChecklist: ChecklistItem[] = [
+  { id: 'dr_inspect_manholes', label: 'Inspect manholes and grates for blockage', type: 'boolean' },
+  { id: 'dr_check_stormwater_flow', label: 'Check stormwater flow during rain', type: 'boolean' },
+  { id: 'dr_verify_sump_pump', label: 'Verify sump pump operation', type: 'boolean' },
+  { id: 'dr_submit_report', label: 'Submit drainage health report', type: 'boolean' },
+];
+
+export const meterMonitoringMonthlyChecklist: ChecklistItem[] = [
+  { id: 'mm_log_electricity', label: 'Log electricity meter readings', type: 'text' },
+  { id: 'mm_log_water', label: 'Log water meter readings', type: 'text' },
+  { id: 'mm_log_gas', label: 'Log gas meter readings (if applicable)', type: 'text' },
+  { id: 'mm_compare_readings', label: 'Compare with previous month for anomalies', type: 'boolean' },
+  { id: 'mm_submit_report', label: 'Submit utility consumption report', type: 'boolean' },
+];
