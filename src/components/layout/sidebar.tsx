@@ -24,6 +24,7 @@ import {
   Layers2,
   HardDrive,
   Monitor,
+  User,
 } from "lucide-react";
 import {
   Sidebar,
@@ -95,6 +96,9 @@ export function AppSidebar() {
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
                   <SidebarMenuSubButton href="#"><Monitor />Device</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#"><User />User</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
               </SidebarMenuSub>
             </CollapsibleContent>
