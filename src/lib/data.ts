@@ -229,13 +229,29 @@ export const waterDispenserDaily: ChecklistItem[] = [
     { id: 'wd_submit_log', label: 'Submit hygiene log with multilingual audio feedback', type: 'boolean' },
 ];
 
-export const officeUpkeepingMonthly: ChecklistItem[] = [
-    { id: 'ou_dust_shelves', label: 'Dust shelves and cabinets', type: 'boolean' },
-    { id: 'ou_activate_fresheners', label: 'Activate air fresheners', type: 'boolean' },
-    { id: 'ou_clean_curtains', label: 'Clean curtains/blinds', type: 'boolean' },
-    { id: 'ou_polish_furniture', label: 'Polish furniture', type: 'boolean' },
-    { id: 'ou_submit_report', label: 'Submit report', type: 'boolean' },
+export const officeUpkeepingDaily: ChecklistItem[] = [
+    { id: 'ou_empty_bins', label: 'Empty trash bins and replace liners', type: 'boolean' },
+    { id: 'ou_dust_surfaces', label: 'Dust desks, chairs, and open surfaces', type: 'boolean' },
+    { id: 'ou_wipe_touchpoints', label: 'Wipe down tables and touchpoints', type: 'boolean' },
+    { id: 'ou_clean_floors', label: 'Vacuum carpets or mop hard floors', type: 'boolean' },
+    { id: 'ou_tidy_common_areas', label: 'Straighten and tidy reception and meeting rooms', type: 'boolean' },
+    { id: 'ou_check_lighting', label: 'Check lighting and report issues', type: 'boolean' },
 ];
+
+export const officeUpkeepingWeekly: ChecklistItem[] = [
+    { id: 'ou_deep_clean_surfaces', label: 'Deep-clean communal surfaces', type: 'boolean' },
+    { id: 'ou_polish_furniture', label: 'Polish furniture and clean upholstery as needed', type: 'boolean' },
+    { id: 'ou_clean_high_low', label: 'Dust high/low shelves and light fixtures', type: 'boolean' },
+    { id: 'ou_test_emergency_lights', label: 'Test emergency lighting', type: 'boolean' },
+];
+
+export const officeUpkeepingMonthly: ChecklistItem[] = [
+    { id: 'ou_inspect_furniture', label: 'Full furniture inspection and minor repairs', type: 'boolean' },
+    { id: 'ou_deep_clean_carpets', label: 'Deep-clean carpets or schedule professional cleaning', type: 'boolean' },
+    { id: 'ou_verify_fire_extinguishers', label: 'Verify fire extinguisher seals and signage', type: 'boolean' },
+    { id: 'ou_audit_supplies', label: 'Audit office supplies against consumption trends', type: 'boolean' },
+];
+
 
 // Security Checklists
 export const accessControlDailyChecks: ChecklistItem[] = [
