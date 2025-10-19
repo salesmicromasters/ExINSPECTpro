@@ -84,31 +84,31 @@ export function AppSidebar() {
             <CollapsibleContent>
               <SidebarMenuSub>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><Landmark />Country</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/country"><Landmark />Country</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><MapPin />City</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/city"><MapPin />City</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><Building />Facility</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/facility"><Building />Facility</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                  <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><Building2 />Building</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/building"><Building2 />Building</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><Layers2 />Floor</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/floor"><Layers2 />Floor</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><LayoutGrid />Room / Zone</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/room"><LayoutGrid />Room / Zone</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><HardDrive />Equipment</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/equipment"><HardDrive />Equipment</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><Monitor />Device</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/device"><Monitor />Device</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
                 <SidebarMenuSubItem>
-                  <SidebarMenuSubButton href="#"><User />User</SidebarMenuSubButton>
+                  <SidebarMenuSubButton href="/onboard/user"><User />User</SidebarMenuSubButton>
                 </SidebarMenuSubItem>
               </SidebarMenuSub>
             </CollapsibleContent>

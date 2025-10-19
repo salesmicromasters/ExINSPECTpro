@@ -1,0 +1,19 @@
+
+import { AppSidebar } from "@/components/layout/sidebar";
+import { AppHeader } from "@/components/layout/header";
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { OnboardFacilityPage } from "@/components/onboard/onboard-facility-page";
+
+export default function OnboardFacility() {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <AppHeader />
+        <main className="p-4 lg:p-6">
+          <OnboardFacilityPage />
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
