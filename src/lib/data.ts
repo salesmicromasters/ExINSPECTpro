@@ -206,12 +206,21 @@ export const coffeeMachineDaily: ChecklistItem[] = [
     { id: 'cm_submit_log', label: 'Submit hygiene log with multilingual audio feedback', type: 'boolean' },
 ];
 
-export const waterDispenserWeekly: ChecklistItem[] = [
-    { id: 'wd_clean_exterior', label: 'Clean dispenser exterior', type: 'boolean' },
-    { id: 'wd_flush_drain', label: 'Flush drain waste pipe', type: 'boolean' },
-    { id: 'wd_check_filter', label: 'Check filter status', type: 'boolean' },
-    { id: 'wd_refill_bottle', label: 'Refill water bottle', type: 'boolean' },
-    { id: 'wd_submit_report', label: 'Submit report', type: 'boolean' },
+export const waterDispenserDaily: ChecklistItem[] = [
+    { id: 'wd_check_level', label: 'Check water bottle level and refill if low', type: 'boolean' },
+    { id: 'wd_log_refill', label: 'Log refill quantity and time in pantry register', type: 'boolean' },
+    { id: 'wd_verify_seal', label: 'Verify bottle seal and expiry date (if applicable)', type: 'boolean' },
+    { id: 'wd_clean_exterior', label: 'Clean dispenser exterior (top, sides, tap area)', type: 'boolean' },
+    { id: 'wd_flush_drain', label: 'Flush drain pipe to prevent clogging', type: 'boolean' },
+    { id: 'wd_wipe_tray', label: 'Wipe drip tray and empty if full', type: 'boolean' },
+    { id: 'wd_sanitize_taps', label: 'Sanitize tap nozzles and push buttons', type: 'boolean' },
+    { id: 'wd_test_dispensing', label: 'Test cold and hot water dispensing', type: 'boolean' },
+    { id: 'wd_check_indicators', label: 'Check LED indicators and temperature status', type: 'boolean' },
+    { id: 'wd_verify_filter', label: 'Verify filter status (if visible or sensor-based)', type: 'boolean' },
+    { id: 'wd_confirm_power', label: 'Confirm power supply and plug connection', type: 'boolean' },
+    { id: 'wd_upload_photo', label: 'Upload photo of cleaned dispenser', type: 'boolean' },
+    { id: 'wd_record_faults', label: 'Record any faults or service alerts', type: 'boolean' },
+    { id: 'wd_submit_log', label: 'Submit hygiene log with multilingual audio feedback', type: 'boolean' },
 ];
 
 export const officeUpkeepingMonthly: ChecklistItem[] = [
