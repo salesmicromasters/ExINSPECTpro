@@ -14,6 +14,7 @@ import {
   ClipboardList,
   Thermometer,
   Layers,
+  UserPlus,
 } from "lucide-react";
 import {
   Sidebar,
@@ -45,6 +46,12 @@ export function AppSidebar() {
             <SidebarMenuButton href="#" isActive>
               <LayoutDashboard />
               Dashboard
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="#">
+              <UserPlus />
+              Onboard
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
