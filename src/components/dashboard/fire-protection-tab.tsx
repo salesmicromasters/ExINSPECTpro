@@ -1,11 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HydrantChecklist } from "./hydrant-checklist";
-import { Flame, Droplets, Wind, Siren, CheckSquare, Spray, Fan, HardHat } from "lucide-react";
+import { Flame, Droplets, Wind, Siren, CheckSquare, SprayCan, Fan, HardHat } from "lucide-react";
 
 const modules = [
   { name: "Fire Hydrants", icon: Flame },
   { name: "Pump House", icon: Droplets },
-  { name: "Sprinklers", icon: Spray },
+  { name: "Sprinklers", icon: SprayCan },
   { name: "Wet Risers", icon: Wind },
   { name: "Hose Reels", icon: Fan },
   { name: "Valves", icon: Siren },
