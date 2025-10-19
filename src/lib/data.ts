@@ -161,7 +161,7 @@ export const adminLogsDailyChecks: ChecklistItem[] = [
     { id: 'admin_log_visitor_entries', label: 'Record visitor entries and exits', type: 'boolean' },
     { id: 'admin_log_incidents', label: 'Log facility incidents or maintenance requests', type: 'boolean' },
     { id: 'admin_update_handover_notes', label: 'Update shift handover notes', type: 'boolean' },
-    { id: 'admin_submit_daily_log', label: 'Submit daily admin log', type: 'boolean' },
+    { id: 'admin_submit_daily_log', type: 'boolean' },
 ];
 
 export const adminLogsWeeklyChecks: ChecklistItem[] = [
@@ -181,12 +181,17 @@ export const generalHousekeepingDaily: ChecklistItem[] = [
 ];
 
 export const washroomCleaningDaily: ChecklistItem[] = [
-    { id: 'wc_wipe_fixtures', label: 'Wipe fixtures and mirrors', type: 'boolean' },
-    { id: 'wc_supply_toiletries', label: 'Supply toiletries (soap, tissue, sanitizer)', type: 'boolean' },
-    { id: 'wc_deodorize', label: 'Deodorize urinals and toilet', type: 'boolean' },
-    { id: 'wc_dry_mop', label: 'Dry mop all areas', type: 'boolean' },
-    { id: 'wc_log_refills', label: 'Log refill quantities', type: 'text' },
+    { id: 'wc_empty_bins', label: 'Empty bins and replace liners', type: 'boolean' },
+    { id: 'wc_clean_toilets', label: 'Clean and disinfect toilets and urinals', type: 'boolean' },
+    { id: 'wc_clean_sinks', label: 'Clean and disinfect sinks, taps, and countertops', type: 'boolean' },
+    { id: 'wc_wipe_mirrors', label: 'Wipe mirrors and glass surfaces until streak-free', type: 'boolean' },
+    { id: 'wc_mop_floors', label: 'Mop floors and ensure they are dry and slip-free', type: 'boolean' },
+    { id: 'wc_refill_paper', label: 'Refill toilet paper and paper towel dispensers', type: 'boolean' },
+    { id: 'wc_refill_soap', label: 'Refill soap and sanitizer dispensers', type: 'boolean' },
+    { id: 'wc_check_lights', label: 'Check lighting and exhaust fans for proper function', type: 'boolean' },
+    { id: 'wc_report_leaks', label: 'Report any plumbing leaks or broken fixtures', type: 'boolean' },
 ];
+
 
 export const coffeeMachineDaily: ChecklistItem[] = [
     { id: 'cm_stock_levels', label: 'Check stock levels of tea, coffee, and milk premix', type: 'boolean' },
