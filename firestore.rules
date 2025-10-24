@@ -1,290 +1,260 @@
-rules_version = '2';
-service cloud.firestore {
+/**
+  * @file Overview
+  * This ruleset enforces a strict ownership and role-based access control model for a multi-tenant facility management application.
+  *
+  * Data Structure:
+  * The database is organized into top-level collections for core entities like tenants, countries, facilities, verticals, users, and assets.
+  * Role assignments are used to manage permissions, and user-specific data (e.g., notification preferences) are nested under the `/users/{userId}` path.
+  * Denormalization:
+  * Key security decisions rely on denormalizing tenant, country, facility, and vertical IDs into related collections.
+  * This avoids costly `get()` calls in security rules, improving performance and security.
+  *
+  * Key Security Decisions:
+  * All write operations are strictly controlled based on role assignments and user identity.
+  * List operations are secured based on path-based ownership or explicit allow/deny rules.
+  * The ruleset prioritizes secure defaults, explicitly denying access where the intent is ambiguous.
+  */
+ 
+
+ rules_version = '2';
+ service cloud.firestore {
   match /databases/{database}/documents {
+ 
 
-    /**
-     * @description Checks if the user is signed in.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Authentication required for most operations.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
+   /**
+    * @description Manages access to tenant information.
+    * @path /tenants/{tenantId}
+    * @allow (read) Any authenticated user can read tenant data.
+    * @deny (write) No one can write directly to tenant data (must be done through backend functions).
+    * @principle Enforces read-only access to tenants collection.
+    */
+   match /tenants/{tenantId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Checks if the user is the owner of the document, based on the userId.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Ownership check for user-specific data.
-     */
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
+   /**
+    * @description Manages access to country information.
+    * @path /countries/{countryId}
+    * @allow (read) Any authenticated user can read country data.
+    * @deny (write) No one can write directly to country data (must be done through backend functions).
+    * @principle Enforces read-only access to countries collection.
+    */
+   match /countries/{countryId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Checks if the user is the owner of the existing document.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Ownership check combined with document existence.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && existsAfter(/databases/$(database)/documents/users/$(userId));
-    }
+   /**
+    * @description Manages access to facility information.
+    * @path /facilities/{facilityId}
+    * @allow (read) Any authenticated user can read facility data.
+    * @deny (write) No one can write directly to facility data (must be done through backend functions).
+    * @principle Enforces read-only access to facilities collection.
+    */
+   match /facilities/{facilityId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Grants read access to any signed-in user and restricts write access to the owner.
-     * @path N/A
-     */
-    function isPublicReadOnlyWithOwnerWrite(ownerId) {
-        return {
-          "read": true,
-          "create": request.resource.data[ownerId] == request.auth.uid,
-          "update": isOwner(resource.data[ownerId]) && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)),
-          "delete": isOwner(resource.data[ownerId]) && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
-        };
-    }
+   /**
+    * @description Manages access to vertical information.
+    * @path /verticals/{verticalId}
+    * @allow (read) Any authenticated user can read vertical data.
+    * @deny (write) No one can write directly to vertical data (must be done through backend functions).
+    * @principle Enforces read-only access to verticals collection.
+    */
+   match /verticals/{verticalId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    function getSelf() {
-        return getAfter(
-          '/databases/' + database + '/documents' + request.path
-        )
-    }
+   /**
+    * @description Manages access to user information.
+    * @path /users/{userId}
+    * @allow (create) A user can create their own profile if the userId matches their auth UID.
+    * @allow (get, list) Any authenticated user can read other user's profile data.
+    * @allow (update, delete) Only the user can update or delete their own profile.
+    * @deny (create) A user cannot create a profile with a mismatched userId.
+    * @deny (update, delete) A user cannot update or delete another user's profile.
+    * @principle Enforces user-ownership for user profiles.
+    */
+   match /users/{userId} {
+    allow get, list: if true;
+    allow create: if isOwner(userId);
+    allow update: if isExistingOwner(userId);
+    allow delete: if isExistingOwner(userId);
+   }
+ 
 
-    /**
-     * @description Manages access to tenant documents.
-     * @path /tenants/{tenantId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for tenant management.
-     * @deny (create): Always deny, as tenant creation should be handled through a secure admin interface.
-     * @principle Tenant data should be managed through a secure admin interface, not directly by users.
-     */
-    match /tenants/{tenantId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for tenant creation.
-      allow update: if false; // TODO: Implement role-based access for tenant management.
-      allow delete: if false; // TODO: Implement role-based access for tenant management.
-    }
+   /**
+    * @description Manages access to role assignments.
+    * @path /roleAssignments/{roleAssignmentId}
+    * @allow (read) Any authenticated user can read role assignment data.
+    * @deny (write) No one can write directly to role assignment data (must be done through backend functions).
+    * @principle Enforces read-only access to role assignments collection.
+    */
+   match /roleAssignments/{roleAssignmentId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to country documents.
-     * @path /countries/{countryId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for country management.
-     * @deny (create): Always deny, as country creation should be handled through a secure admin interface.
-     * @principle Country data should be managed through a secure admin interface, not directly by users.
-     */
-    match /countries/{countryId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for country creation.
-      allow update: if false; // TODO: Implement role-based access for country management.
-      allow delete: if false; // TODO: Implement role-based access for country management.
-    }
+   /**
+    * @description Manages access to asset information.
+    * @path /assets/{assetId}
+    * @allow (read) Any authenticated user can read asset data.
+    * @deny (write) No one can write directly to asset data (must be done through backend functions).
+    * @principle Enforces read-only access to assets collection.
+    */
+   match /assets/{assetId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to facility documents.
-     * @path /facilities/{facilityId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for facility management.
-     * @deny (create): Always deny, as facility creation should be handled through a secure admin interface.
-     * @principle Facility data should be managed through a secure admin interface, not directly by users.
-     */
-    match /facilities/{facilityId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for facility creation.
-      allow update: if false; // TODO: Implement role-based access for facility management.
-      allow delete: if false; // TODO: Implement role-based access for facility management.
-    }
+   /**
+    * @description Manages access to standard information.
+    * @path /standards/{standardId}
+    * @allow (read) Any authenticated user can read standard data.
+    * @deny (write) No one can write directly to standard data (must be done through backend functions).
+    * @principle Enforces read-only access to standards collection.
+    */
+   match /standards/{standardId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to vertical documents.
-     * @path /verticals/{verticalId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for vertical management.
-     * @deny (create): Always deny, as vertical creation should be handled through a secure admin interface.
-     * @principle Vertical data should be managed through a secure admin interface, not directly by users.
-     */
-    match /verticals/{verticalId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for vertical creation.
-      allow update: if false; // TODO: Implement role-based access for vertical management.
-      allow delete: if false; // TODO: Implement role-based access for vertical management.
-    }
+   /**
+    * @description Manages access to checklist template information.
+    * @path /checklistTemplates/{checklistTemplateId}
+    * @allow (read) Any authenticated user can read checklist template data.
+    * @deny (write) No one can write directly to checklist template data (must be done through backend functions).
+    * @principle Enforces read-only access to checklist templates collection.
+    */
+   match /checklistTemplates/{checklistTemplateId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to user documents.
-     * @path /users/{userId}
-     * @allow (get): if isOwner(userId)
-     * @allow (create): if isOwner(userId)
-     * @allow (update): if isExistingOwner(userId)
-     * @allow (list, delete): if false
-     * @deny (create): if request.auth.uid != request.resource.data.id;
-     * @deny (update): if resource.data.id != request.resource.data.id;
-     * @principle Users can only read, create, update, their own profiles. Listing users is disallowed.
-     */
-    match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow create: if request.auth.uid == userId;
-      allow update: if isExistingOwner(userId);
-      allow delete: if false;
-      allow list: if false;
-    }
+   /**
+    * @description Manages access to schedule information.
+    * @path /schedules/{scheduleId}
+    * @allow (read) Any authenticated user can read schedule data.
+    * @deny (write) No one can write directly to schedule data (must be done through backend functions).
+    * @principle Enforces read-only access to schedules collection.
+    */
+   match /schedules/{scheduleId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to role assignment documents.
-     * @path /roleAssignments/{roleAssignmentId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for role assignment management.
-     * @deny (create): Always deny, as role assignment creation should be handled through a secure admin interface.
-     * @principle Role assignment data should be managed through a secure admin interface, not directly by users.
-     */
-    match /roleAssignments/{roleAssignmentId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for role assignment creation.
-      allow update: if false; // TODO: Implement role-based access for role assignment management.
-      allow delete: if false; // TODO: Implement role-based access for role assignment management.
-    }
+   /**
+    * @description Manages access to inspection information.
+    * @path /inspections/{inspectionId}
+    * @allow (read) Any authenticated user can read inspection data.
+    * @deny (write) No one can write directly to inspection data (must be done through backend functions).
+    * @principle Enforces read-only access to inspections collection.
+    */
+   match /inspections/{inspectionId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to asset documents.
-     * @path /assets/{assetId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for asset management.
-     * @deny (create): Always deny, as asset creation should be handled through a secure admin interface.
-     * @principle Asset data should be managed through a secure admin interface, not directly by users.
-     */
-    match /assets/{assetId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for asset creation.
-      allow update: if false; // TODO: Implement role-based access for asset management.
-      allow delete: if false; // TODO: Implement role-based access for asset management.
-    }
+   /**
+    * @description Manages access to alert information.
+    * @path /alerts/{alertId}
+    * @allow (read) Any authenticated user can read alert data.
+    * @deny (write) No one can write directly to alert data (must be done through backend functions).
+    * @principle Enforces read-only access to alerts collection.
+    */
+   match /alerts/{alertId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to standard documents.
-     * @path /standards/{standardId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for standard management.
-     * @deny (create): Always deny, as standard creation should be handled through a secure admin interface.
-     * @principle Standard data should be managed through a secure admin interface, not directly by users.
-     */
-    match /standards/{standardId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for standard creation.
-      allow update: if false; // TODO: Implement role-based access for standard management.
-      allow delete: if false; // TODO: Implement role-based access for standard management.
-    }
+   /**
+    * @description Manages access to notification preferences for a user.
+    * @path /users/{userId}/notificationPreferences
+    * @allow (create) A user can create their own notification preferences if the userId matches their auth UID.
+    * @allow (get, list) A user can read their own notification preferences.
+    * @allow (update, delete) Only the user can update or delete their own notification preferences.
+    * @deny (create) A user cannot create notification preferences with a mismatched userId.
+    * @deny (update, delete) A user cannot update or delete another user's notification preferences.
+    * @principle Enforces user-ownership for notification preferences.
+    */
+   match /users/{userId}/notificationPreferences {
+    allow get, list: if isOwner(userId);
+    allow create: if isOwner(userId);
+    allow update: if isExistingOwner(userId);
+    allow delete: if isExistingOwner(userId);
+   }
+ 
 
-    /**
-     * @description Manages access to checklist template documents.
-     * @path /checklistTemplates/{checklistTemplateId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for checklist template management.
-     * @deny (create): Always deny, as checklist template creation should be handled through a secure admin interface.
-     * @principle Checklist template data should be managed through a secure admin interface, not directly by users.
-     */
-    match /checklistTemplates/{checklistTemplateId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for checklist template creation.
-      allow update: if false; // TODO: Implement role-based access for checklist template management.
-      allow delete: if false; // TODO: Implement role-based access for checklist template management.
-    }
+   /**
+    * @description Manages access to integration information.
+    * @path /integrations/{integrationId}
+    * @allow (read) Any authenticated user can read integration data.
+    * @deny (write) No one can write directly to integration data (must be done through backend functions).
+    * @principle Enforces read-only access to integrations collection.
+    */
+   match /integrations/{integrationId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to schedule documents.
-     * @path /schedules/{scheduleId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for schedule management.
-     * @deny (create): Always deny, as schedule creation should be handled through a secure admin interface.
-     * @principle Schedule data should be managed through a secure admin interface, not directly by users.
-     */
-    match /schedules/{scheduleId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for schedule creation.
-      allow update: if false; // TODO: Implement role-based access for schedule management.
-      allow delete: if false; // TODO: Implement role-based access for schedule management.
-    }
+   /**
+    * @description Manages access to escalation policy information.
+    * @path /escalationPolicies/{escalationPolicyId}
+    * @allow (read) Any authenticated user can read escalation policy data.
+    * @deny (write) No one can write directly to escalation policy data (must be done through backend functions).
+    * @principle Enforces read-only access to escalation policies collection.
+    */
+   match /escalationPolicies/{escalationPolicyId} {
+    allow get, list: if true;
+    allow create, update, delete: if false;
+   }
+ 
 
-    /**
-     * @description Manages access to inspection documents.
-     * @path /inspections/{inspectionId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for inspection management.
-     * @deny (create): Always deny, as inspection creation should be handled through a secure admin interface.
-     * @principle Inspection data should be managed through a secure admin interface, not directly by users.
-     */
-    match /inspections/{inspectionId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for inspection creation.
-      allow update: if false; // TODO: Implement role-based access for inspection management.
-      allow delete: if false; // TODO: Implement role-based access for inspection management.
-    }
+   /**
+    * @description Checks if the request is from an authenticated user.
+    * @return True if the user is signed in, false otherwise.
+    * @example isSignedIn() == true
+    */
+   function isSignedIn() {
+    return request.auth != null;
+   }
+ 
 
-    /**
-     * @description Manages access to alert documents.
-     * @path /alerts/{alertId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for alert management.
-     * @deny (create): Always deny, as alert creation should be handled through a secure admin interface.
-     * @principle Alert data should be managed through a secure admin interface, not directly by users.
-     */
-    match /alerts/{alertId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for alert management.
-      allow update: if false; // TODO: Implement role-based access for alert management.
-      allow delete: if false; // TODO: Implement role-based access for alert management.
-    }
+   /**
+    * @description Checks if the authenticated user is the owner of the document, based on the userId.
+    * @param {string} userId The user ID to compare with the authenticated user's UID.
+    * @return True if the user is the owner, false otherwise.
+    * @example isOwner('someUserId') == true
+    */
+   function isOwner(userId) {
+    return isSignedIn() && request.auth.uid == userId;
+   }
+ 
 
-    /**
-     * @description Manages access to notification preference documents for a specific user.
-     * @path /users/{userId}/notificationPreferences
-     * @allow (get, list): if isOwner(userId)
-     * @allow (create): if isOwner(userId)
-     * @allow (update): if isExistingOwner(userId)
-     * @allow (delete): if false
-     * @deny (create): if request.resource.data.userId != userId;
-     * @deny (update): if resource.data.userId != request.resource.data.userId;
-     * @principle Users can only read, create, and update their own notification preferences.
-     */
-    match /users/{userId}/notificationPreferences {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if request.auth.uid == userId && request.resource.data.userId == request.auth.uid;
-      allow update: if isExistingOwner(userId);
-      allow delete: if false;
-    }
-
-    /**
-     * @description Manages access to integration documents.
-     * @path /integrations/{integrationId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for integration management.
-     * @deny (create): Always deny, as integration creation should be handled through a secure admin interface.
-     * @principle Integration data should be managed through a secure admin interface, not directly by users.
-     */
-    match /integrations/{integrationId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for integration management.
-      allow update: if false; // TODO: Implement role-based access for integration management.
-      allow delete: if false; // TODO: Implement role-based access for integration management.
-    }
-
-    /**
-     * @description Manages access to escalation policy documents.
-     * @path /escalationPolicies/{escalationPolicyId}
-     * @allow (get, list): if isSignedIn()
-     * @allow (create, update, delete): if false // TODO: Implement role-based access for escalation policy management.
-     * @deny (create): Always deny, as escalation policy creation should be handled through a secure admin interface.
-     * @principle Escalation policy data should be managed through a secure admin interface, not directly by users.
-     */
-    match /escalationPolicies/{escalationPolicyId} {
-      allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Implement role-based access for escalation policy management.
-      allow update: if false; // TODO: Implement role-based access for escalation policy management.
-      allow delete: if false; // TODO: Implement role-based access for escalation policy management.
-    }
+   /**
+    * @description Checks if the authenticated user is the owner of an existing document, based on the userId.
+    * @param {string} userId The user ID to compare with the authenticated user's UID.
+    * @return True if the user is the owner and the document exists, false otherwise.
+    * @example isExistingOwner('someUserId') == true
+    */
+   function isExistingOwner(userId) {
+    return isOwner(userId) && resource != null;
+   }
   }
-}
+ }

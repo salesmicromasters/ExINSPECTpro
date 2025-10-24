@@ -10,11 +10,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { User, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useFirestore, setDocumentNonBlocking } from "@/firebase";
+import { useFirestore, setDocumentNonBlocking, useAuth } from "@/firebase";
 import { doc } from "firebase/firestore";
-import { useUser } from "@/context/user-context";
+import { useUser as useUserContext } from "@/context/user-context";
 import { USER_ROLES } from "@/lib/roles";
 import { useEffect } from "react";
+import { useUser } from "@/firebase";
 
 const formSchema = z.object({
   name: z.string().min(1, "User name is required"),
@@ -27,41 +28,46 @@ type FormData = z.infer<typeof formSchema>;
 export function OnboardUserPage() {
   const { toast } = useToast();
   const firestore = useFirestore();
-  const { user } = useUser(); // This is the context user, not Firebase Auth user
+  const auth = useAuth();
+  const { user: authUser } = useUser(); // Firebase Auth user
+  const { user: contextUser } = useUserContext(); // Context user for role switching
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: user.name,
-      email: `${user.name.toLowerCase().replace(" ", ".")}@example.com`, // Simulate an email
-      role: user.role,
+      name: contextUser.name,
+      email: `${contextUser.name.toLowerCase().replace(" ", ".")}@example.com`,
+      role: contextUser.role,
     },
   });
 
   useEffect(() => {
     // Reset the form when the user from the context changes
     form.reset({
-      name: user.name,
-      email: `${user.name.toLowerCase().replace(" ", ".")}@example.com`,
-      role: user.role,
+      name: contextUser.name,
+      email: `${contextUser.name.toLowerCase().replace(" ", ".")}@example.com`,
+      role: contextUser.role,
     });
-  }, [user, form]);
+  }, [contextUser, form]);
 
   const onSubmit = (data: FormData) => {
     if (!firestore) {
       toast({ variant: "destructive", title: "Error", description: "Database not available." });
       return;
     }
-    // We use the static user ID from the roles file as the document ID
-    const userDocRef = doc(firestore, 'users', user.id);
+    if (!authUser) {
+      toast({ variant: "destructive", title: "Error", description: "You must be signed in to save a profile." });
+      return;
+    }
     
-    // We'll save the user profile data under their specific user ID.
-    // Note: This does not create a Firebase Auth user, it just saves profile data.
+    // The document ID MUST match the authenticated user's ID (uid) to pass security rules.
+    const userDocRef = doc(firestore, 'users', authUser.uid);
+    
     setDocumentNonBlocking(userDocRef, data, { merge: true });
 
     toast({
       title: "User Profile Saved",
-      description: `${data.name}'s profile has been saved to the database.`,
+      description: `${data.name}'s profile has been saved to your database.`,
     });
   };
 
@@ -70,7 +76,7 @@ export function OnboardUserPage() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><User /> Add/Update User Profile</CardTitle>
         <CardDescription>
-          Add or update user profiles in the database. The form is pre-filled with the currently selected user.
+          Add or update the profile for the currently authenticated user. Switch users from the header to update a different profile.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -104,9 +110,9 @@ export function OnboardUserPage() {
                 <FormMessage />
               </FormItem>
             )} />
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" disabled={!authUser}>
               <PlusCircle className="mr-2" />
-              Add/Update User in Database
+              {authUser ? "Save Profile to Database" : "Sign In to Save"}
             </Button>
           </form>
         </Form>
