@@ -10,8 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { User, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useFirestore, addDocumentNonBlocking, useMemoFirebase } from "@/firebase";
-import { collection } from "firebase/firestore";
+import { useFirestore, setDocumentNonBlocking, useUser } from "@/firebase";
+import { doc } from "firebase/firestore";
 
 const formSchema = z.object({
   name: z.string().min(1, "User name is required"),
@@ -24,7 +24,7 @@ type FormData = z.infer<typeof formSchema>;
 export function OnboardUserPage() {
   const { toast } = useToast();
   const firestore = useFirestore();
-  const usersCollection = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
+  const { user } = useUser();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -32,10 +32,19 @@ export function OnboardUserPage() {
   });
 
   const onSubmit = (data: FormData) => {
-    addDocumentNonBlocking(usersCollection, data);
+    if (!user) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "You must be logged in to create a user.",
+      });
+      return;
+    }
+    const userDocRef = doc(firestore, 'users', user.uid);
+    setDocumentNonBlocking(userDocRef, data, { merge: true });
     toast({
-      title: "User Added",
-      description: `${data.name} has been successfully added.`,
+      title: "User Profile Updated",
+      description: `${data.name}'s profile has been successfully saved.`,
     });
     form.reset();
   };
