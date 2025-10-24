@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -11,9 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { MapPin, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { addOnboardData } from "@/app/actions";
 
 const formSchema = z.object({
-  cityName: z.string().min(1, "City name is required"),
+  name: z.string().min(1, "City name is required"),
   country: z.string().min(1, "Country is required"),
 });
 
@@ -23,14 +23,14 @@ export function OnboardCityPage() {
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { cityName: "", country: "" },
+    defaultValues: { name: "", country: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    addOnboardData("cities", data);
     toast({
       title: "City Added",
-      description: `${data.cityName} has been successfully added.`,
+      description: `${data.name} has been successfully added.`,
     });
     form.reset();
   };
@@ -58,7 +58,7 @@ export function OnboardCityPage() {
                 <FormMessage />
               </FormItem>
             )} />
-            <FormField control={form.control} name="cityName" render={({ field }) => (
+            <FormField control={form.control} name="name" render={({ field }) => (
               <FormItem>
                 <FormLabel>City Name</FormLabel>
                 <FormControl><Input placeholder="e.g., Mumbai" {...field} /></FormControl>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -10,9 +9,10 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Landmark, PlusCircle } from "lucide-react";
+import { addOnboardData } from "@/app/actions";
 
 const formSchema = z.object({
-  countryName: z.string().min(1, "Country name is required"),
+  name: z.string().min(1, "Country name is required"),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -21,14 +21,14 @@ export function OnboardCountryPage() {
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { countryName: "" },
+    defaultValues: { name: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    addOnboardData("countries", data);
     toast({
       title: "Country Added",
-      description: `${data.countryName} has been successfully added.`,
+      description: `${data.name} has been successfully added.`,
     });
     form.reset();
   };
@@ -42,7 +42,7 @@ export function OnboardCountryPage() {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField control={form.control} name="countryName" render={({ field }) => (
+            <FormField control={form.control} name="name" render={({ field }) => (
               <FormItem>
                 <FormLabel>Country Name</FormLabel>
                 <FormControl><Input placeholder="e.g., India" {...field} /></FormControl>

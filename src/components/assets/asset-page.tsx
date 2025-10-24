@@ -4,8 +4,10 @@ import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { v4 as uuidv4 } from 'uuid';
 import Image from "next/image";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { addAsset } from "@/app/actions";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,7 +19,8 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { Asset } from "@/lib/types";
-import { PlusCircle, MapPin, X } from "lucide-react";
+import { PlusCircle, MapPin } from "lucide-react";
+import { Skeleton } from "../ui/skeleton";
 
 const formSchema = z.object({
   name: z.string().min(1, "Asset name is required"),
@@ -36,8 +39,12 @@ const floorMapImage = PlaceHolderImages.find(img => img.id === "floor-plan-1");
 
 export function AssetPage() {
   const { toast } = useToast();
-  const [assets, setAssets] = useState<Asset[]>([]);
-  const [positioningAsset, setPositioningAsset] = useState<Asset | null>(null);
+  const [positioningAsset, setPositioningAsset] = useState<Omit<Asset, 'id'> | null>(null);
+
+  const firestore = useFirestore();
+  const assetsCollection = useMemoFirebase(() => collection(firestore, "assets"), [firestore]);
+  const { data: assets, isLoading } = useCollection<Asset>(assetsCollection);
+
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -54,8 +61,7 @@ export function AssetPage() {
   });
 
   const onSubmit: SubmitHandler<FormData> = (data) => {
-    const newAsset: Asset = {
-      id: uuidv4(),
+    const newAsset: Omit<Asset, 'id'> = {
       name: data.name,
       type: data.type,
       status: "active",
@@ -80,7 +86,8 @@ export function AssetPage() {
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     
     const assetWithPosition = { ...positioningAsset, mapPosition: { x, y } };
-    setAssets((prev) => [...prev, assetWithPosition]);
+    
+    addAsset(assetWithPosition);
     setPositioningAsset(null);
 
     toast({
@@ -177,7 +184,7 @@ export function AssetPage() {
                   className="rounded-lg"
                   data-ai-hint={floorMapImage.imageHint}
                 />
-                {assets.map(asset => asset.mapPosition && (
+                {assets?.map(asset => asset.mapPosition && (
                   <div key={asset.id} className="absolute" style={{ left: `${asset.mapPosition.x}%`, top: `${asset.mapPosition.y}%`, transform: 'translate(-50%, -50%)' }}>
                      <div className="relative group">
                         <MapPin className="h-6 w-6 text-primary drop-shadow-lg"/>
@@ -215,14 +222,21 @@ export function AssetPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {assets.length > 0 ? assets.map((asset) => (
+                {isLoading && (
+                  <>
+                    <TableRow><TableCell colSpan={4}><Skeleton className="h-8" /></TableCell></TableRow>
+                    <TableRow><TableCell colSpan={4}><Skeleton className="h-8" /></TableCell></TableRow>
+                    <TableRow><TableCell colSpan={4}><Skeleton className="h-8" /></TableCell></TableRow>
+                  </>
+                )}
+                {!isLoading && assets && assets.length > 0 ? assets.map((asset) => (
                   <TableRow key={asset.id}>
                     <TableCell className="font-medium">{asset.name}</TableCell>
                     <TableCell>{asset.type}</TableCell>
                     <TableCell>{`${asset.location.floor}, ${asset.location.building}`}</TableCell>
                     <TableCell><Badge>{asset.status}</Badge></TableCell>
                   </TableRow>
-                )) : (
+                )) : !isLoading && (
                   <TableRow>
                     <TableCell colSpan={4} className="text-center">No assets added yet.</TableCell>
                   </TableRow>

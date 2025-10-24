@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { ModuleSettingsProvider } from "@/context/module-settings-context";
 import { UserProvider } from '@/context/user-context';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'Ex-INSPECT Pro',
@@ -23,11 +24,13 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <UserProvider>
-          <ModuleSettingsProvider>
-            {children}
-          </ModuleSettingsProvider>
-        </UserProvider>
+        <FirebaseClientProvider>
+          <UserProvider>
+            <ModuleSettingsProvider>
+              {children}
+            </ModuleSettingsProvider>
+          </UserProvider>
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>

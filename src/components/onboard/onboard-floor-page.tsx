@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -11,9 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { Layers2, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { addOnboardData } from "@/app/actions";
 
 const formSchema = z.object({
-  floorName: z.string().min(1, "Floor name is required"),
+  name: z.string().min(1, "Floor name is required"),
   building: z.string().min(1, "Building is required"),
 });
 
@@ -23,14 +23,14 @@ export function OnboardFloorPage() {
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { floorName: "", building: "" },
+    defaultValues: { name: "", building: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    addOnboardData("floors", data);
     toast({
       title: "Floor Added",
-      description: `${data.floorName} has been successfully added.`,
+      description: `${data.name} has been successfully added.`,
     });
     form.reset();
   };
@@ -57,7 +57,7 @@ export function OnboardFloorPage() {
                 <FormMessage />
               </FormItem>
             )} />
-            <FormField control={form.control} name="floorName" render={({ field }) => (
+            <FormField control={form.control} name="name" render={({ field }) => (
               <FormItem>
                 <FormLabel>Floor Name</FormLabel>
                 <FormControl><Input placeholder="e.g., Floor 1" {...field} /></FormControl>

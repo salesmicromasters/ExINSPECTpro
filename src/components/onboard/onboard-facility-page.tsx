@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -11,9 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { Building, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { addOnboardData } from "@/app/actions";
 
 const formSchema = z.object({
-  facilityName: z.string().min(1, "Facility name is required"),
+  name: z.string().min(1, "Facility name is required"),
   city: z.string().min(1, "City is required"),
 });
 
@@ -23,14 +23,14 @@ export function OnboardFacilityPage() {
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { facilityName: "", city: "" },
+    defaultValues: { name: "", city: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    addOnboardData("facilities", data);
     toast({
       title: "Facility Added",
-      description: `${data.facilityName} has been successfully added.`,
+      description: `${data.name} has been successfully added.`,
     });
     form.reset();
   };
@@ -58,7 +58,7 @@ export function OnboardFacilityPage() {
                 <FormMessage />
               </FormItem>
             )} />
-            <FormField control={form.control} name="facilityName" render={({ field }) => (
+            <FormField control={form.control} name="name" render={({ field }) => (
               <FormItem>
                 <FormLabel>Facility Name</FormLabel>
                 <FormControl><Input placeholder="e.g., Main Facility" {...field} /></FormControl>

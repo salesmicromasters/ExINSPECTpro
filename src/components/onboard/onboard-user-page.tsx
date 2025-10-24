@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -11,9 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { User, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { addOnboardData } from "@/app/actions";
 
 const formSchema = z.object({
-  userName: z.string().min(1, "User name is required"),
+  name: z.string().min(1, "User name is required"),
   email: z.string().email("Invalid email address"),
   role: z.string().min(1, "Role is required"),
 });
@@ -24,14 +24,14 @@ export function OnboardUserPage() {
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { userName: "", email: "", role: "" },
+    defaultValues: { name: "", email: "", role: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    addOnboardData("users", data);
     toast({
       title: "User Added",
-      description: `${data.userName} has been successfully added.`,
+      description: `${data.name} has been successfully added.`,
     });
     form.reset();
   };
@@ -45,7 +45,7 @@ export function OnboardUserPage() {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-             <FormField control={form.control} name="userName" render={({ field }) => (
+             <FormField control={form.control} name="name" render={({ field }) => (
               <FormItem>
                 <FormLabel>User Name</FormLabel>
                 <FormControl><Input placeholder="e.g., John Doe" {...field} /></FormControl>
@@ -65,9 +65,11 @@ export function OnboardUserPage() {
                  <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl><SelectTrigger><SelectValue placeholder="Select a role" /></SelectTrigger></FormControl>
                   <SelectContent>
-                    <SelectItem value="admin">Admin</SelectItem>
+                    <SelectItem value="corporate-head">Corporate Facility Head</SelectItem>
+                    <SelectItem value="facility-manager">Facility Manager</SelectItem>
                     <SelectItem value="supervisor">Supervisor</SelectItem>
-                    <SelectItem value="inspector">Inspector</SelectItem>
+                    <SelectItem value="operator">Operator</SelectItem>
+                    <SelectItem value="technician">Technician</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

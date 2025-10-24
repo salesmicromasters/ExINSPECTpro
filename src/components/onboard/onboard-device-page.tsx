@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -11,9 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { Monitor, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { addOnboardData } from "@/app/actions";
 
 const formSchema = z.object({
-  deviceName: z.string().min(1, "Device name is required"),
+  name: z.string().min(1, "Device name is required"),
   equipment: z.string().min(1, "Equipment is required"),
 });
 
@@ -23,14 +23,14 @@ export function OnboardDevicePage() {
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { deviceName: "", equipment: "" },
+    defaultValues: { name: "", equipment: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    addOnboardData("devices", data);
     toast({
       title: "Device Added",
-      description: `${data.deviceName} has been successfully added.`,
+      description: `${data.name} has been successfully added.`,
     });
     form.reset();
   };
@@ -56,7 +56,7 @@ export function OnboardDevicePage() {
                 <FormMessage />
               </FormItem>
             )} />
-            <FormField control={form.control} name="deviceName" render={({ field }) => (
+            <FormField control={form.control} name="name" render={({ field }) => (
               <FormItem>
                 <FormLabel>Device Name</FormLabel>
                 <FormControl><Input placeholder="e.g., Sensor-001" {...field} /></FormControl>
