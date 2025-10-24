@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { ModuleSettingsProvider } from "@/context/module-settings-context";
 import { UserProvider } from '@/context/user-context';
 import { FirebaseClientProvider } from '@/firebase';
+import { ProjectIdProvider } from '@/context/project-id-context';
 
 export const metadata: Metadata = {
   title: 'Ex-INSPECT Pro',
@@ -25,11 +26,13 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <FirebaseClientProvider>
-          <UserProvider>
-            <ModuleSettingsProvider>
-              {children}
-            </ModuleSettingsProvider>
-          </UserProvider>
+          <ProjectIdProvider>
+            <UserProvider>
+              <ModuleSettingsProvider>
+                {children}
+              </ModuleSettingsProvider>
+            </UserProvider>
+          </ProjectIdProvider>
         </FirebaseClientProvider>
         <Toaster />
       </body>

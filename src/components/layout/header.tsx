@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Globe, Search } from "lucide-react";
+import { Bell, Globe, Search, Database } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -16,15 +16,24 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useUser } from "@/context/user-context";
 import { USERS, USER_ROLES } from "@/lib/roles";
+import { useProjectId } from "@/context/project-id-context";
 
 export function AppHeader() {
   const { user, setUser } = useUser();
+  const { projectId } = useProjectId();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm lg:px-6">
       <div className="md:hidden">
         <SidebarTrigger />
       </div>
+      
+      {projectId && (
+        <div className="hidden md:flex items-center gap-2 text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
+            <Database className="h-4 w-4" />
+            <span className="font-mono">{projectId}</span>
+        </div>
+      )}
 
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
         <div className="ml-auto flex-1 sm:flex-initial">
