@@ -1,0 +1,904 @@
+{
+  "entities": {
+    "Tenant": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Tenant",
+      "type": "object",
+      "description": "Represents a tenant or organization using the facility management app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the tenant."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the tenant."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the tenant (e.g., active, inactive)."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "status"
+      ]
+    },
+    "Country": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Country",
+      "type": "object",
+      "description": "Represents a country where a facility is located.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the country."
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "Reference to Tenant. (Relationship: Tenant 1:N Country)"
+        },
+        "code": {
+          "type": "string",
+          "description": "Country code (e.g., 'US', 'IN')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the country."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Timezone of the country (e.g., 'America/Los_Angeles')."
+        },
+        "locale": {
+          "type": "string",
+          "description": "Locale of the country (e.g., 'en-US')."
+        }
+      },
+      "required": [
+        "id",
+        "tenantId",
+        "code",
+        "name",
+        "timezone",
+        "locale"
+      ]
+    },
+    "Facility": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Facility",
+      "type": "object",
+      "description": "Represents a physical facility (e.g., building, campus).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the facility."
+        },
+        "countryId": {
+          "type": "string",
+          "description": "Reference to Country. (Relationship: Country 1:N Facility)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the facility."
+        },
+        "code": {
+          "type": "string",
+          "description": "Facility code."
+        },
+        "geofence": {
+          "type": "string",
+          "description": "Geofence information for the facility (e.g., coordinates defining the facility's boundaries)."
+        },
+        "buildingMeta": {
+          "type": "string",
+          "description": "Metadata about the building, such as number of floors, occupancy, etc."
+        }
+      },
+      "required": [
+        "id",
+        "countryId",
+        "name",
+        "code"
+      ]
+    },
+    "Vertical": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vertical",
+      "type": "object",
+      "description": "Represents a vertical within a facility (e.g., fire safety, electrical maintenance).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the vertical."
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N Vertical)"
+        },
+        "code": {
+          "type": "string",
+          "description": "Vertical code."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the vertical."
+        }
+      },
+      "required": [
+        "id",
+        "facilityId",
+        "code",
+        "name"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "Reference to Tenant. (Relationship: Tenant 1:N User)"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the user."
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Mobile phone number of the user."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the user (e.g., active, inactive)."
+        }
+      },
+      "required": [
+        "id",
+        "tenantId",
+        "email",
+        "name",
+        "status"
+      ]
+    },
+    "RoleAssignment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RoleAssignment",
+      "type": "object",
+      "description": "Represents the assignment of a role to a user within a specific scope.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the role assignment."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N RoleAssignment)"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role assigned to the user (e.g., facility_manager, supervisor)."
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "Reference to Tenant. (Relationship: Tenant 1:N RoleAssignment)"
+        },
+        "countryId": {
+          "type": "string",
+          "description": "Reference to Country. (Relationship: Country 1:N RoleAssignment)"
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N RoleAssignment)"
+        },
+        "verticalId": {
+          "type": "string",
+          "description": "Reference to Vertical. (Relationship: Vertical 1:N RoleAssignment)"
+        },
+        "validFrom": {
+          "type": "string",
+          "description": "Date and time when the role assignment becomes valid.",
+          "format": "date-time"
+        },
+        "validTo": {
+          "type": "string",
+          "description": "Date and time when the role assignment expires (optional).",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "role",
+        "tenantId",
+        "validFrom"
+      ]
+    },
+    "Asset": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Asset",
+      "type": "object",
+      "description": "Represents an asset within a facility (e.g., fire hydrant, sprinkler).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the asset."
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N Asset)"
+        },
+        "verticalId": {
+          "type": "string",
+          "description": "Reference to Vertical. (Relationship: Vertical 1:N Asset)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of asset (e.g., hydrant, sprinkler)."
+        },
+        "code": {
+          "type": "string",
+          "description": "Asset code."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the asset within the facility."
+        },
+        "coordinates": {
+          "type": "string",
+          "description": "Geographical coordinates of the asset."
+        },
+        "meta": {
+          "type": "string",
+          "description": "Metadata about the asset (e.g., manufacturer, capacity)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the asset (e.g., active, inactive)."
+        }
+      },
+      "required": [
+        "id",
+        "facilityId",
+        "verticalId",
+        "type",
+        "code",
+        "location"
+      ]
+    },
+    "Standard": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Standard",
+      "type": "object",
+      "description": "Represents a standard or regulation (e.g., National Building Code).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the standard."
+        },
+        "code": {
+          "type": "string",
+          "description": "Standard code."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the standard."
+        },
+        "version": {
+          "type": "string",
+          "description": "Version of the standard."
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "version"
+      ]
+    },
+    "ChecklistTemplate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChecklistTemplate",
+      "type": "object",
+      "description": "Represents a template for an inspection checklist.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the checklist template."
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N ChecklistTemplate)"
+        },
+        "verticalId": {
+          "type": "string",
+          "description": "Reference to Vertical. (Relationship: Vertical 1:N ChecklistTemplate)"
+        },
+        "assetType": {
+          "type": "string",
+          "description": "Type of asset the checklist is for (e.g., hydrant)."
+        },
+        "standardId": {
+          "type": "string",
+          "description": "Reference to Standard. (Relationship: Standard 1:N ChecklistTemplate)"
+        },
+        "frequency": {
+          "type": "string",
+          "description": "Frequency of inspections (e.g., monthly, quarterly)."
+        },
+        "version": {
+          "type": "number",
+          "description": "Version of the checklist template."
+        },
+        "items": {
+          "type": "string",
+          "description": "Checklist items in JSON format."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates whether the checklist template is active."
+        }
+      },
+      "required": [
+        "id",
+        "facilityId",
+        "verticalId",
+        "assetType",
+        "standardId",
+        "frequency",
+        "version",
+        "items",
+        "isActive"
+      ]
+    },
+    "Schedule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Schedule",
+      "type": "object",
+      "description": "Represents a scheduled inspection.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the schedule."
+        },
+        "assetId": {
+          "type": "string",
+          "description": "Reference to Asset. (Relationship: Asset 1:N Schedule)"
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Reference to ChecklistTemplate. (Relationship: ChecklistTemplate 1:N Schedule)"
+        },
+        "nextRun": {
+          "type": "string",
+          "description": "Date and time of the next scheduled run.",
+          "format": "date-time"
+        },
+        "lastRun": {
+          "type": "string",
+          "description": "Date and time of the last run.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the schedule (e.g., active, inactive)."
+        },
+        "slaMinutes": {
+          "type": "number",
+          "description": "Service Level Agreement in minutes."
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "templateId",
+        "nextRun",
+        "status",
+        "slaMinutes"
+      ]
+    },
+    "Inspection": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Inspection",
+      "type": "object",
+      "description": "Represents an inspection performed on an asset.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the inspection."
+        },
+        "assetId": {
+          "type": "string",
+          "description": "Reference to Asset. (Relationship: Asset 1:N Inspection)"
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Reference to ChecklistTemplate. (Relationship: ChecklistTemplate 1:N Inspection)"
+        },
+        "scheduleId": {
+          "type": "string",
+          "description": "Reference to Schedule. (Relationship: Schedule 1:N Inspection)"
+        },
+        "performedBy": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Inspection)"
+        },
+        "startedAt": {
+          "type": "string",
+          "description": "Date and time when the inspection started.",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Date and time when the inspection was completed.",
+          "format": "date-time"
+        },
+        "result": {
+          "type": "string",
+          "description": "Inspection results in JSON format."
+        },
+        "media": {
+          "type": "string",
+          "description": "Media associated with the inspection (e.g., photos, videos) in JSON format."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the inspection (e.g., submitted, approved)."
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "templateId",
+        "performedBy",
+        "startedAt",
+        "status"
+      ]
+    },
+    "Alert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alert",
+      "type": "object",
+      "description": "Represents an alert triggered by an inspection or other event.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the alert."
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "Reference to Tenant. (Relationship: Tenant 1:N Alert)"
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N Alert)"
+        },
+        "verticalId": {
+          "type": "string",
+          "description": "Reference to Vertical. (Relationship: Vertical 1:N Alert)"
+        },
+        "assetId": {
+          "type": "string",
+          "description": "Reference to Asset. (Relationship: Asset 1:N Alert)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source of the alert (e.g., inspection)."
+        },
+        "severity": {
+          "type": "string",
+          "description": "Severity of the alert (e.g., critical, high, medium, low)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the alert."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the alert."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Date and time when the alert was created.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the alert (e.g., open, closed)."
+        },
+        "currentAssignee": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Alert) Currently assigned user."
+        },
+        "slaDue": {
+          "type": "string",
+          "description": "Date and time when the alert is due for resolution.",
+          "format": "date-time"
+        },
+        "routing": {
+          "type": "string",
+          "description": "Routing information for the alert in JSON format."
+        }
+      },
+      "required": [
+        "id",
+        "tenantId",
+        "facilityId",
+        "verticalId",
+        "assetId",
+        "severity",
+        "title",
+        "description",
+        "createdAt",
+        "status"
+      ]
+    },
+    "NotificationPreference": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NotificationPreference",
+      "type": "object",
+      "description": "Represents a user's notification preferences.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 NotificationPreference)"
+        },
+        "inApp": {
+          "type": "boolean",
+          "description": "Indicates whether in-app notifications are enabled."
+        },
+        "email": {
+          "type": "boolean",
+          "description": "Indicates whether email notifications are enabled."
+        },
+        "sms": {
+          "type": "boolean",
+          "description": "Indicates whether SMS notifications are enabled."
+        },
+        "whatsapp": {
+          "type": "boolean",
+          "description": "Indicates whether WhatsApp notifications are enabled."
+        },
+        "teams": {
+          "type": "boolean",
+          "description": "Indicates whether Microsoft Teams notifications are enabled."
+        },
+        "cmms": {
+          "type": "boolean",
+          "description": "Indicates whether CMMS integration notifications are enabled."
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    },
+    "Integration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Integration",
+      "type": "object",
+      "description": "Represents an integration with an external system (e.g., CMMS).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the integration."
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N Integration)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of integration (e.g., CMMS)."
+        },
+        "config": {
+          "type": "string",
+          "description": "Configuration information for the integration in JSON format."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates whether the integration is active."
+        }
+      },
+      "required": [
+        "id",
+        "facilityId",
+        "type",
+        "config",
+        "isActive"
+      ]
+    },
+    "EscalationPolicy": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EscalationPolicy",
+      "type": "object",
+      "description": "Represents a policy for escalating alerts.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the escalation policy."
+        },
+        "facilityId": {
+          "type": "string",
+          "description": "Reference to Facility. (Relationship: Facility 1:N EscalationPolicy)"
+        },
+        "verticalId": {
+          "type": "string",
+          "description": "Reference to Vertical. (Relationship: Vertical 1:N EscalationPolicy)"
+        },
+        "rules": {
+          "type": "string",
+          "description": "Escalation rules in JSON format."
+        }
+      },
+      "required": [
+        "id",
+        "facilityId",
+        "verticalId",
+        "rules"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/tenants/{tenantId}",
+        "definition": {
+          "entityName": "Tenant",
+          "schema": {
+            "$ref": "#/backend/entities/Tenant"
+          },
+          "description": "Stores tenant information.",
+          "params": [
+            {
+              "name": "tenantId",
+              "description": "The unique identifier of the tenant."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/countries/{countryId}",
+        "definition": {
+          "entityName": "Country",
+          "schema": {
+            "$ref": "#/backend/entities/Country"
+          },
+          "description": "Stores country information. Includes 'tenantId' for authorization independence.",
+          "params": [
+            {
+              "name": "countryId",
+              "description": "The unique identifier of the country."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/facilities/{facilityId}",
+        "definition": {
+          "entityName": "Facility",
+          "schema": {
+            "$ref": "#/backend/entities/Facility"
+          },
+          "description": "Stores facility information. Includes 'countryId' for authorization independence.",
+          "params": [
+            {
+              "name": "facilityId",
+              "description": "The unique identifier of the facility."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/verticals/{verticalId}",
+        "definition": {
+          "entityName": "Vertical",
+          "schema": {
+            "$ref": "#/backend/entities/Vertical"
+          },
+          "description": "Stores vertical information. Includes 'facilityId' for authorization independence.",
+          "params": [
+            {
+              "name": "verticalId",
+              "description": "The unique identifier of the vertical."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user information.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roleAssignments/{roleAssignmentId}",
+        "definition": {
+          "entityName": "RoleAssignment",
+          "schema": {
+            "$ref": "#/backend/entities/RoleAssignment"
+          },
+          "description": "Stores role assignments for users.",
+          "params": [
+            {
+              "name": "roleAssignmentId",
+              "description": "The unique identifier of the role assignment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/assets/{assetId}",
+        "definition": {
+          "entityName": "Asset",
+          "schema": {
+            "$ref": "#/backend/entities/Asset"
+          },
+          "description": "Stores asset information. Includes 'facilityId' and 'verticalId' for authorization independence.",
+          "params": [
+            {
+              "name": "assetId",
+              "description": "The unique identifier of the asset."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/standards/{standardId}",
+        "definition": {
+          "entityName": "Standard",
+          "schema": {
+            "$ref": "#/backend/entities/Standard"
+          },
+          "description": "Stores standard information.",
+          "params": [
+            {
+              "name": "standardId",
+              "description": "The unique identifier of the standard."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/checklistTemplates/{checklistTemplateId}",
+        "definition": {
+          "entityName": "ChecklistTemplate",
+          "schema": {
+            "$ref": "#/backend/entities/ChecklistTemplate"
+          },
+          "description": "Stores checklist template information. Includes 'facilityId' and 'verticalId' for authorization independence.",
+          "params": [
+            {
+              "name": "checklistTemplateId",
+              "description": "The unique identifier of the checklist template."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/schedules/{scheduleId}",
+        "definition": {
+          "entityName": "Schedule",
+          "schema": {
+            "$ref": "#/backend/entities/Schedule"
+          },
+          "description": "Stores schedule information.",
+          "params": [
+            {
+              "name": "scheduleId",
+              "description": "The unique identifier of the schedule."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/inspections/{inspectionId}",
+        "definition": {
+          "entityName": "Inspection",
+          "schema": {
+            "$ref": "#/backend/entities/Inspection"
+          },
+          "description": "Stores inspection information.",
+          "params": [
+            {
+              "name": "inspectionId",
+              "description": "The unique identifier of the inspection."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/alerts/{alertId}",
+        "definition": {
+          "entityName": "Alert",
+          "schema": {
+            "$ref": "#/backend/entities/Alert"
+          },
+          "description": "Stores alert information. Includes 'tenantId', 'facilityId', and 'verticalId' for authorization independence and alert routing.",
+          "params": [
+            {
+              "name": "alertId",
+              "description": "The unique identifier of the alert."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/notificationPreferences",
+        "definition": {
+          "entityName": "NotificationPreference",
+          "schema": {
+            "$ref": "#/backend/entities/NotificationPreference"
+          },
+          "description": "Stores notification preferences for a user. Path-based ownership enforced.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/integrations/{integrationId}",
+        "definition": {
+          "entityName": "Integration",
+          "schema": {
+            "$ref": "#/backend/entities/Integration"
+          },
+          "description": "Stores integration information. Includes 'facilityId' for authorization independence.",
+          "params": [
+            {
+              "name": "integrationId",
+              "description": "The unique identifier of the integration."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/escalationPolicies/{escalationPolicyId}",
+        "definition": {
+          "entityName": "EscalationPolicy",
+          "schema": {
+            "$ref": "#/backend/entities/EscalationPolicy"
+          },
+          "description": "Stores escalation policy information. Includes 'facilityId' and 'verticalId' for authorization independence.",
+          "params": [
+            {
+              "name": "escalationPolicyId",
+              "description": "The unique identifier of the escalation policy."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support a multi-tenant, multi-location facility management application. It emphasizes authorization independence through denormalization of tenant, country, facility, and vertical IDs into related collections like Assets, ChecklistTemplates, Schedules, Inspections, and Alerts. This eliminates the need for costly and complex `get()` operations in security rules, thus improving scalability and security. Role assignments are stored explicitly, and security rules use these assignments in conjunction with the user's UID to determine access, adhering to DBAC principles. Structural segregation is achieved by organizing data into collections based on their security posture. Hierarchical paths are used to represent ownership (e.g., `/users/{userId}/notificationPreferences`). This structure facilitates secure `list` operations (QAPs) as each collection has a well-defined security context. To facilitate the alert routing requirements, denormalization is used to include relevant hierarchical ids to allow filtering."
+  }
+}
