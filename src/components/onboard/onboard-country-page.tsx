@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Landmark, PlusCircle } from "lucide-react";
-import { addOnboardData } from "@/app/actions";
+import { useFirestore, addDocumentNonBlocking, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const formSchema = z.object({
   name: z.string().min(1, "Country name is required"),
@@ -19,13 +20,16 @@ type FormData = z.infer<typeof formSchema>;
 
 export function OnboardCountryPage() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const countriesCollection = useMemoFirebase(() => collection(firestore, 'countries'), [firestore]);
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    addOnboardData("countries", data);
+    addDocumentNonBlocking(countriesCollection, data);
     toast({
       title: "Country Added",
       description: `${data.name} has been successfully added.`,

@@ -5,9 +5,8 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Image from "next/image";
-import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { useCollection, useFirestore, useMemoFirebase, addDocumentNonBlocking } from "@/firebase";
 import { collection } from "firebase/firestore";
-import { addAsset } from "@/app/actions";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -87,7 +86,7 @@ export function AssetPage() {
     
     const assetWithPosition = { ...positioningAsset, mapPosition: { x, y } };
     
-    addAsset(assetWithPosition);
+    addDocumentNonBlocking(assetsCollection, assetWithPosition);
     setPositioningAsset(null);
 
     toast({

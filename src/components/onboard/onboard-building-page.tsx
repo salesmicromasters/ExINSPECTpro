@@ -10,7 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { Building2, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { addOnboardData } from "@/app/actions";
+import { useFirestore, addDocumentNonBlocking, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const formSchema = z.object({
   name: z.string().min(1, "Building name is required"),
@@ -21,13 +22,16 @@ type FormData = z.infer<typeof formSchema>;
 
 export function OnboardBuildingPage() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const buildingsCollection = useMemoFirebase(() => collection(firestore, 'buildings'), [firestore]);
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "", facility: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    addOnboardData("buildings", data);
+    addDocumentNonBlocking(buildingsCollection, data);
     toast({
       title: "Building Added",
       description: `${data.name} has been successfully added.`,

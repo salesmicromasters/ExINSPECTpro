@@ -10,7 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { Monitor, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { addOnboardData } from "@/app/actions";
+import { useFirestore, addDocumentNonBlocking, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const formSchema = z.object({
   name: z.string().min(1, "Device name is required"),
@@ -21,13 +22,16 @@ type FormData = z.infer<typeof formSchema>;
 
 export function OnboardDevicePage() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const devicesCollection = useMemoFirebase(() => collection(firestore, 'devices'), [firestore]);
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "", equipment: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    addOnboardData("devices", data);
+    addDocumentNonBlocking(devicesCollection, data);
     toast({
       title: "Device Added",
       description: `${data.name} has been successfully added.`,

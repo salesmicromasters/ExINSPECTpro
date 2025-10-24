@@ -10,7 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { User, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { addOnboardData } from "@/app/actions";
+import { useFirestore, addDocumentNonBlocking, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const formSchema = z.object({
   name: z.string().min(1, "User name is required"),
@@ -22,13 +23,16 @@ type FormData = z.infer<typeof formSchema>;
 
 export function OnboardUserPage() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const usersCollection = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "", email: "", role: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    addOnboardData("users", data);
+    addDocumentNonBlocking(usersCollection, data);
     toast({
       title: "User Added",
       description: `${data.name} has been successfully added.`,

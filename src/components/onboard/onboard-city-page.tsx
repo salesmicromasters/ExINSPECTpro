@@ -10,7 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { MapPin, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { addOnboardData } from "@/app/actions";
+import { useFirestore, addDocumentNonBlocking, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const formSchema = z.object({
   name: z.string().min(1, "City name is required"),
@@ -21,13 +22,16 @@ type FormData = z.infer<typeof formSchema>;
 
 export function OnboardCityPage() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const citiesCollection = useMemoFirebase(() => collection(firestore, 'cities'), [firestore]);
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "", country: "" },
   });
 
   const onSubmit = (data: FormData) => {
-    addOnboardData("cities", data);
+    addDocumentNonBlocking(citiesCollection, data);
     toast({
       title: "City Added",
       description: `${data.name} has been successfully added.`,
