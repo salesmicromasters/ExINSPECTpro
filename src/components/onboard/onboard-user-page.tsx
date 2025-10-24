@@ -10,8 +10,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { User, PlusCircle } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useFirestore, setDocumentNonBlocking, useUser } from "@/firebase";
+import { useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { doc } from "firebase/firestore";
+import { useUser } from "@/context/user-context";
+import { USER_ROLES } from "@/lib/roles";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   name: z.string().min(1, "User name is required"),
@@ -24,36 +27,51 @@ type FormData = z.infer<typeof formSchema>;
 export function OnboardUserPage() {
   const { toast } = useToast();
   const firestore = useFirestore();
-  const { user } = useUser();
+  const { user } = useUser(); // This is the context user, not Firebase Auth user
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { name: "", email: "", role: "" },
+    defaultValues: {
+      name: user.name,
+      email: `${user.name.toLowerCase().replace(" ", ".")}@example.com`, // Simulate an email
+      role: user.role,
+    },
   });
 
+  useEffect(() => {
+    // Reset the form when the user from the context changes
+    form.reset({
+      name: user.name,
+      email: `${user.name.toLowerCase().replace(" ", ".")}@example.com`,
+      role: user.role,
+    });
+  }, [user, form]);
+
   const onSubmit = (data: FormData) => {
-    if (!user) {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "You must be logged in to create a user.",
-      });
+    if (!firestore) {
+      toast({ variant: "destructive", title: "Error", description: "Database not available." });
       return;
     }
-    const userDocRef = doc(firestore, 'users', user.uid);
+    // We use the static user ID from the roles file as the document ID
+    const userDocRef = doc(firestore, 'users', user.id);
+    
+    // We'll save the user profile data under their specific user ID.
+    // Note: This does not create a Firebase Auth user, it just saves profile data.
     setDocumentNonBlocking(userDocRef, data, { merge: true });
+
     toast({
-      title: "User Profile Updated",
-      description: `${data.name}'s profile has been successfully saved.`,
+      title: "User Profile Saved",
+      description: `${data.name}'s profile has been saved to the database.`,
     });
-    form.reset();
   };
 
   return (
     <Card className="max-w-xl mx-auto">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><User /> Add New User</CardTitle>
-        <CardDescription>Enter the details of the new user.</CardDescription>
+        <CardTitle className="flex items-center gap-2"><User /> Add/Update User Profile</CardTitle>
+        <CardDescription>
+          Add or update user profiles in the database. The form is pre-filled with the currently selected user.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -75,14 +93,12 @@ export function OnboardUserPage() {
             <FormField control={form.control} name="role" render={({ field }) => (
               <FormItem>
                 <FormLabel>Role</FormLabel>
-                 <Select onValueChange={field.onChange} defaultValue={field.value}>
+                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl><SelectTrigger><SelectValue placeholder="Select a role" /></SelectTrigger></FormControl>
                   <SelectContent>
-                    <SelectItem value="corporate-head">Corporate Facility Head</SelectItem>
-                    <SelectItem value="facility-manager">Facility Manager</SelectItem>
-                    <SelectItem value="supervisor">Supervisor</SelectItem>
-                    <SelectItem value="operator">Operator</SelectItem>
-                    <SelectItem value="technician">Technician</SelectItem>
+                    {Object.entries(USER_ROLES).map(([roleId, roleData]) => (
+                      <SelectItem key={roleId} value={roleId}>{roleData.name}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -90,7 +106,7 @@ export function OnboardUserPage() {
             )} />
             <Button type="submit" className="w-full">
               <PlusCircle className="mr-2" />
-              Add User
+              Add/Update User in Database
             </Button>
           </form>
         </Form>
