@@ -9,32 +9,8 @@ import { DashboardPage } from "@/components/dashboard/dashboard-page";
 import { useUser } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { initiateAnonymousSignIn } from "@/firebase";
-import { useAuth } from "@/firebase";
-import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
-
-
-function LoginPage() {
-  const auth = useAuth();
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-2xl font-headline">Welcome to Ex-INSPECT Pro</CardTitle>
-          <CardDescription>
-            Sign in to continue to your dashboard.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button className="w-full" onClick={() => initiateAnonymousSignIn(auth)}>
-            Sign In Anonymously
-          </Button>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
+import { LoginPage } from "@/components/auth/login-page";
 
 
 function Dashboard() {
@@ -57,7 +33,7 @@ function HomePage() {
 
   useEffect(() => {
     if (!isUserLoading && !user) {
-      // router.push('/login'); // We will create this page next
+      // Future logic for redirecting can go here if needed.
     }
   }, [user, isUserLoading, router]);
 
@@ -75,8 +51,6 @@ function HomePage() {
 
   return <Dashboard />;
 }
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
   return (
