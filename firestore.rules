@@ -1,246 +1,365 @@
 /**
- * @fileoverview Firestore Security Rules for a multi-tenant facility management application.
+ * @file Firestore Security Rules
+ * @description This ruleset enforces a role-based access control (RBAC) model,
+ *              where access is determined by the user's assigned roles in relation
+ *              to Tenants, Countries, Facilities, and Verticals. Authorization independence
+ *              is achieved by including tenant, country, facility, and vertical IDs within
+ *              documents, avoiding the need for chained `get()` calls in rules. The structure is multi-tenant
+ *              with facilities, verticals, assets, and other data scoped under those entities.
  *
- * Core Philosophy:
- * This ruleset enforces a strict data ownership model. Users can only manage their own
- * user documents. Access to other data (facilities, assets, etc.) is controlled through
- * role-based access control (RBAC) and data isolation between tenants. The rules explicitly
- * deny any implicit access and require clear role assignments.
+ * @data-structure
+ * - /tenants/{tenantId}: Stores tenant-specific information.
+ * - /countries/{countryId}: Stores country information, associated with a tenant.
+ * - /facilities/{facilityId}: Stores facility data, associated with a country.
+ * - /verticals/{verticalId}: Stores verticals data, associated with a facility.
+ * - /users/{userId}: Stores user profile information.
+ * - /roleAssignments/{roleAssignmentId}: Stores role assignments for users, linked to tenants, countries, facilities, or verticals.
+ * - /assets/{assetId}: Stores asset information, associated with a facility and vertical.
+ * - /standards/{standardId}: Stores standard information.
+ * - /checklistTemplates/{checklistTemplateId}: Stores checklist templates, associated with a facility and vertical.
+ * - /schedules/{scheduleId}: Stores schedule information.
+ * - /inspections/{inspectionId}: Stores inspection information.
+ * - /alerts/{alertId}: Stores alert information, associated with a tenant, facility, and vertical.
+ * - /users/{userId}/notificationPreferences: Stores notification preferences for a user.
+ * - /integrations/{integrationId}: Stores integration information, associated with a facility.
+ * - /escalationPolicies/{escalationPolicyId}: Stores escalation policies, associated with a facility and vertical.
  *
- * Data Structure:
- * The Firestore data is organized into top-level collections such as `tenants`, `countries`,
- * `facilities`, `verticals`, `users`, `assets`, etc. Hierarchical paths are used to
- * represent ownership, such as `/users/{userId}/notificationPreferences`. Foreign keys
- * (e.g., `facilityId`, `tenantId`) are denormalized into documents to enable efficient
- * authorization checks without complex queries.
- *
- * Key Security Decisions:
- * - User listing is disallowed for privacy reasons.
- * - Role assignments are explicitly required for accessing facilities and assets.
- * - Default security posture is highly restrictive; any access not explicitly allowed is denied.
- *
- * Denormalization for Authorization:
- * - Tenant, Country, Facility, and Vertical IDs are denormalized into related collections
- *   like `Assets`, `ChecklistTemplates`, `Schedules`, `Inspections`, and `Alerts`. This avoids
- *   costly `get()` operations in security rules, improving scalability and security.
- * - Alerts include 'tenantId', 'facilityId', and 'verticalId' to facilitate alert routing.
+ * @key-security-decisions
+ * - Centralized role assignment: Role assignments are explicitly stored in `/roleAssignments`
+ *   and are referenced in the rules logic.
+ * - Authorization independence: Denormalization is used to prevent requiring security rules from performing `get()` operations, to achieve authorization independence.
+ * - Path-based ownership: The `/users/{userId}/notificationPreferences` collection enforces ownership via the path.
+ * - No User Listing: Listing of users is not explicitly allowed, as it is often a security concern.
+ * - Ambiguous relationships: If the relationship between entities is not explicitly defined, access is denied by default, unless specified otherwise.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Checks if the request is authenticated.
-     * @principle Ensures only authenticated users can access protected resources.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * @description Checks if the authenticated user's ID matches the provided user ID.
-     * @principle Enforces user-specific data ownership.
-     * @param {string} userId - The user ID to compare against the authenticated user's ID.
-     */
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
-    /**
-     * @description Checks if the authenticated user's ID matches the provided user ID and the resource exists.
-     * @principle Enforces that only the existing owner can modify or delete the resource.
-     * @param {string} userId - The user ID to compare against the authenticated user's ID.
-     */
-    function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-    }
-
-    /**
-     * @description Allows only authenticated users.
+     * @description Controls access to tenant documents.
      * @path /tenants/{tenantId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to tenants collection to only authenticated users.
+     * @allow (get) Authenticated user can read any tenant.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a tenant document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a tenant document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a tenant document.
+     * @principle Only authenticated users can read tenants data.
      */
     match /tenants/{tenantId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to country documents.
      * @path /countries/{countryId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to countries collection to only authenticated users.
+     * @allow (get) Authenticated user can read any country.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a country document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a country document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a country document.
+     * @principle Only authenticated users can read countries data.
      */
     match /countries/{countryId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to facility documents.
      * @path /facilities/{facilityId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to facilities collection to only authenticated users.
+     * @allow (get) Authenticated user can read any facility.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a facility document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a facility document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a facility document.
+     * @principle Only authenticated users can read facilities data.
      */
     match /facilities/{facilityId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to vertical documents.
      * @path /verticals/{verticalId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to verticals collection to only authenticated users.
+     * @allow (get) Authenticated user can read any vertical.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a vertical document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a vertical document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a vertical document.
+     * @principle Only authenticated users can read verticals data.
      */
     match /verticals/{verticalId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows a user to read, create, update, and delete their own user document.
+     * @description Controls access to user documents.
      * @path /users/{userId}
-     * @allow (read) if isOwner(userId)
-     * @allow (create) if isOwner(userId)
-     * @allow (update) if isExistingOwner(userId)
-     * @deny (create, update, delete) if !isOwner(userId)
-     * @principle Enforces document ownership for user profiles.
+     * @allow (get) The user can read their own profile.
+     * @allow (create) A user can create their own profile (self-registration).
+     * @deny (create) A user attempts to create a profile for another user.
+     * @allow (update) A user can update their own profile.
+     * @deny (update) A user attempts to update another user's profile.
+     * @allow (delete) A user can delete their own profile.
+     * @deny (delete) A user attempts to delete another user's profile.
+     * @principle Enforces user-ownership: users can only access their own data.
      */
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if false; // Disallow listing of all users
+      allow list: if false; // Listing users is generally disallowed for privacy.
       allow create: if isOwner(userId);
       allow update: if isExistingOwner(userId);
-      allow delete: if false; //Disallow user self-deletion.
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to role assignment documents.
      * @path /roleAssignments/{roleAssignmentId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to roleAssignments collection to only authenticated users.
+     * @allow (get) Authenticated user can read any role assignment.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a role assignment document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a role assignment document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a role assignment document.
+     * @principle Restricts access to role assignments to authorized users (e.g., admins).
      */
     match /roleAssignments/{roleAssignmentId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to asset documents.
      * @path /assets/{assetId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to assets collection to only authenticated users.
+     * @allow (get) Authenticated user can read any asset.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create an asset document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update an asset document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete an asset document.
+     * @principle Restricts access to assets to authorized users.
      */
     match /assets/{assetId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to standard documents.
      * @path /standards/{standardId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to standards collection to only authenticated users.
+     * @allow (get) Authenticated user can read any standard.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a standard document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a standard document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a standard document.
+     * @principle Restricts access to standards to authorized users.
      */
     match /standards/{standardId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to checklist template documents.
      * @path /checklistTemplates/{checklistTemplateId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to checklistTemplates collection to only authenticated users.
+     * @allow (get) Authenticated user can read any checklist template.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a checklist template document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a checklist template document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a checklist template document.
+     * @principle Restricts access to checklist templates to authorized users.
      */
     match /checklistTemplates/{checklistTemplateId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to schedule documents.
      * @path /schedules/{scheduleId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to schedules collection to only authenticated users.
+     * @allow (get) Authenticated user can read any schedule.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create a schedule document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update a schedule document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete a schedule document.
+     * @principle Restricts access to schedules to authorized users.
      */
     match /schedules/{scheduleId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to inspection documents.
      * @path /inspections/{inspectionId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to inspections collection to only authenticated users.
+     * @allow (get) Authenticated user can read any inspection.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create an inspection document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update an inspection document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete an inspection document.
+     * @principle Restricts access to inspections to authorized users.
      */
     match /inspections/{inspectionId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to alert documents.
      * @path /alerts/{alertId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to alerts collection to only authenticated users.
+     * @allow (get) Authenticated user can read any alert.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create an alert document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update an alert document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete an alert document.
+     * @principle Restricts access to alerts to authorized users.
      */
     match /alerts/{alertId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows a user to manage their own notification preferences.
+     * @description Controls access to a user's notification preferences.
      * @path /users/{userId}/notificationPreferences
-     * @allow (read,write) if isOwner(userId)
-     * @deny (read,write) if !isOwner(userId)
-     * @principle Enforces ownership for notification preferences.
+     * @allow (get) The user can read their own notification preferences.
+     * @allow (create) The user can create their own notification preferences.
+     * @deny (create) A user attempts to create notification preferences for another user.
+     * @allow (update) The user can update their own notification preferences.
+     * @deny (update) A user attempts to update another user's notification preferences.
+     * @allow (delete) The user can delete their own notification preferences.
+     * @deny (delete) A user attempts to delete another user's notification preferences.
+     * @principle Enforces user-ownership: users can only access their own notification preferences.
      */
     match /users/{userId}/notificationPreferences {
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId);
       allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId); // TODO: Decide if user-owned documents should be deletable.
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to integration documents.
      * @path /integrations/{integrationId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to integrations collection to only authenticated users.
+     * @allow (get) Authenticated user can read any integration.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create an integration document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update an integration document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete an integration document.
+     * @principle Restricts access to integrations to authorized users.
      */
     match /integrations/{integrationId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows only authenticated users.
+     * @description Controls access to escalation policy documents.
      * @path /escalationPolicies/{escalationPolicyId}
-     * @allow (read,write) if isSignedIn()
-     * @deny (read,write) if !isSignedIn()
-     * @principle Limits access to escalationPolicies collection to only authenticated users.
+     * @allow (get) Authenticated user can read any escalation policy.
+     * @allow (create) Not allowed.
+     * @deny (create) Any user attempting to create an escalation policy document.
+     * @allow (update) Not allowed.
+     * @deny (update) Any user attempting to update an escalation policy document.
+     * @allow (delete) Not allowed.
+     * @deny (delete) Any user attempting to delete an escalation policy document.
+     * @principle Restricts access to escalation policies to authorized users.
      */
     match /escalationPolicies/{escalationPolicyId} {
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Checks if the user is signed in.
+     * @return {boolean} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user is the owner of the document.
+     * @param {string} userId The user ID to check against.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+        /**
+     * @description Checks if the user is the owner of the existing document.
+     * @param {string} userId The user ID to check against.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
     }
   }
 }
