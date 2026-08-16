@@ -9,7 +9,11 @@ import type {
   CertificateRecord, 
   Alert, 
   AuditLogEntry,
-  SiteLocation
+  SiteLocation,
+  FacilityChecklistSubmission,
+  ChecklistItemResponse,
+  FacilityModuleType,
+  SubmissionStatus
 } from "@/lib/types";
 import type { UserRole } from "@/lib/roles";
 
@@ -622,7 +626,245 @@ export const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
   }
 ];
 
-const LOCAL_STORAGE_KEY = "exinspectpro_local_store_v1";
+export const INITIAL_FACILITY_SUBMISSIONS: FacilityChecklistSubmission[] = [
+  {
+    id: "sub-1",
+    submissionNumber: "CHK-2026-EM-0101",
+    module: "eandm",
+    moduleName: "E & M (Electrical & Mechanical)",
+    subModuleId: "dgSet",
+    subModuleName: "DG Set & Power Generation",
+    frequency: "daily",
+    siteId: "BLR-CAMPUS",
+    siteName: "Bangalore Tech Campus",
+    building: "Central Utility Complex",
+    locationArea: "DG Yard Bay 1",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-16 08:30",
+    status: "approved",
+    reviewedBy: "Vikram Sharma",
+    reviewedByRole: "admin",
+    reviewedAt: "2026-08-16 09:15",
+    reviewNotes: "All electrical load parameters nominal. Battery voltage within BIS IS 13364 specifications.",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "dg_fuel_level", label: "Check diesel fuel level (> 75% capacity)", checked: true, value: "85%", notes: "Day tank filled" },
+      { id: "dg_battery_voltage", label: "Inspect battery terminal voltage & charger status", checked: true, value: "26.4 V", notes: "Terminals cleaned" },
+      { id: "dg_coolant_level", label: "Verify engine coolant level and radiator cleanliness", checked: true, notes: "Coolant level optimum" },
+      { id: "dg_oil_pressure", label: "Lube oil pressure and filter condition", checked: true, value: "4.2 bar", notes: "No oil leaks detected" },
+      { id: "dg_exhaust_temp", label: "Exhaust temperature and smoke emissions check", checked: true, notes: "Clear exhaust observed on 15-min trial run" }
+    ],
+    summary: {
+      totalItems: 5,
+      passedItems: 5,
+      failedItems: 0,
+      hasDefects: false
+    }
+  },
+  {
+    id: "sub-2",
+    submissionNumber: "CHK-2026-FP-0204",
+    module: "fire",
+    moduleName: "Fire Protection Systems",
+    subModuleId: "hydrants",
+    subModuleName: "Fire Hydrants & Standpipes",
+    frequency: "daily",
+    siteId: "BLR-CAMPUS",
+    siteName: "Bangalore Tech Campus",
+    building: "Tower A - Innovation Hub",
+    locationArea: "Perimeter Hydrant Ring H-04",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-16 09:15",
+    status: "approved",
+    reviewedBy: "Col. Rajesh Verma",
+    reviewedByRole: "fire-safety-manager",
+    reviewedAt: "2026-08-16 10:00",
+    reviewNotes: "Hydrant static and running pressure verified per NBC Part 4 / IS 3844. Approved.",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "hydrant_physical_condition", label: "Check physical condition of fire hydrant post and valve", checked: true, notes: "No physical obstructions" },
+      { id: "hydrant_water_pressure", label: "Verify static water pressure (min 3.5 bar)", checked: true, value: "5.8 bar", notes: "Pressure gauge verified" },
+      { id: "hydrant_hose_box", label: "Check hose box, standard canvas hoses (2x15m), and branch pipe", checked: true, notes: "Hoses dry, rolled properly" },
+      { id: "hydrant_valve_operation", label: "Check wheel valve lubrication and free rotation", checked: true, notes: "Turned 3 full cycles smoothly" }
+    ],
+    summary: {
+      totalItems: 4,
+      passedItems: 4,
+      failedItems: 0,
+      hasDefects: false
+    }
+  },
+  {
+    id: "sub-3",
+    submissionNumber: "CHK-2026-HV-0301",
+    module: "hvac",
+    moduleName: "HVAC Systems",
+    subModuleId: "chillers",
+    subModuleName: "Chillers & Refrigeration Compressors",
+    frequency: "daily",
+    siteId: "BLR-CAMPUS",
+    siteName: "Bangalore Tech Campus",
+    building: "Central Utility Complex",
+    locationArea: "Chiller Plant Room - Plant #2",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-16 10:45",
+    status: "pending_review",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "chiller_chilled_water_temp", label: "Chilled water supply & return temperature", checked: true, value: "7.2 C / 12.1 C", notes: "Delta T within design envelope" },
+      { id: "chiller_condenser_water_temp", label: "Condenser water entering & leaving temperature", checked: true, value: "30.5 C / 35.0 C", notes: "Cooling tower operational" },
+      { id: "chiller_compressor_oil_level", label: "Refrigerant compressor oil level & sight glass", checked: true, notes: "Level at 65% mark" },
+      { id: "chiller_vibration_noise", label: "Check for unusual compressor vibration or cavitation noise", checked: true, notes: "Normal acoustic levels" }
+    ],
+    summary: {
+      totalItems: 4,
+      passedItems: 4,
+      failedItems: 0,
+      hasDefects: false
+    }
+  },
+  {
+    id: "sub-4",
+    submissionNumber: "CHK-2026-SC-0402",
+    module: "security",
+    moduleName: "Security & Surveillance",
+    subModuleId: "accessControl",
+    subModuleName: "Access Control & Perimeter Checks",
+    frequency: "daily",
+    siteId: "MUM-PLANT",
+    siteName: "Mumbai Manufacturing Plant",
+    building: "Admin & Safety HQ",
+    locationArea: "Main Entry Gate 3 & Chemical Bay",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-15 17:20",
+    status: "flagged_defect",
+    reviewedBy: "Ananya Iyer",
+    reviewedByRole: "ehs-manager",
+    reviewedAt: "2026-08-15 18:30",
+    reviewNotes: "Defect logged for Gate 3 boom barrier optical sensor. Work order assigned to security vendor.",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "sec_turnstiles", label: "RFID Boom barrier and pedestrian turnstiles functionality", checked: false, notes: "Gate 3 boom barrier sensor intermittent" },
+      { id: "sec_cctv_feeds", label: "Verify all perimeter CCTV cameras live on NVR console", checked: true, notes: "32/32 cameras streaming" },
+      { id: "sec_emergency_doors", label: "Check emergency panic bars and magnetic door release interlocks", checked: true, notes: "Tested successfully" },
+      { id: "sec_visitor_log", label: "Verify visitor badge printing and vehicle registration compliance", checked: true, notes: "All visitors accounted for" }
+    ],
+    summary: {
+      totalItems: 4,
+      passedItems: 3,
+      failedItems: 1,
+      hasDefects: true,
+      defectSummary: "Gate 3 boom barrier optical sensor failure"
+    }
+  },
+  {
+    id: "sub-5",
+    submissionNumber: "CHK-2026-HK-0501",
+    module: "housekeeping",
+    moduleName: "Housekeeping & Facility Hygiene",
+    subModuleId: "washrooms",
+    subModuleName: "Washroom Hygiene & Sanitization",
+    frequency: "daily",
+    siteId: "BLR-CAMPUS",
+    siteName: "Bangalore Tech Campus",
+    building: "Tower A - Innovation Hub",
+    locationArea: "Floors 1 to 4 Restrooms",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-16 07:45",
+    status: "approved",
+    reviewedBy: "Ananya Iyer",
+    reviewedByRole: "ehs-manager",
+    reviewedAt: "2026-08-16 08:30",
+    reviewNotes: "Sanitization completed with hospital-grade disinfectant. Air fresheners and consumables restocked.",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "hk_cleaning_sanitizing", label: "Deep cleaning and disinfecting of sanitary fittings and surfaces", checked: true, notes: "All 8 washrooms sanitized" },
+      { id: "hk_consumables_replenish", label: "Check hand soap, paper towels, and tissue dispensers", checked: true, notes: "100% replenished" },
+      { id: "hk_exhaust_ventilation", label: "Verify exhaust fan operation and ambient odor control", checked: true, notes: "Exhaust fans working" },
+      { id: "hk_drainage_plumbing", label: "Check for floor drain clogs or water tap dripping", checked: true, notes: "No leaks found" }
+    ],
+    summary: {
+      totalItems: 4,
+      passedItems: 4,
+      failedItems: 0,
+      hasDefects: false
+    }
+  },
+  {
+    id: "sub-6",
+    submissionNumber: "CHK-2026-UT-0601",
+    module: "utilities",
+    moduleName: "Utilities & Parking",
+    subModuleId: "waterTanks",
+    subModuleName: "Domestic & Fire Water Storage Tanks",
+    frequency: "daily",
+    siteId: "BLR-CAMPUS",
+    siteName: "Bangalore Tech Campus",
+    building: "Central Utility Complex",
+    locationArea: "Underground Reservoir & Overhead Tanks",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-16 09:40",
+    status: "approved",
+    reviewedBy: "Vikram Sharma",
+    reviewedByRole: "admin",
+    reviewedAt: "2026-08-16 10:15",
+    reviewNotes: "Water storage reserves at 92%. Chlorination and TDS levels verified within potable limits.",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "ut_raw_water_level", label: "Check Raw water storage reservoir level (> 80%)", checked: true, value: "92%", notes: "Level healthy" },
+      { id: "ut_treated_water_tds", label: "Inspect Treated water TDS and residual chlorine", checked: true, value: "140 ppm / 0.5 ppm", notes: "Within WHO/BIS limits" },
+      { id: "ut_hydro_pneumatic_pumps", label: "Hydro-pneumatic booster pump auto-sequencing test", checked: true, notes: "Lead and lag pumps operational" },
+      { id: "ut_tank_lids_security", label: "Inspect manhole covers, air vents, and rodent mesh", checked: true, notes: "All seals intact" }
+    ],
+    summary: {
+      totalItems: 4,
+      passedItems: 4,
+      failedItems: 0,
+      hasDefects: false
+    }
+  },
+  {
+    id: "sub-7",
+    submissionNumber: "CHK-2026-AD-0701",
+    module: "admin",
+    moduleName: "General Administration",
+    subModuleId: "visitor",
+    subModuleName: "Visitor Management & Lobby Audit",
+    frequency: "daily",
+    siteId: "BLR-CAMPUS",
+    siteName: "Bangalore Tech Campus",
+    building: "Tower A - Innovation Hub",
+    locationArea: "Main Reception Lobby",
+    submittedBy: "Kenji Tanaka",
+    submittedByRole: "technician",
+    submittedAt: "2026-08-16 08:00",
+    status: "approved",
+    reviewedBy: "Vikram Sharma",
+    reviewedByRole: "admin",
+    reviewedAt: "2026-08-16 08:45",
+    reviewNotes: "Digital sign-in iPad kiosks calibrated. Visitor badges stock verified.",
+    signature: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M10 20 Q 30 5 50 20 T 90 20' stroke='black' fill='transparent'/></svg>",
+    items: [
+      { id: "adm_visitor_kiosk", label: "Check digital visitor kiosk and badge printer supplies", checked: true, notes: "Printer ribbon replaced" },
+      { id: "adm_nda_agreement", label: "Verify visitor NDA / Safety briefing acceptance logs", checked: true, notes: "100% compliance" },
+      { id: "adm_escort_compliance", label: "Audit host escort sign-offs for restricted server room visits", checked: true, notes: "All escorts logged" }
+    ],
+    summary: {
+      totalItems: 3,
+      passedItems: 3,
+      failedItems: 0,
+      hasDefects: false
+    }
+  }
+];
+
+const LOCAL_STORAGE_KEY = "exinspectpro_local_store_v2";
 
 interface StoreState {
   assets: Asset[];
@@ -630,6 +872,7 @@ interface StoreState {
   maintenance: MaintenanceRecord[];
   hydroTests: HydroTestRecord[];
   certificates: CertificateRecord[];
+  facilitySubmissions: FacilityChecklistSubmission[];
   notifications: Alert[];
   auditLogs: AuditLogEntry[];
   sites: SiteLocation[];
@@ -646,6 +889,7 @@ const getInitialStore = (): StoreState => {
       maintenance: INITIAL_MAINTENANCE,
       hydroTests: INITIAL_HYDRO_TESTS,
       certificates: INITIAL_CERTIFICATES,
+      facilitySubmissions: INITIAL_FACILITY_SUBMISSIONS,
       notifications: INITIAL_NOTIFICATIONS,
       auditLogs: INITIAL_AUDIT_LOGS,
       sites: INITIAL_SITES,
@@ -658,7 +902,13 @@ const getInitialStore = (): StoreState => {
   try {
     const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (saved) {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      return {
+        ...parsed,
+        facilitySubmissions: (parsed.facilitySubmissions && parsed.facilitySubmissions.length > 0) 
+          ? parsed.facilitySubmissions 
+          : INITIAL_FACILITY_SUBMISSIONS
+      };
     }
   } catch (e) {
     console.error("Failed to load local store:", e);
@@ -670,6 +920,7 @@ const getInitialStore = (): StoreState => {
     maintenance: INITIAL_MAINTENANCE,
     hydroTests: INITIAL_HYDRO_TESTS,
     certificates: INITIAL_CERTIFICATES,
+    facilitySubmissions: INITIAL_FACILITY_SUBMISSIONS,
     notifications: INITIAL_NOTIFICATIONS,
     auditLogs: INITIAL_AUDIT_LOGS,
     sites: INITIAL_SITES,
@@ -1103,6 +1354,134 @@ export function useLocalStore() {
     return newTest;
   };
 
+  const submitFacilityChecklist = (
+    submission: Omit<FacilityChecklistSubmission, "id" | "submissionNumber" | "submittedAt" | "status"> & {
+      status?: SubmissionStatus;
+    },
+    currentUser: string = "Kenji Tanaka",
+    currentRole: string = "technician"
+  ): FacilityChecklistSubmission => {
+    const id = `sub-${Date.now()}`;
+    const seq = Math.floor(1000 + Math.random() * 9000);
+    const modCode = submission.module.substring(0, 2).toUpperCase();
+    const submissionNumber = `CHK-2026-${modCode}-${seq}`;
+    const timestamp = new Date().toISOString().replace("T", " ").substring(0, 16);
+
+    const newSubmission: FacilityChecklistSubmission = {
+      ...submission,
+      id,
+      submissionNumber,
+      submittedAt: timestamp,
+      submittedBy: submission.submittedBy || currentUser,
+      submittedByRole: submission.submittedByRole || currentRole,
+      status: submission.status || (submission.summary.hasDefects ? "flagged_defect" : "pending_review")
+    };
+
+    const newAudit: AuditLogEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp,
+      userName: currentUser,
+      userRole: currentRole,
+      action: "SUBMIT_FACILITY_CHECKLIST",
+      entityType: "inspection",
+      entityId: submissionNumber,
+      details: `Submitted ${newSubmission.subModuleName} (${newSubmission.frequency.toUpperCase()}) with ${newSubmission.summary.passedItems}/${newSubmission.summary.totalItems} items passed.`
+    };
+
+    // If defect flagged, also add a high-priority notification
+    const newNotifications = [...globalStoreState.notifications];
+    if (newSubmission.summary.hasDefects) {
+      newNotifications.unshift({
+        id: `notif-${Date.now()}`,
+        title: `Facility Defect Logged: ${newSubmission.subModuleName}`,
+        message: `${newSubmission.submittedBy} logged a defect during ${newSubmission.frequency} inspection at ${newSubmission.building}: ${newSubmission.summary.defectSummary || 'Checklist failed item'}`,
+        severity: "high",
+        assetCode: newSubmission.submissionNumber,
+        status: "open",
+        type: "critical_finding",
+        link: `/?tab=${newSubmission.module}`,
+        timestamp,
+        read: false
+      });
+    }
+
+    globalStoreState = {
+      ...globalStoreState,
+      facilitySubmissions: [newSubmission, ...globalStoreState.facilitySubmissions],
+      notifications: newNotifications,
+      auditLogs: [newAudit, ...globalStoreState.auditLogs]
+    };
+    notifyListeners();
+    return newSubmission;
+  };
+
+  const reviewFacilityChecklist = (
+    submissionId: string,
+    status: SubmissionStatus,
+    reviewNotes: string = "",
+    reviewerName: string = "Vikram Sharma",
+    reviewerRole: string = "admin"
+  ) => {
+    const timestamp = new Date().toISOString().replace("T", " ").substring(0, 16);
+    
+    let targetSub: FacilityChecklistSubmission | undefined;
+    const updatedSubmissions = globalStoreState.facilitySubmissions.map(sub => {
+      if (sub.id === submissionId) {
+        targetSub = sub;
+        return {
+          ...sub,
+          status,
+          reviewNotes: reviewNotes || sub.reviewNotes,
+          reviewedBy: reviewerName,
+          reviewedByRole: reviewerRole,
+          reviewedAt: timestamp
+        };
+      }
+      return sub;
+    });
+
+    const newAudit: AuditLogEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp,
+      userName: reviewerName,
+      userRole: reviewerRole,
+      action: status === "approved" ? "APPROVE_FACILITY_CHECKLIST" : "REVIEW_FACILITY_CHECKLIST",
+      entityType: "inspection",
+      entityId: targetSub?.submissionNumber || submissionId,
+      details: `${reviewerName} (${reviewerRole}) marked submission ${targetSub?.submissionNumber} as ${status.toUpperCase()}. Notes: ${reviewNotes || 'N/A'}`
+    };
+
+    globalStoreState = {
+      ...globalStoreState,
+      facilitySubmissions: updatedSubmissions,
+      auditLogs: [newAudit, ...globalStoreState.auditLogs]
+    };
+    notifyListeners();
+  };
+
+  const deleteFacilityChecklist = (submissionId: string, currentUser: string = "Vikram Sharma", currentRole: string = "admin") => {
+    const timestamp = new Date().toISOString().replace("T", " ").substring(0, 16);
+    const subToDelete = globalStoreState.facilitySubmissions.find(s => s.id === submissionId);
+    
+    const newAudit: AuditLogEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp,
+      userName: currentUser,
+      userRole: currentRole,
+      action: "DELETE_FACILITY_SUBMISSION",
+      entityType: "inspection",
+      entityId: subToDelete?.submissionNumber || submissionId,
+      details: `Removed checklist record ${subToDelete?.submissionNumber}`
+    };
+
+    globalStoreState = {
+      ...globalStoreState,
+      facilitySubmissions: globalStoreState.facilitySubmissions.filter(s => s.id !== submissionId),
+      auditLogs: [newAudit, ...globalStoreState.auditLogs]
+    };
+    notifyListeners();
+  };
+
   const setSelectedSite = (siteId: string) => {
     globalStoreState = {
       ...globalStoreState,
@@ -1135,6 +1514,7 @@ export function useLocalStore() {
       maintenance: INITIAL_MAINTENANCE,
       hydroTests: INITIAL_HYDRO_TESTS,
       certificates: INITIAL_CERTIFICATES,
+      facilitySubmissions: INITIAL_FACILITY_SUBMISSIONS,
       notifications: INITIAL_NOTIFICATIONS,
       auditLogs: INITIAL_AUDIT_LOGS,
       sites: INITIAL_SITES,
@@ -1162,12 +1542,17 @@ export function useLocalStore() {
     ? state.hydroTests 
     : state.hydroTests.filter(h => h.site === state.selectedSite);
 
+  const filteredFacilitySubmissions = state.selectedSite === "ALL"
+    ? state.facilitySubmissions
+    : state.facilitySubmissions.filter(s => s.siteId === state.selectedSite);
+
   return {
     ...state,
     filteredAssets,
     filteredInspections,
     filteredMaintenance,
     filteredHydroTests,
+    filteredFacilitySubmissions,
     addAsset,
     updateAsset,
     addInspection,
@@ -1175,9 +1560,13 @@ export function useLocalStore() {
     addMaintenance,
     updateMaintenanceStage,
     addHydroTest,
+    submitFacilityChecklist,
+    reviewFacilityChecklist,
+    deleteFacilityChecklist,
     setSelectedSite,
     toggleOfflineMode,
     markNotificationRead,
     resetToDemoDefaults
   };
 }
+

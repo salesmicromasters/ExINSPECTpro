@@ -1,85 +1,79 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, Car, Flower, Droplets, Plug, BarChart } from "lucide-react";
+import { FacilityModuleContainer, SubModuleConfig } from "@/components/facilities/facility-module-container";
+import { 
+  parkingLotDailyChecklist,
+  parkingLotWeeklyChecklist,
+  gardenDailyChecklist,
+  gardenWeeklyChecklist,
+  waterSupplyDailyChecklist,
+  drainageWeeklyChecklist,
+  meterMonitoringMonthlyChecklist
+} from "@/lib/data";
+import { Car, Flower, Droplets, Plug, BarChart } from "lucide-react";
 
-import { ParkingLotChecklist } from "./utilities/parking-lot-checklist";
-import { GardenMaintenanceChecklist } from "./utilities/garden-maintenance-checklist";
-import { WaterSupplyChecklist } from "./utilities/water-supply-checklist";
-import { DrainageChecklist } from "./utilities/drainage-checklist";
-import { MeterMonitoringChecklist } from "./utilities/meter-monitoring-checklist";
-
-type UtilitiesModule =
-  | "parking"
-  | "garden"
-  | "water"
-  | "drainage"
-  | "meters";
-
-const modules: { id: UtilitiesModule; name: string; icon: React.ElementType }[] = [
-  { id: "parking", name: "Parking Lot", icon: Car },
-  { id: "garden", name: "Garden & Landscaping", icon: Flower },
-  { id: "water", name: "Water Supply", icon: Droplets },
-  { id: "drainage", name: "Drainage", icon: Plug },
-  { id: "meters", name: "Meter Monitoring", icon: BarChart },
+const utilitiesSubModules: SubModuleConfig[] = [
+  {
+    id: "waterSupply",
+    name: "Water Supply & Storage Tanks",
+    icon: Droplets,
+    description: "Raw water reservoir levels, hydro-pneumatic pressure tanks, and potable water potability.",
+    items: waterSupplyDailyChecklist,
+    frequencies: {
+      daily: waterSupplyDailyChecklist,
+    }
+  },
+  {
+    id: "parking",
+    name: "Parking Lot & Traffic Management",
+    icon: Car,
+    description: "Speed ramps, EV charging stations, boom barriers, and parking sensor telemetry.",
+    items: parkingLotDailyChecklist,
+    frequencies: {
+      daily: parkingLotDailyChecklist,
+      weekly: parkingLotWeeklyChecklist,
+    }
+  },
+  {
+    id: "meters",
+    name: "Utility Energy & Water Meters",
+    icon: BarChart,
+    description: "Daily KWh electric meter readings, DG unit logs, and municipal water flow meters.",
+    items: meterMonitoringMonthlyChecklist,
+    frequencies: {
+      monthly: meterMonitoringMonthlyChecklist,
+    }
+  },
+  {
+    id: "drainage",
+    name: "Storm Water & Sewage Drainage",
+    icon: Plug,
+    description: "Sump pits, grease traps, rainwater harvesting filters and municipal connection check.",
+    items: drainageWeeklyChecklist,
+    frequencies: {
+      weekly: drainageWeeklyChecklist,
+    }
+  },
+  {
+    id: "garden",
+    name: "Landscaping & Automated Irrigation",
+    icon: Flower,
+    description: "Sprinkler timer valves, landscape illumination, and green area maintenance.",
+    items: gardenDailyChecklist,
+    frequencies: {
+      daily: gardenDailyChecklist,
+      weekly: gardenWeeklyChecklist,
+    }
+  },
 ];
 
 export function UtilitiesTab() {
-  const [selectedModule, setSelectedModule] = useState<UtilitiesModule | null>(null);
-
-  const renderModuleContent = () => {
-    switch (selectedModule) {
-      case "parking":
-        return <ParkingLotChecklist />;
-      case "garden":
-        return <GardenMaintenanceChecklist />;
-      case "water":
-        return <WaterSupplyChecklist />;
-      case "drainage":
-        return <DrainageChecklist />;
-      case "meters":
-        return <MeterMonitoringChecklist />;
-      default:
-        return (
-          <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
-            <p>Checklist for this module is coming soon.</p>
-          </div>
-        );
-    }
-  };
-
-  if (selectedModule) {
-    const moduleName = modules.find(m => m.id === selectedModule)?.name || "Utilities";
-    return (
-      <div>
-        <Button variant="ghost" onClick={() => setSelectedModule(null)} className="mb-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Utilities
-        </Button>
-        {renderModuleContent()}
-      </div>
-    );
-  }
-
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Module Dashboard</CardTitle>
-      </CardHeader>
-      <CardContent className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {modules.map((mod) => (
-          <Card
-            key={mod.id}
-            onClick={() => setSelectedModule(mod.id)}
-            className="flex cursor-pointer flex-col items-center justify-center p-6 transition-all hover:shadow-lg hover:ring-2 hover:ring-primary"
-          >
-            <mod.icon className="mb-2 h-8 w-8 text-primary" />
-            <p className="text-center text-sm font-medium">{mod.name}</p>
-          </Card>
-        ))}
-      </CardContent>
-    </Card>
+    <FacilityModuleContainer
+      moduleType="utilities"
+      moduleTitle="Utilities, Water & Parking Infrastructure"
+      moduleDescription="Central resource auditing, water management, electric sub-metering, and civil facility infrastructure maintenance."
+      subModules={utilitiesSubModules}
+    />
   );
 }

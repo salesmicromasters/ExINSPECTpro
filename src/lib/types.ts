@@ -274,3 +274,60 @@ export interface SiteLocation {
   state: string;
   buildings: string[];
 }
+
+export type FacilityModuleType = 
+  | 'eandm' 
+  | 'utilities' 
+  | 'hvac' 
+  | 'security' 
+  | 'housekeeping' 
+  | 'admin' 
+  | 'fire';
+
+export type SubmissionStatus = 
+  | 'pending_review' 
+  | 'approved' 
+  | 'flagged_defect' 
+  | 'rejected';
+
+export interface ChecklistItemResponse {
+  id: string;
+  label: string;
+  checked: boolean;
+  value?: string | number;
+  notes?: string;
+  photoUrl?: string | null;
+  audioFeedback?: { url: string; native: string; english: string } | null;
+}
+
+export interface FacilityChecklistSubmission {
+  id: string;
+  submissionNumber: string;
+  module: FacilityModuleType;
+  moduleName: string;
+  subModuleId: string;
+  subModuleName: string;
+  frequency: 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'annual';
+  siteId: string;
+  siteName: string;
+  building: string;
+  locationArea?: string;
+  submittedBy: string;
+  submittedByRole: string;
+  submittedAt: string;
+  status: SubmissionStatus;
+  reviewedBy?: string;
+  reviewedByRole?: string;
+  reviewedAt?: string;
+  reviewNotes?: string;
+  signature?: string;
+  items: ChecklistItemResponse[];
+  summary: {
+    totalItems: number;
+    passedItems: number;
+    failedItems: number;
+    hasDefects: boolean;
+    defectSummary?: string;
+  };
+}
+

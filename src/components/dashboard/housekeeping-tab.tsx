@@ -1,91 +1,75 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, Paintbrush, ShowerHead, Coffee, GlassWater, Sofa, Package, FileText } from "lucide-react";
-import { GeneralHousekeepingChecklist } from "./housekeeping/general-housekeeping-checklist";
-import { WashroomCleaningChecklist } from "./housekeeping/washroom-cleaning-checklist";
-import { CoffeeMachineChecklist } from "./housekeeping/coffee-machine-checklist";
-import { WaterDispenserChecklist } from "./housekeeping/water-dispenser-checklist";
-import { OfficeUpkeepingChecklist } from "./housekeeping/office-upkeeping-checklist";
-import { ConsumablesManagementChecklist } from "./housekeeping/consumables-management-checklist";
+import { FacilityModuleContainer, SubModuleConfig } from "@/components/facilities/facility-module-container";
+import { 
+  generalHousekeepingDaily,
+  washroomCleaningDaily,
+  coffeeMachineDaily,
+  waterDispenserDaily,
+  officeUpkeepingDaily,
+  officeUpkeepingWeekly,
+  officeUpkeepingMonthly,
+  consumablesManagementChecklist
+} from "@/lib/data";
+import { Paintbrush, ShowerHead, Coffee, GlassWater, Sofa, Package } from "lucide-react";
 
-type HousekeepingModule =
-  | "general"
-  | "washroom"
-  | "coffee"
-  | "water"
-  | "office"
-  | "consumables"
-  | "reporting";
-
-const modules: { id: HousekeepingModule; name: string; icon: React.ElementType }[] = [
-  { id: "general", name: "General Housekeeping", icon: Paintbrush },
-  { id: "washroom", name: "Washroom Cleaning", icon: ShowerHead },
-  { id: "coffee", name: "Coffee Vending Machine", icon: Coffee },
-  { id: "water", name: "Water Dispenser Checks", icon: GlassWater },
-  { id: "office", name: "Office Upkeeping", icon: Sofa },
-  { id: "consumables", name: "Consumables Management", icon: Package },
-  { id: "reporting", name: "Reporting & Escalation", icon: FileText },
+const housekeepingSubModules: SubModuleConfig[] = [
+  {
+    id: "washroom",
+    name: "Washroom Sanitization & Hygiene",
+    icon: ShowerHead,
+    description: "Deep sanitization of restrooms, antibacterial handwash refills, mirrors, and exhaust checks.",
+    items: washroomCleaningDaily,
+  },
+  {
+    id: "general",
+    name: "General Floor & Workspace Cleaning",
+    icon: Paintbrush,
+    description: "Dusting, wet vacuuming, floor scrubbing, glass partition buffing and garbage clearing.",
+    items: generalHousekeepingDaily,
+  },
+  {
+    id: "office",
+    name: "Office Upkeeping & Ergonomics",
+    icon: Sofa,
+    description: "Workstation sanitization, conference room readiness, cafeteria tables and chair upholstery.",
+    items: officeUpkeepingDaily,
+    frequencies: {
+      daily: officeUpkeepingDaily,
+      weekly: officeUpkeepingWeekly,
+      monthly: officeUpkeepingMonthly,
+    }
+  },
+  {
+    id: "consumables",
+    name: "Cleaning Chemical & Consumables Stock",
+    icon: Package,
+    description: "Chemical inventory audits, biodegradable bin liners, microfiber cloths and PPE gloves.",
+    items: consumablesManagementChecklist,
+  },
+  {
+    id: "water",
+    name: "Drinking Water Dispensers",
+    icon: GlassWater,
+    description: "RO water dispenser tray cleaning, UV lamp status, hot/cold temperature tests and filter life.",
+    items: waterDispenserDaily,
+  },
+  {
+    id: "coffee",
+    name: "Cafeteria Vending & Coffee Stations",
+    icon: Coffee,
+    description: "Milk line steam flushing, bean hopper hygiene, drip tray emptying and descaling log.",
+    items: coffeeMachineDaily,
+  },
 ];
 
 export function HousekeepingTab() {
-  const [selectedModule, setSelectedModule] = useState<HousekeepingModule | null>(null);
-
-  const renderModuleContent = () => {
-    switch (selectedModule) {
-      case "general":
-        return <GeneralHousekeepingChecklist />;
-      case "washroom":
-        return <WashroomCleaningChecklist />;
-      case "coffee":
-        return <CoffeeMachineChecklist />;
-      case "water":
-        return <WaterDispenserChecklist />;
-      case "office":
-        return <OfficeUpkeepingChecklist />;
-      case "consumables":
-        return <ConsumablesManagementChecklist />;
-      default:
-        return (
-          <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
-            <p>Checklist for this module is coming soon.</p>
-          </div>
-        );
-    }
-  };
-
-  if (selectedModule) {
-    const moduleName = modules.find(m => m.id === selectedModule)?.name || "Housekeeping";
-    return (
-      <div>
-        <Button variant="ghost" onClick={() => setSelectedModule(null)} className="mb-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to {moduleName}
-        </Button>
-        {renderModuleContent()}
-      </div>
-    );
-  }
-
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Module Dashboard</CardTitle>
-      </CardHeader>
-      <CardContent className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {modules.map((mod) => (
-          <Card
-            key={mod.id}
-            onClick={() => setSelectedModule(mod.id)}
-            className="flex cursor-pointer flex-col items-center justify-center p-6 transition-all hover:shadow-lg hover:ring-2 hover:ring-primary"
-          >
-            <mod.icon className="mb-2 h-8 w-8 text-primary" />
-            <p className="text-center text-sm font-medium">{mod.name}</p>
-          </Card>
-        ))}
-      </CardContent>
-    </Card>
+    <FacilityModuleContainer
+      moduleType="housekeeping"
+      moduleTitle="Housekeeping, Sanitization & Facility Hygiene"
+      moduleDescription="On-ground janitorial audit logs, restroom cleanliness verification, chemical stock levels, and pest control hygiene scores."
+      subModules={housekeepingSubModules}
+    />
   );
 }
