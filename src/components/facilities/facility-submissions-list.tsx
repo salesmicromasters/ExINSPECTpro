@@ -151,14 +151,14 @@ export function FacilitySubmissionsList({
           </div>
         </div>
 
-        {onOpenChecklistForm && (
+        {onOpenChecklistForm && isTechnician && (
           <Button 
             size="sm" 
             onClick={() => onOpenChecklistForm()} 
             className="gap-2 shrink-0 text-xs sm:text-sm font-bold h-10 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-500/20"
           >
             <Plus className="h-4 w-4" />
-            {isTechnician ? "Execute New Checklist" : "Fill Checklist On-Behalf"}
+            Execute New Checklist
           </Button>
         )}
       </div>

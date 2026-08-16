@@ -157,13 +157,23 @@ export function DashboardPage() {
               <FileText className="h-4 w-4 mr-2 text-primary shrink-0" />
               Executive PDF Report
             </Button>
-            <Button 
-              className="h-9 sm:h-10 px-3 sm:px-4 text-xs sm:text-sm font-bold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-500/20 justify-center w-full sm:w-auto"
-              onClick={() => setActiveMainTab("fire")}
-            >
-              <Flame className="h-4 w-4 mr-2 shrink-0" />
-              Launch Inspection Form
-            </Button>
+            {currentRole === "technician" ? (
+              <Button 
+                className="h-9 sm:h-10 px-3 sm:px-4 text-xs sm:text-sm font-bold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-500/20 justify-center w-full sm:w-auto"
+                onClick={() => setActiveMainTab("fire")}
+              >
+                <Flame className="h-4 w-4 mr-2 shrink-0" />
+                Launch Inspection Form
+              </Button>
+            ) : (
+              <Button 
+                className="h-9 sm:h-10 px-3 sm:px-4 text-xs sm:text-sm font-bold rounded-xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/[0.1] text-white shadow-xs justify-center w-full sm:w-auto"
+                onClick={() => setActiveMainTab("fire")}
+              >
+                <Flame className="h-4 w-4 mr-2 text-red-400 shrink-0" />
+                View Fire Protection Logs
+              </Button>
+            )}
           </div>
         </div>
       </div>

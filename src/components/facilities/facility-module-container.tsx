@@ -71,8 +71,12 @@ export function FacilityModuleContainer({
 
   const isReviewer = currentRole === "admin" || currentRole === "fire-safety-manager" || currentRole === "ehs-manager";
   const isTechnician = currentRole === "technician";
+  const isAuditor = currentRole === "auditor";
+  const isExecutive = currentRole === "executive";
+  const canSubmit = isTechnician; // STRICT: Only field technicians can execute on-field checklists
 
   const handleSelectSubModule = (subId: string) => {
+    if (!canSubmit) return;
     setActiveSubModuleId(subId);
     setViewMode("form");
   };
@@ -92,35 +96,51 @@ export function FacilityModuleContainer({
             <span className="apple-pill bg-emerald-500/10 text-emerald-300 border-emerald-500/30 text-xs font-semibold">
               {activeJurisdiction.flagEmoji} {activeJurisdiction.country} • {activeJurisdiction.ahj.code}
             </span>
+            {(isAuditor || isExecutive) && (
+              <span className="apple-pill bg-amber-500/10 text-amber-300 border-amber-500/30 text-xs font-semibold">
+                🔒 Read-Only {isAuditor ? "Auditor" : "Executive"} Mode
+              </span>
+            )}
           </div>
           <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
             {moduleDescription}
           </p>
         </div>
 
-        {/* View Mode Toggle Switcher */}
+        {/* View Mode Toggle Switcher - Only shows execution tab for technicians */}
         <div className="flex items-center gap-2">
-          <Tabs value={viewMode} onValueChange={(val) => setViewMode(val as any)}>
-            <TabsList className="h-10 p-1 bg-white/[0.04] border border-white/[0.08] rounded-2xl shadow-xs backdrop-blur-xl">
-              <TabsTrigger value="submissions" className="text-xs sm:text-sm px-3.5 py-1.5 gap-2 font-medium rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs">
-                <ListOrdered className="h-4 w-4 text-blue-400" />
-                <span>
-                  {isReviewer ? "Submissions & Approvals" : "Logged Submissions"}
-                  {pendingCount > 0 && (
-                    <span className="ml-1.5 px-2 py-0.5 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-mono font-bold">
-                      {pendingCount}
-                    </span>
-                  )}
-                </span>
-              </TabsTrigger>
-              <TabsTrigger value="form" className="text-xs sm:text-sm px-3.5 py-1.5 gap-2 font-medium rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs">
-                <Plus className="h-4 w-4 text-emerald-400" />
-                <span>
-                  {isTechnician ? "Execute Checklist" : "Fill On-Behalf"}
-                </span>
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+          {canSubmit ? (
+            <Tabs value={viewMode} onValueChange={(val) => setViewMode(val as any)}>
+              <TabsList className="h-10 p-1 bg-white/[0.04] border border-white/[0.08] rounded-2xl shadow-xs backdrop-blur-xl">
+                <TabsTrigger value="submissions" className="text-xs sm:text-sm px-3.5 py-1.5 gap-2 font-medium rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs">
+                  <ListOrdered className="h-4 w-4 text-blue-400" />
+                  <span>
+                    Logged Submissions
+                    {pendingCount > 0 && (
+                      <span className="ml-1.5 px-2 py-0.5 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-mono font-bold">
+                        {pendingCount}
+                      </span>
+                    )}
+                  </span>
+                </TabsTrigger>
+                <TabsTrigger value="form" className="text-xs sm:text-sm px-3.5 py-1.5 gap-2 font-medium rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs">
+                  <Plus className="h-4 w-4 text-emerald-400" />
+                  <span>Execute Checklist</span>
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          ) : (
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-slate-400 font-mono hidden sm:inline">
+                {isReviewer ? "Supervisory Verification Console" : "Tamper-Evident Audit Log"}
+              </span>
+              {pendingCount > 0 && isReviewer && (
+                <Badge className="bg-amber-500/20 text-amber-300 border-amber-500/40 text-xs font-mono">
+                  {pendingCount} Awaiting Review
+                </Badge>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

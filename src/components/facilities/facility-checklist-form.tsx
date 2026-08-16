@@ -73,7 +73,7 @@ export function FacilityChecklistForm({
   onSubmissionSuccess,
 }: FacilityChecklistFormProps) {
   const { submitFacilityChecklist, sites, selectedSite, activeJurisdiction } = useLocalStore();
-  const { currentUser, currentRole } = useRole();
+  const { currentUser, currentRole, roleConfig } = useRole();
   const { toast } = useToast();
 
   const [activeSubModuleId, setActiveSubModuleId] = useState<string>(
@@ -201,6 +201,15 @@ export function FacilityChecklistForm({
   };
 
   const handleSubmit = () => {
+    if (currentRole !== "technician") {
+      toast({
+        variant: "destructive",
+        title: "Permission Denied (Role Enforcement)",
+        description: `Your persona (${roleConfig.badge}) has ${roleConfig.accessLevel} access. Only certified Field Technicians can execute and submit checklists.`,
+      });
+      return;
+    }
+
     if (activeItems.length === 0) {
       toast({
         variant: "destructive",

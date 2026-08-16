@@ -35,7 +35,7 @@ interface InspectionFormModalProps {
 
 export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }: InspectionFormModalProps) {
   const { filteredAssets, addInspection, activeJurisdiction } = useLocalStore();
-  const { currentUser, currentRole } = useRole();
+  const { currentUser, currentRole, can, roleConfig } = useRole();
   const { toast } = useToast();
 
   const [selectedAssetId, setSelectedAssetId] = useState<string>(initialAsset?.id || filteredAssets[0]?.id || "");
@@ -68,7 +68,25 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
   };
 
   const handleSave = (status: "submitted" | "draft") => {
+    if (!can("create:inspection")) {
+      toast({
+        variant: "destructive",
+        title: "Permission Denied",
+        description: `Your persona (${roleConfig.badge}) cannot conduct inspections. Only Field Technicians can perform inspections.`,
+      });
+      return;
+    }
+
     if (!currentAsset) return;
+
+    if (status === "submitted" && !technicianSignature) {
+      toast({
+        variant: "destructive",
+        title: "Signature Required",
+        description: "Please provide field technician signature before submitting.",
+      });
+      return;
+    }
 
     // Check if any check failed
     const hasDefects = 
