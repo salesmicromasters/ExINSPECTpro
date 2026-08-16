@@ -35,6 +35,7 @@ import type { ChecklistItem, FacilityModuleType } from "@/lib/types";
 interface SubModuleOption {
   id: string;
   name: string;
+  description?: string;
   items: ChecklistItem[];
   frequencies?: {
     daily?: ChecklistItem[];
@@ -282,43 +283,42 @@ export function FacilityChecklistForm({
 
   return (
     <div className="space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      {/* Module Title Context Header */}
+      <div className="apple-card p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
           {onBackToList && (
-            <Button variant="ghost" size="sm" onClick={onBackToList} className="h-8 px-2 gap-1 text-xs">
-              <ArrowLeft className="h-4 w-4" />
-              <span>Back to Submissions</span>
+            <Button variant="ghost" size="icon" onClick={onBackToList} className="h-9 w-9 text-slate-300 hover:text-white rounded-xl hover:bg-white/[0.05]">
+              <ArrowLeft className="h-5 w-5" />
             </Button>
           )}
           <div>
-            <h2 className="text-lg font-bold text-foreground">
-              {moduleTitle} Execution Form
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Field operator checklist with photo verification, AI voice transcription, and digital signature.
+            <h3 className="text-base sm:text-lg font-bold font-headline text-white">
+              {currentSubModule.name} Execution
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300">
+              {currentSubModule.description || "Daily/weekly standard operating procedure checklist."}
             </p>
           </div>
         </div>
 
-        <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20 w-fit">
-          Operator: {currentUser.name} ({currentRole})
-        </Badge>
+        <span className="apple-pill bg-blue-500/10 text-blue-300 border-blue-500/25 font-mono text-xs">
+          Operator: <strong className="text-white ml-1">{currentUser.name} ({currentRole})</strong>
+        </span>
       </div>
 
-      <Card>
-        <CardHeader className="p-4 pb-3 border-b space-y-4">
+      <div className="apple-card rounded-3xl overflow-hidden">
+        <div className="p-5 sm:p-6 pb-4 border-b border-white/[0.08] space-y-4">
           {/* Sub-module Selection */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <Label className="text-xs font-semibold text-foreground mb-1 block">
+              <Label className="text-xs sm:text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1.5 block">
                 Sub-Module / System:
               </Label>
               <Select value={activeSubModuleId} onValueChange={setActiveSubModuleId}>
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
                   <SelectValue placeholder="Select Subsystem" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
                   {subModules.map((sm) => (
                     <SelectItem key={sm.id} value={sm.id}>{sm.name}</SelectItem>
                   ))}
@@ -327,14 +327,14 @@ export function FacilityChecklistForm({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold text-foreground mb-1 block">
+              <Label className="text-xs sm:text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1.5 block">
                 Building & Facility:
               </Label>
               <Select value={selectedBuilding || buildings[0]} onValueChange={setSelectedBuilding}>
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
                   <SelectValue placeholder="Select Building" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
                   {buildings.map((b) => (
                     <SelectItem key={b} value={b}>{b}</SelectItem>
                   ))}
@@ -343,40 +343,40 @@ export function FacilityChecklistForm({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold text-foreground mb-1 block">
+              <Label className="text-xs sm:text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1.5 block">
                 Specific Location / Bay (Optional):
               </Label>
               <Input
                 placeholder="e.g. Floor 2 Server Room / Bay 3"
                 value={locationArea}
                 onChange={(e) => setLocationArea(e.target.value)}
-                className="h-9 text-xs"
+                className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20"
               />
             </div>
           </div>
 
           {/* Frequency Selector Tabs */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
             <Tabs value={frequency} onValueChange={(val) => setFrequency(val as any)} className="w-full sm:w-auto">
-              <TabsList className="grid grid-cols-4 h-8 text-xs">
-                <TabsTrigger value="daily" className="text-xs py-1">Daily</TabsTrigger>
-                <TabsTrigger value="weekly" className="text-xs py-1">Weekly</TabsTrigger>
-                <TabsTrigger value="monthly" className="text-xs py-1">Monthly</TabsTrigger>
-                <TabsTrigger value="quarterly" className="text-xs py-1">Quarterly</TabsTrigger>
+              <TabsList className="grid grid-cols-4 h-9 p-1 bg-white/[0.04] border border-white/[0.08] rounded-xl text-xs font-semibold">
+                <TabsTrigger value="daily" className="py-1 rounded-lg">Daily</TabsTrigger>
+                <TabsTrigger value="weekly" className="py-1 rounded-lg">Weekly</TabsTrigger>
+                <TabsTrigger value="monthly" className="py-1 rounded-lg">Monthly</TabsTrigger>
+                <TabsTrigger value="quarterly" className="py-1 rounded-lg">Quarterly</TabsTrigger>
               </TabsList>
             </Tabs>
 
             {/* Language Selector for Audio */}
-            <div className="flex items-center gap-2">
-              <Languages className="h-4 w-4 text-muted-foreground" />
-              <Label htmlFor="lang-select" className="text-xs text-muted-foreground whitespace-nowrap">
+            <div className="flex items-center gap-2.5">
+              <Languages className="h-4 w-4 text-slate-400" />
+              <Label htmlFor="lang-select" className="text-xs sm:text-sm text-slate-300 whitespace-nowrap">
                 Voice Language:
               </Label>
               <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
-                <SelectTrigger id="lang-select" className="h-8 text-xs w-[140px]">
+                <SelectTrigger id="lang-select" className="h-9 text-xs sm:text-sm w-[150px] bg-white/[0.03] border-white/[0.08] rounded-xl">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
                   {SUPPORTED_LANGUAGES.map((l) => (
                     <SelectItem key={l.code} value={l.code}>{l.name}</SelectItem>
                   ))}
@@ -384,28 +384,28 @@ export function FacilityChecklistForm({
               </Select>
             </div>
           </div>
-        </CardHeader>
+        </div>
 
-        <CardContent className="p-4 space-y-4">
+        <div className="p-5 sm:p-6 space-y-5">
           {/* Items Header */}
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-foreground">
+          <div className="flex items-center justify-between pb-2 border-b border-border/60">
+            <span className="text-sm sm:text-base font-bold text-white font-headline">
               Inspection Parameters ({activeItems.length} items)
             </span>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+              <span className="text-emerald-400 font-bold font-mono px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30">
                 {passedCount} Pass
               </span>
               {failedCount > 0 && (
-                <span className="text-destructive font-semibold font-mono">
-                  • {failedCount} Defect
+                <span className="text-red-400 font-bold font-mono px-2.5 py-0.5 rounded-md bg-red-500/10 border border-red-500/30">
+                  {failedCount} Defect
                 </span>
               )}
             </div>
           </div>
 
           {/* Checklist Items Loop */}
-          <div className="space-y-3">
+          <div className="space-y-4">
             {activeItems.map((item, idx) => {
               const checked = isItemChecked(item.id);
               const audioObj = itemAudio[item.id];
@@ -414,26 +414,26 @@ export function FacilityChecklistForm({
               return (
                 <div
                   key={item.id || idx}
-                  className={`p-3.5 rounded-lg border transition-all space-y-3 ${
-                    checked ? "bg-card border-border hover:border-primary/40" : "bg-destructive/5 border-destructive/40"
+                  className={`p-4 sm:p-5 rounded-2xl border transition-all space-y-4 ${
+                    checked ? "bg-card/90 border-border/80 hover:border-primary/40 shadow-xs" : "bg-red-500/5 border-red-500/40 shadow-xs"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2.5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3">
                       <Checkbox
                         id={item.id}
                         checked={checked}
                         onCheckedChange={() => handleCheckboxToggle(item.id)}
-                        className="mt-0.5"
+                        className="mt-1 h-5 w-5 rounded-md border-border data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
                       />
                       <div>
                         <Label
                           htmlFor={item.id}
-                          className="text-xs font-medium text-foreground cursor-pointer leading-tight block"
+                          className="text-sm sm:text-base font-semibold text-white cursor-pointer leading-snug block"
                         >
                           {item.label}
                         </Label>
-                        <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                        <span className="text-xs text-slate-400 mt-1 block">
                           {checked ? "Status: Normal / Compliant" : "Status: Defect / Non-Compliant"}
                         </span>
                       </div>
@@ -443,7 +443,11 @@ export function FacilityChecklistForm({
                       type="button"
                       variant={checked ? "outline" : "destructive"}
                       size="sm"
-                      className="h-6 px-2 text-[10px]"
+                      className={`h-8 px-3 text-xs font-bold rounded-lg ${
+                        checked 
+                          ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20" 
+                          : "bg-red-600 text-white font-bold"
+                      }`}
                       onClick={() => handleCheckboxToggle(item.id)}
                     >
                       {checked ? "PASS" : "FAIL / DEFECT"}
@@ -451,9 +455,9 @@ export function FacilityChecklistForm({
                   </div>
 
                   {/* Input fields row: Numeric/Text value & Notes */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pl-8">
                     <div>
-                      <Label htmlFor={`val-${item.id}`} className="text-[11px] text-muted-foreground">
+                      <Label htmlFor={`val-${item.id}`} className="text-xs font-medium text-slate-300 mb-1 block">
                         Measured Value / Reading (Optional):
                       </Label>
                       <Input
@@ -461,12 +465,12 @@ export function FacilityChecklistForm({
                         placeholder="e.g. 24.5 V / 6.2 bar / 80%"
                         value={itemValues[item.id] || ""}
                         onChange={(e) => setItemValues((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                        className="h-8 text-xs mt-1"
+                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl"
                       />
                     </div>
 
                     <div>
-                      <Label htmlFor={`note-${item.id}`} className="text-[11px] text-muted-foreground">
+                      <Label htmlFor={`note-${item.id}`} className="text-xs font-medium text-slate-300 mb-1 block">
                         Observation Notes:
                       </Label>
                       <Input
@@ -474,13 +478,13 @@ export function FacilityChecklistForm({
                         placeholder="Add field observation or comments..."
                         value={audioObj?.english || itemNotes[item.id] || ""}
                         onChange={(e) => setItemNotes((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                        className="h-8 text-xs mt-1"
+                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl"
                       />
                     </div>
                   </div>
 
                   {/* Multimedia attachments: Camera and Audio Recording */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pl-6 pt-1 border-t text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pl-8 pt-3 border-t border-border/50 text-xs sm:text-sm">
                     {/* Photo Upload */}
                     <div className="flex items-center gap-3">
                       <Input
@@ -492,10 +496,10 @@ export function FacilityChecklistForm({
                       />
                       <Label
                         htmlFor={`photo-${item.id}`}
-                        className="flex items-center gap-1.5 cursor-pointer text-xs text-primary hover:underline"
+                        className="flex items-center gap-2 cursor-pointer text-xs sm:text-sm text-primary hover:underline font-semibold"
                       >
-                        <Camera className="h-3.5 w-3.5" />
-                        <span>{photoObj ? "Change Photo" : "Upload Photo Evidence"}</span>
+                        <Camera className="h-4 w-4" />
+                        <span>{photoObj ? "Change Photo Evidence" : "Upload Photo Evidence"}</span>
                       </Label>
 
                       {photoObj && (
@@ -503,16 +507,16 @@ export function FacilityChecklistForm({
                           <img
                             src={photoObj}
                             alt="Preview"
-                            className="h-9 w-9 object-cover rounded border"
+                            className="h-10 w-10 object-cover rounded-lg border border-border"
                           />
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="h-6 w-6 text-destructive"
+                            className="h-7 w-7 text-red-400 hover:text-red-300 rounded-md"
                             onClick={() => setItemPhotos((p) => ({ ...p, [item.id]: null }))}
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
                       )}
@@ -524,37 +528,37 @@ export function FacilityChecklistForm({
                         type="button"
                         variant={isRecording === item.id ? "destructive" : "outline"}
                         size="sm"
-                        className="h-7 text-xs gap-1"
+                        className="h-8 text-xs font-semibold gap-1.5 rounded-lg"
                         onClick={() => (isRecording === item.id ? stopRecording() : startRecording(item.id))}
                         disabled={isProcessingAudio === item.id || (isRecording !== null && isRecording !== item.id)}
                       >
-                        {isRecording === item.id ? <Square className="h-3 w-3" /> : <Mic className="h-3 w-3" />}
+                        {isRecording === item.id ? <Square className="h-3.5 w-3.5 animate-pulse" /> : <Mic className="h-3.5 w-3.5 text-blue-400" />}
                         {isRecording === item.id ? "Stop Recording" : "Voice Note"}
                       </Button>
 
                       {isProcessingAudio === item.id && (
-                        <span className="text-[11px] text-muted-foreground animate-pulse">Transcribing...</span>
+                        <span className="text-xs text-slate-400 animate-pulse">Transcribing...</span>
                       )}
 
                       {audioObj && (
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1.5 bg-slate-900/80 px-2 py-1 rounded-lg border border-border">
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7"
+                            className="h-7 w-7 text-primary hover:text-white"
                             onClick={() => new Audio(audioObj.url).play()}
                           >
-                            <Play className="h-3.5 w-3.5 text-primary" />
+                            <Play className="h-4 w-4 text-primary" />
                           </Button>
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-destructive"
+                            className="h-7 w-7 text-red-400 hover:text-red-300"
                             onClick={() => setItemAudio((p) => ({ ...p, [item.id]: null }))}
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
                       )}
@@ -566,26 +570,26 @@ export function FacilityChecklistForm({
           </div>
 
           {/* Signature Pad Component */}
-          <div className="pt-2">
+          <div className="pt-4 border-t border-white/[0.08]">
             <SignaturePad
-              label="Field Operator Signature"
+              label="Field Operator Signature & Verification"
               signerName={currentUser.name}
               signerRole={currentRole}
               onSave={setSignature}
             />
           </div>
-        </CardContent>
+        </div>
 
-        <CardFooter className="p-4 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-muted/20">
-          <div className="text-xs text-muted-foreground">
+        <div className="p-5 sm:p-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/[0.02]">
+          <div className="text-xs sm:text-sm text-slate-300">
             <span>Summary: </span>
-            <strong className="text-foreground">{passedCount} Passed</strong>
-            {failedCount > 0 && <strong className="text-destructive"> • {failedCount} Defect</strong>}
+            <strong className="text-emerald-400">{passedCount} Passed</strong>
+            {failedCount > 0 && <strong className="text-red-400"> • {failedCount} Defect</strong>}
           </div>
 
-          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
             {onBackToList && (
-              <Button variant="outline" size="sm" onClick={onBackToList} className="text-xs">
+              <Button variant="outline" size="sm" onClick={onBackToList} className="h-10 text-xs sm:text-sm px-4 rounded-xl bg-white/[0.04] border-white/[0.1] text-slate-200">
                 Cancel
               </Button>
             )}
@@ -593,14 +597,14 @@ export function FacilityChecklistForm({
               size="sm"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="w-full sm:w-auto text-xs gap-1.5 shadow-sm bg-primary text-primary-foreground hover:bg-primary/90"
+              className="w-full sm:w-auto h-10 text-xs sm:text-sm font-bold px-5 gap-2 shadow-md bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl"
             >
-              <Send className="h-3.5 w-3.5" />
+              <Send className="h-4 w-4" />
               {isSubmitting ? "Submitting..." : `Submit ${frequency.toUpperCase()} Checklist`}
             </Button>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

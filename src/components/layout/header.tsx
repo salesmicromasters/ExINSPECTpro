@@ -10,7 +10,8 @@ import {
   Globe, 
   ShieldCheck, 
   RotateCcw,
-  Sparkles
+  Sparkles,
+  ChevronDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,20 +65,22 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur-md lg:px-6">
+      <header className="sticky top-0 z-20 flex h-16 lg:h-18 items-center gap-3 border-b border-white/[0.08] bg-[#05070D]/75 px-4 backdrop-blur-2xl lg:px-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)]">
         <div className="md:hidden">
           <SidebarTrigger />
         </div>
 
         {/* Site Switcher */}
-        <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-muted-foreground hidden sm:inline" />
+        <div className="flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-xl bg-blue-500/10 border border-blue-500/20 hidden sm:flex items-center justify-center text-blue-400">
+            <Building2 className="h-4 w-4" />
+          </div>
           <Select value={selectedSite} onValueChange={setSelectedSite}>
-            <SelectTrigger className="h-8 text-xs w-[140px] sm:w-[210px] bg-muted/50 border-border">
+            <SelectTrigger className="h-9 text-xs sm:text-sm font-medium w-[160px] sm:w-[250px] bg-white/[0.04] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] rounded-xl shadow-xs transition-all">
               <SelectValue placeholder="Select Facility Site" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">🌐 All Multi-Sites (Global)</SelectItem>
+            <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1] backdrop-blur-xl">
+              <SelectItem value="ALL">🌐 Multi-Site Global Overview</SelectItem>
               {sites.map(s => (
                 <SelectItem key={s.id} value={s.id}>
                   🏢 {s.name} ({s.code})
@@ -88,15 +91,15 @@ export function AppHeader() {
         </div>
 
         {/* Action Controls & Role Persona Switcher */}
-        <div className="flex items-center gap-2 ml-auto">
+        <div className="flex items-center gap-2.5 ml-auto">
           {/* Quick QR Scanner Button */}
           <Button 
             variant="outline" 
             size="sm" 
-            className="h-8 gap-1 text-xs bg-primary/5 hover:bg-primary/10 border-primary/20 text-foreground"
+            className="h-9 gap-2 text-xs sm:text-sm font-semibold bg-white/[0.03] hover:bg-blue-500/10 border-white/[0.08] hover:border-blue-500/30 text-slate-200 hover:text-blue-300 rounded-xl transition-all shadow-xs"
             onClick={() => setQrScannerOpen(true)}
           >
-            <QrCode className="h-3.5 w-3.5 text-primary" />
+            <QrCode className="h-4 w-4 text-blue-400" />
             <span className="hidden sm:inline">Scan QR</span>
           </Button>
 
@@ -105,17 +108,26 @@ export function AppHeader() {
             variant="ghost"
             size="sm"
             onClick={toggleOfflineMode}
-            className={`h-8 gap-1 text-xs px-2.5 rounded-full border ${
+            className={`h-8 gap-2 text-xs font-semibold px-3 rounded-full border transition-all ${
               isOffline 
-                ? "bg-amber-500/10 border-amber-500/30 text-amber-400 animate-pulse" 
-                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                ? "bg-amber-500/15 border-amber-500/40 text-amber-300 animate-pulse" 
+                : "bg-emerald-500/10 border-emerald-500/25 text-emerald-300 hover:bg-emerald-500/15"
             }`}
             title="Toggle Offline Inspection Mode"
           >
-            {isOffline ? <WifiOff className="h-3.5 w-3.5" /> : <Wifi className="h-3.5 w-3.5" />}
-            <span className="hidden md:inline font-mono">
-              {isOffline ? `Offline (${offlineQueueCount} queued)` : "Online Sync"}
-            </span>
+            {isOffline ? (
+              <>
+                <WifiOff className="h-3.5 w-3.5 text-amber-400" />
+                <span className="hidden md:inline font-mono text-[11px]">
+                  Offline ({offlineQueueCount} queued)
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="hidden md:inline text-[11px] font-medium">Online Sync</span>
+              </>
+            )}
           </Button>
 
           {/* Live Notification Center Popover */}
@@ -125,7 +137,7 @@ export function AppHeader() {
           <Button 
             variant="ghost" 
             size="icon" 
-            className="h-8 w-8 text-muted-foreground hover:text-foreground hidden sm:flex"
+            className="h-9 w-9 text-slate-400 hover:text-slate-100 hover:bg-white/[0.05] hidden sm:flex rounded-xl"
             onClick={handleReset}
             title="Reset to Demo State"
           >
@@ -135,46 +147,45 @@ export function AppHeader() {
           {/* Role Persona Switcher Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9 gap-2 pl-1.5 pr-3 rounded-full border-primary/30 bg-card hover:bg-muted">
-                <Avatar className="h-6 w-6">
+              <Button variant="outline" size="sm" className="h-9 lg:h-10 gap-2.5 pl-1.5 pr-3.5 rounded-full border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 shadow-xs transition-all">
+                <Avatar className="h-7 w-7 ring-1 ring-white/20">
                   <AvatarImage src={roleConfig.avatar} />
-                  <AvatarFallback>{roleConfig.fallback}</AvatarFallback>
+                  <AvatarFallback className="font-bold text-xs bg-primary/20 text-primary">{roleConfig.fallback}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col items-start text-left">
-                  <span className="text-[11px] font-bold leading-tight truncate max-w-[100px] sm:max-w-[130px]">
+                  <span className="text-xs sm:text-sm font-semibold leading-tight truncate max-w-[110px] sm:max-w-[140px] text-slate-200">
                     {roleConfig.badge}
                   </span>
                 </div>
-                <Badge variant="secondary" className="hidden lg:inline text-[9px] px-1 py-0 bg-primary/10 text-primary font-mono">
-                  Switch
-                </Badge>
+                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-80 p-2">
-              <DropdownMenuLabel className="font-semibold text-xs flex items-center justify-between">
-                <span>Active User Persona</span>
-                <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary">
+            <DropdownMenuContent align="end" className="w-84 p-2.5 bg-[#0B0E17]/95 border-white/[0.1] backdrop-blur-2xl shadow-2xl rounded-2xl">
+              <DropdownMenuLabel className="font-semibold text-sm flex items-center justify-between">
+                <span className="text-white font-headline">Active User Persona</span>
+                <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/30 font-mono px-2 py-0.5">
                   {roleConfig.badge}
                 </Badge>
               </DropdownMenuLabel>
-              <p className="px-2 text-[11px] text-muted-foreground pb-2">{roleConfig.name}</p>
-              <DropdownMenuSeparator />
+              <p className="px-2 text-xs text-slate-400 pb-2 leading-normal">{roleConfig.name}</p>
+              <DropdownMenuSeparator className="bg-white/[0.08]" />
 
-              <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
+              <DropdownMenuLabel className="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">
                 Switch Role (Demo Simulator):
               </DropdownMenuLabel>
               <DropdownMenuRadioGroup value={currentRole} onValueChange={(val) => handleRoleChange(val as UserRole)}>
                 {(Object.keys(USER_ROLES) as UserRole[]).map((r) => {
                   const rc = USER_ROLES[r];
                   return (
-                    <DropdownMenuRadioItem key={r} value={r} className="cursor-pointer py-2 items-start gap-2">
-                      <Avatar className="h-6 w-6 mt-0.5">
+                    <DropdownMenuRadioItem key={r} value={r} className="cursor-pointer py-2.5 items-start gap-3 rounded-xl hover:bg-white/[0.06] transition-colors">
+                      <Avatar className="h-8 w-8 mt-0.5 border border-white/[0.1]">
                         <AvatarImage src={rc.avatar} />
                         <AvatarFallback>{rc.fallback}</AvatarFallback>
                       </Avatar>
-                      <div className="flex-1 space-y-0.5">
-                        <p className="text-xs font-bold leading-none text-foreground">{rc.badge}</p>
-                        <p className="text-[10px] text-muted-foreground leading-tight">{rc.description}</p>
+                      <div className="flex flex-col">
+                        <span className="text-xs font-bold text-white">{rc.name}</span>
+                        <span className="text-[11px] text-primary font-medium">{rc.badge} • {rc.department}</span>
+                        <span className="text-[10px] text-slate-400 mt-0.5 line-clamp-1">{rc.description}</span>
                       </div>
                     </DropdownMenuRadioItem>
                   );
@@ -185,7 +196,7 @@ export function AppHeader() {
         </div>
       </header>
 
-      {/* Quick QR Scanner Modal */}
+      {/* QR Scanner Global Modal */}
       <QRScannerModal open={qrScannerOpen} onOpenChange={setQrScannerOpen} />
     </>
   );

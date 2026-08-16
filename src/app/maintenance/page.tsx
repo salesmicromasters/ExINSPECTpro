@@ -120,144 +120,154 @@ export default function MaintenancePage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-6 space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-headline tracking-tight text-foreground flex items-center gap-2.5">
-            <Wrench className="h-6 w-6 text-amber-400" />
-            Maintenance & AMC Work Orders
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            Complete 6-stage lifecycle tracking: Request ➔ Vendor Assignment ➔ Execution ➔ Manager Approval ➔ Closure.
-          </p>
-        </div>
-
-        {can("create:maintenance") && (
-          <Button 
-            size="sm" 
-            onClick={() => setCreateModalOpen(true)}
-            className="h-9 gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
-          >
-            <PlusCircle className="h-4 w-4" /> Create Work Order
-          </Button>
-        )}
-      </div>
-
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Active Work Orders</span>
-            <Wrench className="h-4 w-4 text-primary" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-foreground">{filteredMaintenance.length}</p>
-          <span className="text-[10px] text-muted-foreground">AMC & emergency services</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">In Progress</span>
-            <Clock className="h-4 w-4 text-amber-500" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-amber-400">
-            {filteredMaintenance.filter(m => m.workflowStage === "in_progress" || m.workflowStage === "assigned").length}
-          </p>
-          <span className="text-[10px] text-amber-500/80 font-medium">Under active overhaul</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Completed & Closed</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-emerald-400">
-            {filteredMaintenance.filter(m => m.workflowStage === "closed" || m.workflowStage === "approved").length}
-          </p>
-          <span className="text-[10px] text-emerald-500/80 font-medium">100% sign-off issued</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Total Service Spend</span>
-            <IndianRupee className="h-4 w-4 text-green-400" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-green-400">
-            ₹{totalMaintenanceCost.toLocaleString("en-IN")}
-          </p>
-          <span className="text-[10px] text-muted-foreground font-mono">AMC vendor tracking</span>
-        </Card>
-      </div>
-
-      {/* Work Orders Table */}
-      <Card className="overflow-hidden border bg-card/60 shadow-xs">
-        <CardHeader className="p-4 border-b">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <CardTitle className="text-sm">Maintenance Order Registry</CardTitle>
-              <CardDescription className="text-xs">Filter by vendor, technician, or work order ID.</CardDescription>
+        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+          {/* Top Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-headline tracking-tight text-white flex items-center gap-3">
+                <div className="icon-tile-amber h-10 w-10">
+                  <Wrench className="h-5 w-5" />
+                </div>
+                Maintenance & AMC Work Orders
+              </h1>
+              <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                Complete 6-stage lifecycle tracking: Request ➔ Vendor Assignment ➔ Execution ➔ Manager Approval ➔ Closure.
+              </p>
             </div>
-            <div className="w-full sm:w-72 relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search WO #, asset, vendor..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-8 text-xs"
-              />
-            </div>
-          </div>
-        </CardHeader>
 
-        <Table>
-          <TableHeader className="bg-muted/50">
-            <TableRow>
-              <TableHead className="text-xs font-bold">Work Order #</TableHead>
-              <TableHead className="text-xs font-bold">Extinguisher</TableHead>
-              <TableHead className="text-xs font-bold">Service Type</TableHead>
-              <TableHead className="text-xs font-bold">Assigned Vendor & Tech</TableHead>
-              <TableHead className="text-xs font-bold">Cost (INR)</TableHead>
-              <TableHead className="text-xs font-bold">Workflow Stage</TableHead>
-              <TableHead className="text-xs font-bold text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {displayList.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={7} className="h-32 text-center text-xs text-muted-foreground">
-                  No maintenance work orders found.
-                </TableCell>
-              </TableRow>
-            ) : (
-              displayList.map((wo) => {
-                const stageConfig = STAGES.find(s => s.stage === wo.workflowStage) || STAGES[0];
-                return (
-                  <TableRow key={wo.id} className="hover:bg-muted/30">
-                    <TableCell>
-                      <span className="font-mono text-xs font-bold text-primary">{wo.workOrderNumber}</span>
+            {can("create:maintenance") && (
+              <Button 
+                size="sm" 
+                onClick={() => setCreateModalOpen(true)}
+                className="h-10 px-4 gap-2 text-xs sm:text-sm bg-primary text-white font-bold rounded-xl shadow-md hover:bg-primary/90"
+              >
+                <PlusCircle className="h-4 w-4" /> Create Work Order
+              </Button>
+            )}
+          </div>
+
+          {/* KPI Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Active Work Orders</span>
+                <div className="icon-tile-blue h-10 w-10">
+                  <Wrench className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-white font-headline">{filteredMaintenance.length}</p>
+              <span className="text-xs text-slate-400 mt-1 block">AMC & emergency services</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">In Progress</span>
+                <div className="icon-tile-amber h-10 w-10">
+                  <Clock className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-amber-400 font-headline">
+                {filteredMaintenance.filter(m => m.workflowStage === "in_progress" || m.workflowStage === "assigned").length}
+              </p>
+              <span className="text-xs text-amber-300/80 mt-1 block">Under active overhaul</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Completed & Closed</span>
+                <div className="icon-tile-emerald h-10 w-10">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-emerald-400 font-headline">
+                {filteredMaintenance.filter(m => m.workflowStage === "closed" || m.workflowStage === "approved").length}
+              </p>
+              <span className="text-xs text-emerald-400 mt-1 block">100% sign-off issued</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Total Service Spend</span>
+                <div className="icon-tile-emerald h-10 w-10">
+                  <IndianRupee className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-emerald-400 font-headline">
+                ₹{totalMaintenanceCost.toLocaleString("en-IN")}
+              </p>
+              <span className="text-xs text-slate-400 mt-1 block font-mono">AMC vendor tracking</span>
+            </Card>
+          </div>
+
+          {/* Work Orders Table */}
+          <Card className="overflow-hidden border border-border/80 bg-card/90 rounded-2xl shadow-md">
+            <CardHeader className="p-5 border-b border-border/60">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <CardTitle className="text-base font-bold text-white font-headline">Maintenance Order Registry</CardTitle>
+                  <CardDescription className="text-xs sm:text-sm text-slate-400 mt-0.5">Filter by vendor, technician, or work order ID.</CardDescription>
+                </div>
+                <div className="w-full sm:w-80 relative">
+                  <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                  <Input 
+                    placeholder="Search WO #, asset, vendor..." 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10 h-10 text-sm bg-slate-900/60 border-border rounded-xl"
+                  />
+                </div>
+              </div>
+            </CardHeader>
+
+            <Table>
+              <TableHeader className="bg-slate-900/80">
+                <TableRow className="border-border/60">
+                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Work Order #</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Service Type</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Assigned Vendor & Tech</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Cost (INR)</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Workflow Stage</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {displayList.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
+                      No maintenance work orders found.
                     </TableCell>
-                    <TableCell>
-                      <div>
-                        <span className="font-mono text-[10px] text-muted-foreground">[{wo.assetTag}]</span>
-                        <p className="text-xs font-semibold">{wo.assetName}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell className="capitalize text-xs">
-                      {wo.serviceType.replace("_", " ")}
-                    </TableCell>
-                    <TableCell className="text-xs">
-                      <p className="font-medium text-foreground">{wo.vendorName}</p>
-                      <p className="text-[10px] text-muted-foreground">Tech: {wo.technicianAssigned}</p>
-                    </TableCell>
-                    <TableCell className="font-mono text-xs font-bold text-green-400">
-                      ₹{wo.serviceCost.toLocaleString("en-IN")}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline" className={`text-[10px] uppercase font-bold ${stageConfig.color}`}>
-                        {stageConfig.label}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
+                  </TableRow>
+                ) : (
+                  displayList.map((wo) => {
+                    const stageConfig = STAGES.find(s => s.stage === wo.workflowStage) || STAGES[0];
+                    return (
+                      <TableRow key={wo.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                        <TableCell className="py-4">
+                          <span className="font-mono text-sm font-bold text-primary">{wo.workOrderNumber}</span>
+                        </TableCell>
+                        <TableCell>
+                          <div>
+                            <span className="font-mono text-xs font-bold text-slate-400">[{wo.assetTag}]</span>
+                            <p className="text-sm font-semibold text-white">{wo.assetName}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="capitalize text-xs sm:text-sm text-slate-300">
+                          {wo.serviceType.replace("_", " ")}
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm">
+                          <p className="font-medium text-white">{wo.vendorName}</p>
+                          <p className="text-xs text-slate-400">Tech: {wo.technicianAssigned}</p>
+                        </TableCell>
+                        <TableCell className="font-mono text-sm font-bold text-emerald-400">
+                          ₹{wo.serviceCost.toLocaleString("en-IN")}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant="outline" className={`text-xs uppercase font-bold px-2.5 py-0.5 ${stageConfig.color}`}>
+                            {stageConfig.label}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right pr-6">
                       <Button 
                         variant="outline" 
                         size="sm" 

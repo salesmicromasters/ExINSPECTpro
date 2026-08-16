@@ -49,135 +49,153 @@ export default function AuditPage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-6 space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-headline tracking-tight text-foreground flex items-center gap-2.5">
-            <History className="h-6 w-6 text-purple-400" />
-            Audit Trail & Traceability Ledger
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            Immutable user activity ledger, record versioning, and electronic signature sign-off histories.
-          </p>
-        </div>
+        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+          {/* Top Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-headline tracking-tight text-white flex items-center gap-3">
+                <div className="icon-tile-purple h-10 w-10">
+                  <History className="h-5 w-5" />
+                </div>
+                Audit Trail & Traceability Ledger
+              </h1>
+              <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                Immutable user activity ledger, record versioning, and electronic signature sign-off histories.
+              </p>
+            </div>
 
-        <Button 
-          variant="outline" 
-          size="sm" 
-          onClick={() => window.print()}
-          className="h-9 gap-1.5 text-xs"
-        >
-          <FileText className="h-4 w-4 text-primary" /> Export Audit Log
-        </Button>
-      </div>
-
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <span className="text-xs text-muted-foreground font-medium">Logged Activities</span>
-          <p className="text-2xl font-bold text-foreground mt-1">{auditLogs.length}</p>
-          <span className="text-[10px] text-muted-foreground">Traceable events</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <span className="text-xs text-muted-foreground font-medium">Tamper Verification</span>
-          <p className="text-2xl font-bold text-emerald-400 mt-1 font-mono">100% OK</p>
-          <span className="text-[10px] text-emerald-500/80 font-medium">Zero record tampering</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <span className="text-xs text-muted-foreground font-medium">Unique Actors</span>
-          <p className="text-2xl font-bold text-blue-400 mt-1 font-mono">6 Personas</p>
-          <span className="text-[10px] text-muted-foreground">Role-based accountability</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <span className="text-xs text-muted-foreground font-medium">Retention Standard</span>
-          <p className="text-2xl font-bold text-yellow-400 mt-1 font-mono">7 Years</p>
-          <span className="text-[10px] text-muted-foreground">Statutory archival compliance</span>
-        </Card>
-      </div>
-
-      {/* Filter & Search Bar */}
-      <Card className="p-3 bg-card/40">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-          <div className="sm:col-span-8 relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search by action, user name, record ID, or event details..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 h-9 text-xs"
-            />
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => window.print()}
+              className="h-10 px-4 gap-2 text-xs sm:text-sm font-semibold bg-card border-border rounded-xl shadow-xs text-white hover:border-primary/50"
+            >
+              <FileText className="h-4 w-4 text-primary" /> Export Audit Log
+            </Button>
           </div>
 
-          <div className="sm:col-span-4">
-            <Select value={entityFilter} onValueChange={setEntityFilter}>
-              <SelectTrigger className="h-9 text-xs">
-                <SelectValue placeholder="All Entity Types" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="ALL">All Entity Domains</SelectItem>
-                <SelectItem value="asset">Extinguisher Assets</SelectItem>
-                <SelectItem value="inspection">Inspections</SelectItem>
-                <SelectItem value="maintenance">Maintenance Orders</SelectItem>
-                <SelectItem value="hydro_test">Hydro Tests</SelectItem>
-                <SelectItem value="certificate">Certificates</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-      </Card>
+          {/* KPI Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Logged Activities</span>
+                <div className="icon-tile-purple h-10 w-10">
+                  <History className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold text-white font-headline mt-3">{auditLogs.length}</p>
+              <span className="text-xs text-slate-400 mt-1 block">Traceable events</span>
+            </Card>
 
-      {/* Audit Log Table */}
-      <Card className="overflow-hidden border bg-card/60 shadow-xs">
-        <Table>
-          <TableHeader className="bg-muted/50">
-            <TableRow>
-              <TableHead className="text-xs font-bold">Timestamp</TableHead>
-              <TableHead className="text-xs font-bold">User & Persona</TableHead>
-              <TableHead className="text-xs font-bold">Action Event</TableHead>
-              <TableHead className="text-xs font-bold">Target Entity ID</TableHead>
-              <TableHead className="text-xs font-bold">Event Details & Audit Notes</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {displayLogs.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={5} className="h-32 text-center text-xs text-muted-foreground">
-                  No audit logs found matching criteria.
-                </TableCell>
-              </TableRow>
-            ) : (
-              displayLogs.map((log) => (
-                <TableRow key={log.id} className="hover:bg-muted/30">
-                  <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
-                    {log.timestamp}
-                  </TableCell>
-                  <TableCell>
-                    <div className="space-y-0.5">
-                      <p className="text-xs font-bold text-foreground">{log.userName}</p>
-                      <span className="text-[10px] text-muted-foreground font-mono">{log.userRole}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    {getActionBadge(log.action)}
-                  </TableCell>
-                  <TableCell>
-                    <span className="font-mono text-xs font-bold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
-                      {log.entityId}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground max-w-md">
-                    {log.details}
-                  </TableCell>
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Tamper Verification</span>
+                <div className="icon-tile-emerald h-10 w-10">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold text-emerald-400 font-headline mt-3">100% OK</p>
+              <span className="text-xs text-emerald-400 mt-1 block">Zero record tampering</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Unique Actors</span>
+                <div className="icon-tile-blue h-10 w-10">
+                  <User className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold text-blue-400 font-headline mt-3">6 Personas</p>
+              <span className="text-xs text-slate-400 mt-1 block">Role-based accountability</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Retention Standard</span>
+                <div className="icon-tile-amber h-10 w-10">
+                  <Clock className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold text-yellow-400 font-headline mt-3">7 Years</p>
+              <span className="text-xs text-slate-400 mt-1 block">Statutory archival compliance</span>
+            </Card>
+          </div>
+
+          {/* Filter & Search Bar */}
+          <Card className="p-4 bg-card/90 border border-border/80 rounded-2xl shadow-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div className="sm:col-span-8 relative">
+                <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                <Input 
+                  placeholder="Search by action, user name, record ID, or event details..." 
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 h-10 text-sm bg-slate-900/60 border-border rounded-xl"
+                />
+              </div>
+
+              <div className="sm:col-span-4">
+                <Select value={entityFilter} onValueChange={setEntityFilter}>
+                  <SelectTrigger className="h-10 text-sm bg-slate-900/60 border-border rounded-xl">
+                    <SelectValue placeholder="All Entity Types" />
+                  </SelectTrigger>
+                  <SelectContent className="text-sm">
+                    <SelectItem value="ALL">All Entity Domains</SelectItem>
+                    <SelectItem value="asset">Extinguisher Assets</SelectItem>
+                    <SelectItem value="inspection">Inspections</SelectItem>
+                    <SelectItem value="maintenance">Maintenance Orders</SelectItem>
+                    <SelectItem value="hydro_test">Hydro Tests</SelectItem>
+                    <SelectItem value="certificate">Certificates</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </Card>
+
+          {/* Audit Log Table */}
+          <Card className="overflow-hidden border border-border/80 bg-card/90 rounded-2xl shadow-md">
+            <Table>
+              <TableHeader className="bg-slate-900/80">
+                <TableRow className="border-border/60">
+                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Timestamp</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">User & Persona</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Action Event</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Target Entity ID</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Event Details & Audit Notes</TableHead>
                 </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </Card>
+              </TableHeader>
+              <TableBody>
+                {displayLogs.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={5} className="h-36 text-center text-sm text-slate-400">
+                      No audit logs found matching criteria.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  displayLogs.map((log) => (
+                    <TableRow key={log.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                      <TableCell className="py-4 font-mono text-xs text-slate-400 whitespace-nowrap">
+                        {log.timestamp}
+                      </TableCell>
+                      <TableCell className="text-xs sm:text-sm">
+                        <p className="font-semibold text-white">{log.userName}</p>
+                        <p className="text-xs text-slate-400 font-mono capitalize">{log.userRole}</p>
+                      </TableCell>
+                      <TableCell>
+                        {getActionBadge(log.action)}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary">
+                        {log.entityId}
+                      </TableCell>
+                      <TableCell className="text-xs sm:text-sm text-slate-300 max-w-md">
+                        {log.details}
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </Card>
         </main>
       </SidebarInset>
     </SidebarProvider>

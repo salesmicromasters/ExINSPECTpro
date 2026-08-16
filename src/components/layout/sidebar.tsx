@@ -33,7 +33,9 @@ import {
   Zap,
   Car,
   Home,
-  Thermometer
+  Thermometer,
+  ShieldAlert,
+  Sparkles
 } from "lucide-react";
 import {
   Sidebar,
@@ -65,32 +67,40 @@ export function AppSidebar() {
   const isExecutive = currentRole === "executive";
 
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <div className="flex items-center gap-2 p-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-600 shadow-md">
-            <Flame className="text-white size-5" />
+    <Sidebar className="border-r border-white/[0.06] bg-[#05070D]/90 backdrop-blur-2xl">
+      <SidebarHeader className="p-4 lg:p-5 pb-3 border-b border-white/[0.06]">
+        <Link href="/" className="flex items-center gap-3.5 group">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-red-600 via-orange-500 to-amber-400 shadow-md shadow-orange-500/20 ring-1 ring-white/25 transition-transform group-hover:scale-105">
+            <Flame className="text-white h-5 w-5 stroke-[2.5]" />
           </div>
-          <div>
-            <h1 className="text-base font-headline font-bold text-foreground leading-none">
-              Ex-INSPECT <span className="text-primary text-xs font-mono font-normal">PRO</span>
+          <div className="space-y-0.5">
+            <h1 className="text-base font-headline font-extrabold tracking-tight text-white flex items-center gap-1.5">
+              Ex-INSPECT <span className="bg-blue-500/15 text-blue-400 border border-blue-500/30 text-[9px] px-1.5 py-0.5 rounded-full font-mono font-bold tracking-wider">PRO</span>
             </h1>
-            <p className="text-[10px] text-muted-foreground font-sans">Fire Extinguisher Safety Hub</p>
+            <p className="text-[11px] text-slate-400 font-medium tracking-wide">Enterprise Fire Safety & Compliance</p>
           </div>
-        </div>
+        </Link>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="px-3 py-4 space-y-5">
         {/* Core Navigation */}
         <SidebarGroup>
-          <SidebarGroupLabel>Operations & Control</SidebarGroupLabel>
-          <SidebarMenu>
+          <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5">
+            Operations & Control
+          </SidebarGroupLabel>
+          <SidebarMenu className="space-y-1">
             {/* Dashboard */}
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname === "/"}>
-                <Link href="/">
-                  <BarChart3 className="text-primary" />
-                  <span>Dashboards</span>
+              <SidebarMenuButton 
+                asChild 
+                isActive={pathname === "/"} 
+                className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-blue-500/[0.12] data-[active=true]:text-blue-400 data-[active=true]:border data-[active=true]:border-blue-500/30 data-[active=true]:shadow-xs"
+              >
+                <Link href="/" className="flex items-center gap-3">
+                  <div className="h-7 w-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+                    <BarChart3 className="h-4 w-4" />
+                  </div>
+                  <span>Safety Dashboards</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -98,9 +108,15 @@ export function AppSidebar() {
             {/* Asset Management */}
             {!isExecutive && (
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith("/assets")}>
-                  <Link href="/assets">
-                    <Building2 className="text-orange-400" />
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname.startsWith("/assets")}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-orange-500/[0.12] data-[active=true]:text-orange-400 data-[active=true]:border data-[active=true]:border-orange-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/assets" className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400">
+                      <Building2 className="h-4 w-4" />
+                    </div>
                     <span>Extinguisher Register</span>
                   </Link>
                 </SidebarMenuButton>
@@ -110,9 +126,15 @@ export function AppSidebar() {
             {/* QR Management */}
             {!isExecutive && (
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith("/qr")}>
-                  <Link href="/qr">
-                    <QrCode className="text-blue-400" />
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname.startsWith("/qr")}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-cyan-500/[0.12] data-[active=true]:text-cyan-400 data-[active=true]:border data-[active=true]:border-cyan-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/qr" className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                      <QrCode className="h-4 w-4" />
+                    </div>
                     <span>QR Code Hub</span>
                   </Link>
                 </SidebarMenuButton>
@@ -122,9 +144,15 @@ export function AppSidebar() {
             {/* Monthly Inspections */}
             {!isExecutive && (
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith("/inspections")}>
-                  <Link href="/inspections">
-                    <CheckCircle2 className="text-emerald-400" />
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname.startsWith("/inspections")}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-emerald-500/[0.12] data-[active=true]:text-emerald-400 data-[active=true]:border data-[active=true]:border-emerald-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/inspections" className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                      <CheckCircle2 className="h-4 w-4" />
+                    </div>
                     <span>Monthly Inspections</span>
                   </Link>
                 </SidebarMenuButton>
@@ -134,9 +162,15 @@ export function AppSidebar() {
             {/* Maintenance Management */}
             {!isExecutive && !isAuditor && (
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith("/maintenance")}>
-                  <Link href="/maintenance">
-                    <Wrench className="text-amber-400" />
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname.startsWith("/maintenance")}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-amber-500/[0.12] data-[active=true]:text-amber-400 data-[active=true]:border data-[active=true]:border-amber-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/maintenance" className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+                      <Wrench className="h-4 w-4" />
+                    </div>
                     <span>Maintenance & AMC</span>
                   </Link>
                 </SidebarMenuButton>
@@ -146,9 +180,15 @@ export function AppSidebar() {
             {/* Hydrostatic Testing */}
             {!isExecutive && !isAuditor && (
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith("/hydro-test")}>
-                  <Link href="/hydro-test">
-                    <Activity className="text-cyan-400" />
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname.startsWith("/hydro-test")}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-sky-500/[0.12] data-[active=true]:text-sky-400 data-[active=true]:border data-[active=true]:border-sky-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/hydro-test" className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400">
+                      <Activity className="h-4 w-4" />
+                    </div>
                     <span>Hydrostatic Testing</span>
                   </Link>
                 </SidebarMenuButton>
@@ -158,9 +198,15 @@ export function AppSidebar() {
             {/* PDF Certificate Management */}
             {!isExecutive && (
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith("/certificates")}>
-                  <Link href="/certificates">
-                    <Award className="text-yellow-400" />
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname.startsWith("/certificates")}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-yellow-500/[0.12] data-[active=true]:text-yellow-400 data-[active=true]:border data-[active=true]:border-yellow-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/certificates" className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+                      <Award className="h-4 w-4" />
+                    </div>
                     <span>Certificates (BIS / PDF)</span>
                   </Link>
                 </SidebarMenuButton>
@@ -171,66 +217,82 @@ export function AppSidebar() {
 
         {/* Facility & Operational Modules */}
         <SidebarGroup>
-          <SidebarGroupLabel>Facility Modules</SidebarGroupLabel>
-          <SidebarMenu>
+          <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5">
+            Facility Modules
+          </SidebarGroupLabel>
+          <SidebarMenu className="space-y-1">
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=eandm">
-                  <Zap className="text-amber-400" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=eandm" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-amber-500/10 flex items-center justify-center text-amber-400">
+                    <Zap className="h-3.5 w-3.5" />
+                  </div>
                   <span>E & M (Electrical & Mech)</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=utilities">
-                  <Car className="text-blue-400" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=utilities" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-blue-500/10 flex items-center justify-center text-blue-400">
+                    <Car className="h-3.5 w-3.5" />
+                  </div>
                   <span>Utilities & Parking</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=hvac">
-                  <Thermometer className="text-cyan-400" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=hvac" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                    <Thermometer className="h-3.5 w-3.5" />
+                  </div>
                   <span>HVAC Systems</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=security">
-                  <Shield className="text-purple-400" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=security" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-purple-500/10 flex items-center justify-center text-purple-400">
+                    <Shield className="h-3.5 w-3.5" />
+                  </div>
                   <span>Security & Surveillance</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=housekeeping">
-                  <Home className="text-emerald-400" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=housekeeping" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                    <Home className="h-3.5 w-3.5" />
+                  </div>
                   <span>Housekeeping</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=admin">
-                  <ClipboardList className="text-orange-400" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=admin" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-orange-500/10 flex items-center justify-center text-orange-400">
+                    <ClipboardList className="h-3.5 w-3.5" />
+                  </div>
                   <span>General Administration</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/?tab=fire">
-                  <Flame className="text-red-500" />
+              <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
+                <Link href="/?tab=fire" className="flex items-center gap-3">
+                  <div className="h-6 w-6 rounded-md bg-red-500/10 flex items-center justify-center text-red-400">
+                    <Flame className="h-3.5 w-3.5" />
+                  </div>
                   <span>Fire Protection Systems</span>
                 </Link>
               </SidebarMenuButton>
@@ -238,24 +300,38 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroup>
 
-        {/* Compliance & Audit */}
+        {/* Compliance & Governance */}
         <SidebarGroup>
-          <SidebarGroupLabel>Governance & Standards</SidebarGroupLabel>
-          <SidebarMenu>
+          <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5">
+            Governance & Standards
+          </SidebarGroupLabel>
+          <SidebarMenu className="space-y-1">
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname.startsWith("/compliance")}>
-                <Link href="/compliance">
-                  <BadgeCheck className="text-green-500" />
+              <SidebarMenuButton 
+                asChild 
+                isActive={pathname.startsWith("/compliance")}
+                className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-emerald-500/[0.12] data-[active=true]:text-emerald-400 data-[active=true]:border data-[active=true]:border-emerald-500/30 data-[active=true]:shadow-xs"
+              >
+                <Link href="/compliance" className="flex items-center gap-3">
+                  <div className="h-7 w-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                    <BadgeCheck className="h-4 w-4" />
+                  </div>
                   <span>BIS Compliance Center</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname.startsWith("/audit")}>
-                <Link href="/audit">
-                  <History className="text-purple-400" />
-                  <span>Audit Trail & Traceability</span>
+              <SidebarMenuButton 
+                asChild 
+                isActive={pathname.startsWith("/audit")}
+                className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-purple-500/[0.12] data-[active=true]:text-purple-400 data-[active=true]:border data-[active=true]:border-purple-500/30 data-[active=true]:shadow-xs"
+              >
+                <Link href="/audit" className="flex items-center gap-3">
+                  <div className="h-7 w-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
+                    <History className="h-4 w-4" />
+                  </div>
+                  <span>Audit Trail & Logs</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -265,53 +341,57 @@ export function AppSidebar() {
         {/* Multi-Site Onboarding (Admin / Managers) */}
         {!isTechnician && !isAuditor && !isExecutive && (
           <SidebarGroup>
-            <SidebarGroupLabel>Multi-Site Hierarchy</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5">
+              Multi-Site Hierarchy
+            </SidebarGroupLabel>
             <SidebarMenu>
               <Collapsible open={onboardOpen} onOpenChange={setOnboardOpen}>
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
-                      <Layers />
+                    <SidebarMenuButton className="h-10 px-3 rounded-xl text-sm font-semibold hover:bg-white/[0.04]">
+                      <div className="h-7 w-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                        <Layers className="h-4 w-4" />
+                      </div>
                       <span>Facility Onboarding</span>
-                      <ChevronDown className={cn("ml-auto size-4 transition-transform", onboardOpen && "rotate-180")} />
+                      <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", onboardOpen && "rotate-180")} />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                 </SidebarMenuItem>
                 <CollapsibleContent>
-                  <SidebarMenuSub>
+                  <SidebarMenuSub className="ml-5 pl-3 border-l border-white/[0.08] space-y-1 my-1">
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/country"><Landmark />Country</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/country"><Landmark className="h-3.5 w-3.5 text-slate-400" />Country</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/city"><MapPin />City</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/city"><MapPin className="h-3.5 w-3.5 text-slate-400" />City</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/facility"><Building />Facility Site</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/facility"><Building className="h-3.5 w-3.5 text-slate-400" />Facility Site</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/building"><Building2 />Building</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/building"><Building2 className="h-3.5 w-3.5 text-slate-400" />Building</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/floor"><Layers2 />Floor</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/floor"><Layers2 className="h-3.5 w-3.5 text-slate-400" />Floor</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/room"><LayoutGrid />Room / Zone</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/room"><LayoutGrid className="h-3.5 w-3.5 text-slate-400" />Room / Zone</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild>
-                        <Link href="/onboard/user"><User />User & Roles</Link>
+                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
+                        <Link href="/onboard/user"><User className="h-3.5 w-3.5 text-slate-400" />User & Roles</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   </SidebarMenuSub>
@@ -322,22 +402,24 @@ export function AppSidebar() {
         )}
       </SidebarContent>
 
-      <SidebarFooter className="p-3">
-        <div className="rounded-lg bg-card/60 border p-2.5 space-y-1.5 mb-2">
+      <SidebarFooter className="p-3 border-t border-white/[0.06]">
+        <div className="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3 space-y-2 mb-2 backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Role Persona</span>
-            <Badge variant="outline" className="text-[9px] font-mono px-1 py-0 bg-primary/10 text-primary">
+            <span className="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Active Persona</span>
+            <Badge variant="outline" className="text-[10px] font-mono px-2 py-0.5 bg-blue-500/10 text-blue-400 border-blue-500/30">
               {roleConfig.badge}
             </Badge>
           </div>
-          <p className="text-[11px] font-semibold text-foreground truncate">{roleConfig.name.split(" (")[0]}</p>
+          <p className="text-xs font-semibold text-slate-200 truncate">{roleConfig.name.split(" (")[0]}</p>
         </div>
 
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive={pathname.startsWith("/settings")}>
-              <Link href="/settings">
-                <Settings className="h-4 w-4" />
+            <SidebarMenuButton asChild isActive={pathname.startsWith("/settings")} className="h-10 px-3 rounded-xl text-sm font-semibold hover:bg-white/[0.04]">
+              <Link href="/settings" className="flex items-center gap-3">
+                <div className="h-7 w-7 rounded-lg bg-white/[0.05] flex items-center justify-center text-slate-300">
+                  <Settings className="h-4 w-4" />
+                </div>
                 <span>System Settings</span>
               </Link>
             </SidebarMenuButton>
@@ -347,3 +429,4 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+

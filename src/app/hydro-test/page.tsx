@@ -100,164 +100,174 @@ export default function HydroTestPage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-6 space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-headline tracking-tight text-foreground flex items-center gap-2.5">
-            <Activity className="h-6 w-6 text-cyan-400" />
-            Hydrostatic Pressure Testing Center
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            PESO & BIS IS 2190 statutory pressure testing registry (3-5 year hydrostatic stretch certification).
-          </p>
-        </div>
-
-        {can("create:hydro-test") && (
-          <Button 
-            size="sm" 
-            onClick={() => setCreateModalOpen(true)}
-            className="h-9 gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
-          >
-            <PlusCircle className="h-4 w-4" /> Record Hydrostatic Test
-          </Button>
-        )}
-      </div>
-
-      {/* Overdue Hydro Banner if any */}
-      {overdueHydroAssets.length > 0 && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-red-600 text-white">
-              <AlertTriangle className="h-5 w-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-red-400">
-                Statutory Hydrostatic Re-Test Overdue ({overdueHydroAssets.length} Cylinders)
-              </h4>
-              <p className="text-xs text-muted-foreground">
-                Cylinders past their 5-year PESO / BIS pressure test deadline must be depressurized and tested immediately.
+        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+          {/* Top Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-headline tracking-tight text-white flex items-center gap-3">
+                <div className="icon-tile-cyan h-10 w-10">
+                  <Activity className="h-5 w-5" />
+                </div>
+                Hydrostatic Pressure Testing Center
+              </h1>
+              <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                PESO & BIS IS 2190 statutory pressure testing registry (3-5 year hydrostatic stretch certification).
               </p>
             </div>
-          </div>
-          <Button 
-            size="sm" 
-            variant="destructive" 
-            className="text-xs font-bold"
-            onClick={() => setCreateModalOpen(true)}
-          >
-            Schedule Hydro Test
-          </Button>
-        </div>
-      )}
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Certified Tests</span>
-            <ShieldCheck className="h-4 w-4 text-cyan-400" />
+            {can("create:hydro-test") && (
+              <Button 
+                size="sm" 
+                onClick={() => setCreateModalOpen(true)}
+                className="h-10 px-4 gap-2 text-xs sm:text-sm bg-primary text-white font-bold rounded-xl shadow-md hover:bg-primary/90"
+              >
+                <PlusCircle className="h-4 w-4" /> Record Hydrostatic Test
+              </Button>
+            )}
           </div>
-          <p className="text-2xl font-bold mt-1 text-foreground">{filteredHydroTests.length}</p>
-          <span className="text-[10px] text-muted-foreground">PESO accredited records</span>
-        </Card>
 
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Pass Rate</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-emerald-400">100%</p>
-          <span className="text-[10px] text-emerald-500/80 font-medium">Zero cylinder ruptures</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Overdue Cylinders</span>
-            <AlertTriangle className="h-4 w-4 text-red-500" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-red-400">{overdueHydroAssets.length}</p>
-          <span className="text-[10px] text-red-400/80 font-medium">Require immediate testing</span>
-        </Card>
-
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Next Due Batch</span>
-            <Calendar className="h-4 w-4 text-amber-500" />
-          </div>
-          <p className="text-2xl font-bold mt-1 text-amber-400">Q4 2026</p>
-          <span className="text-[10px] text-muted-foreground font-mono">Scheduled cycle</span>
-        </Card>
-      </div>
-
-      {/* Hydro Records Table */}
-      <Card className="overflow-hidden border bg-card/60 shadow-xs">
-        <CardHeader className="p-4 border-b">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <CardTitle className="text-sm">Hydrostatic Test Certification Ledger</CardTitle>
-              <CardDescription className="text-xs">Certified pressure holding records and volumetric stretch calculations.</CardDescription>
+          {/* Overdue Hydro Banner if any */}
+          {overdueHydroAssets.length > 0 && (
+            <div className="rounded-2xl border border-red-500/40 bg-red-500/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="icon-tile-red h-10 w-10">
+                  <AlertTriangle className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-base font-bold text-red-400 font-headline">
+                    Statutory Hydrostatic Re-Test Overdue ({overdueHydroAssets.length} Cylinders)
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                    Cylinders past their 5-year PESO / BIS pressure test deadline must be depressurized and tested immediately.
+                  </p>
+                </div>
+              </div>
+              <Button 
+                size="sm" 
+                variant="destructive" 
+                className="h-10 px-4 text-xs sm:text-sm font-bold rounded-xl shrink-0"
+                onClick={() => setCreateModalOpen(true)}
+              >
+                Schedule Hydro Test
+              </Button>
             </div>
-            <div className="w-full sm:w-72 relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search Test #, Tag, Certificate..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-8 text-xs"
-              />
-            </div>
-          </div>
-        </CardHeader>
+          )}
 
-        <Table>
-          <TableHeader className="bg-muted/50">
-            <TableRow>
-              <TableHead className="text-xs font-bold">Test ID & Cert #</TableHead>
-              <TableHead className="text-xs font-bold">Asset Tag</TableHead>
-              <TableHead className="text-xs font-bold">Test Pressure</TableHead>
-              <TableHead className="text-xs font-bold">Holding Duration</TableHead>
-              <TableHead className="text-xs font-bold">Authorized Inspector</TableHead>
-              <TableHead className="text-xs font-bold">Test Date</TableHead>
-              <TableHead className="text-xs font-bold">Next Due</TableHead>
-              <TableHead className="text-xs font-bold text-right">Result</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {displayTests.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={8} className="h-32 text-center text-xs text-muted-foreground">
-                  No hydrostatic tests found matching your search.
-                </TableCell>
-              </TableRow>
-            ) : (
-              displayTests.map((test) => (
-                <TableRow key={test.id} className="hover:bg-muted/30">
-                  <TableCell>
-                    <div className="space-y-0.5">
-                      <span className="font-mono text-xs font-bold text-primary">{test.testId}</span>
-                      <p className="font-mono text-[10px] text-muted-foreground">{test.certificateNumber}</p>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-primary/10 border border-primary/20 text-primary">
-                      {test.assetTag}
-                    </span>
-                  </TableCell>
-                  <TableCell className="font-mono text-xs font-bold text-cyan-400">
-                    {test.testPressureBar} bar
-                  </TableCell>
-                  <TableCell className="text-xs font-mono">
-                    {test.holdingDurationMinutes} mins
-                  </TableCell>
-                  <TableCell className="text-xs">
-                    <p className="font-medium text-foreground">{test.certifiedInspector}</p>
-                    <p className="text-[10px] text-muted-foreground truncate max-w-[180px]">{test.testedByVendor}</p>
-                  </TableCell>
-                  <TableCell className="font-mono text-xs text-muted-foreground">
-                    {test.testDate}
-                  </TableCell>
-                  <TableCell className="font-mono text-xs font-bold text-emerald-400">
+          {/* KPI Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Certified Tests</span>
+                <div className="icon-tile-cyan h-10 w-10">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-white font-headline">{filteredHydroTests.length}</p>
+              <span className="text-xs text-slate-400 mt-1 block">PESO accredited records</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Pass Rate</span>
+                <div className="icon-tile-emerald h-10 w-10">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-emerald-400 font-headline">100%</p>
+              <span className="text-xs text-emerald-400 mt-1 block">Zero cylinder ruptures</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Overdue Cylinders</span>
+                <div className="icon-tile-red h-10 w-10">
+                  <AlertTriangle className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-red-400 font-headline">{overdueHydroAssets.length}</p>
+              <span className="text-xs text-red-300/80 mt-1 block">Require immediate testing</span>
+            </Card>
+
+            <Card className="p-5 lg:p-6 bg-card/90 border border-border/80 rounded-2xl shadow-md stat-card-glow">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">Next Due Batch</span>
+                <div className="icon-tile-amber h-10 w-10">
+                  <Calendar className="h-5 w-5" />
+                </div>
+              </div>
+              <p className="text-3xl font-extrabold mt-3 text-amber-400 font-headline">Q4 2026</p>
+              <span className="text-xs text-slate-400 mt-1 block font-mono">Scheduled cycle</span>
+            </Card>
+          </div>
+
+          {/* Hydro Records Table */}
+          <Card className="overflow-hidden border border-border/80 bg-card/90 rounded-2xl shadow-md">
+            <CardHeader className="p-5 border-b border-border/60">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <CardTitle className="text-base font-bold text-white font-headline">Hydrostatic Test Certification Ledger</CardTitle>
+                  <CardDescription className="text-xs sm:text-sm text-slate-400 mt-0.5">Certified pressure holding records and volumetric stretch calculations.</CardDescription>
+                </div>
+                <div className="w-full sm:w-80 relative">
+                  <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                  <Input 
+                    placeholder="Search Test #, Tag, Certificate..." 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10 h-10 text-sm bg-slate-900/60 border-border rounded-xl"
+                  />
+                </div>
+              </div>
+            </CardHeader>
+
+            <Table>
+              <TableHeader className="bg-slate-900/80">
+                <TableRow className="border-border/60">
+                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Test ID & Cert #</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Asset Tag</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Test Pressure</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Holding Duration</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Authorized Inspector</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Test Date</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400">Next Due</TableHead>
+                  <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Result</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {displayTests.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={8} className="h-36 text-center text-sm text-slate-400">
+                      No hydrostatic tests found matching your search.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  displayTests.map((test) => (
+                    <TableRow key={test.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                      <TableCell className="py-4">
+                        <div className="space-y-0.5">
+                          <span className="font-mono text-sm font-bold text-primary">{test.testId}</span>
+                          <p className="font-mono text-xs text-slate-400">{test.certificateNumber}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-primary/10 border border-primary/30 text-primary">
+                          {test.assetTag}
+                        </span>
+                      </TableCell>
+                      <TableCell className="font-mono text-sm font-bold text-cyan-400">
+                        {test.testPressureBar} bar
+                      </TableCell>
+                      <TableCell className="text-xs sm:text-sm font-mono text-slate-300">
+                        {test.holdingDurationMinutes} mins
+                      </TableCell>
+                      <TableCell className="text-xs sm:text-sm">
+                        <p className="font-medium text-white">{test.certifiedInspector}</p>
+                        <p className="text-xs text-slate-400 truncate max-w-[200px]">{test.testedByVendor}</p>
+                      </TableCell>
+                      <TableCell className="font-mono text-xs text-slate-400">
+                        {test.testDate}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs font-bold text-emerald-400">
                     {test.nextHydroDue}
                   </TableCell>
                   <TableCell className="text-right">

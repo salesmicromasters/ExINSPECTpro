@@ -23,8 +23,12 @@ import {
   ClipboardList,
   Thermometer,
   Zap,
-  LayoutDashboard
+  LayoutDashboard,
+  Sparkles,
+  AlertOctagon,
+  FileText
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -117,151 +121,254 @@ export function DashboardPage() {
   const totalSpend = filteredMaintenance.reduce((sum, m) => sum + (m.serviceCost || 0), 0);
 
   return (
-    <div className="space-y-6">
-      {/* Top Header & Main Module Navigation Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-headline tracking-tight text-foreground flex items-center gap-2.5">
-            <LayoutDashboard className="h-6 w-6 text-primary" />
-            Facility Operations & Safety Command Center
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            Unified monitoring across Fire Protection, Electrical & Mechanical (E&M), Utilities & Parking, HVAC, Security, and Housekeeping.
-          </p>
-        </div>
+    <div className="space-y-6 lg:space-y-8">
+      {/* Apple / Stripe Keynote Hero Command Banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-transparent border border-white/[0.08] p-6 lg:p-8 backdrop-blur-2xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]">
+        {/* Subtle Ambient Radial Lighting */}
+        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 -mb-12 w-80 h-80 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
 
-        <Badge variant="outline" className="text-xs font-mono px-3 py-1 bg-primary/10 text-primary border-primary/30 w-fit">
-          Live Telemetry • Multi-Site Feed
-        </Badge>
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="apple-pill bg-emerald-500/10 border-emerald-500/25 text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                Live Multi-Site Feed • BIS IS 2190 & PESO Certified
+              </span>
+              <span className="apple-pill text-slate-300">
+                Persona: <strong className="text-white ml-1">{currentRole}</strong>
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black font-headline tracking-tight stripe-gradient-text">
+              Facility Operations & Safety Matrix
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl font-body">
+              Unified real-time telemetry across Fire Protection, E&M Infrastructure, Utilities & Parking, HVAC, Security, and Housekeeping.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button 
+              variant="outline"
+              className="h-10 px-4 text-xs sm:text-sm font-semibold rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.1] text-slate-200 shadow-xs backdrop-blur-md"
+              onClick={() => window.print()}
+            >
+              <FileText className="h-4 w-4 mr-2 text-primary" />
+              Executive PDF Report
+            </Button>
+            <Button 
+              className="h-10 px-4 text-xs sm:text-sm font-bold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-500/20"
+              onClick={() => setActiveMainTab("fire")}
+            >
+              <Flame className="h-4 w-4 mr-2" />
+              Launch Inspection Form
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Main Operational Modules Switcher Tabs */}
-      <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="w-full space-y-4">
-        <div className="overflow-x-auto pb-1">
-          <TabsList className="flex w-max lg:w-full h-auto p-1 bg-card border">
-            <TabsTrigger value="analytics" className="text-xs py-2 gap-1.5 font-semibold">
-              <BarChart3 className="h-4 w-4 text-primary" />
+      <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="w-full space-y-6">
+        <div className="overflow-x-auto pb-1 -mx-1 px-1">
+          <TabsList className="flex w-max xl:w-full h-auto p-1.5 bg-white/[0.03] border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-md gap-1.5">
+            <TabsTrigger value="analytics" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs data-[state=active]:border data-[state=active]:border-white/20 transition-all">
+              <BarChart3 className="h-4 w-4 text-blue-400" />
               <span>Safety & Power BI</span>
             </TabsTrigger>
-            <TabsTrigger value="eandm" className="text-xs py-2 gap-1.5 font-semibold">
+            <TabsTrigger value="eandm" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 data-[state=active]:border data-[state=active]:border-amber-500/30 transition-all">
               <Zap className="h-4 w-4 text-amber-400" />
               <span>E & M</span>
             </TabsTrigger>
-            <TabsTrigger value="utilities" className="text-xs py-2 gap-1.5 font-semibold">
+            <TabsTrigger value="utilities" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-300 data-[state=active]:border data-[state=active]:border-blue-500/30 transition-all">
               <Car className="h-4 w-4 text-blue-400" />
               <span>Utilities & Parking</span>
             </TabsTrigger>
-            <TabsTrigger value="hvac" className="text-xs py-2 gap-1.5 font-semibold">
+            <TabsTrigger value="hvac" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-300 data-[state=active]:border data-[state=active]:border-cyan-500/30 transition-all">
               <Thermometer className="h-4 w-4 text-cyan-400" />
               <span>HVAC</span>
             </TabsTrigger>
-            <TabsTrigger value="security" className="text-xs py-2 gap-1.5 font-semibold">
+            <TabsTrigger value="security" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-300 data-[state=active]:border data-[state=active]:border-purple-500/30 transition-all">
               <Shield className="h-4 w-4 text-purple-400" />
               <span>Security</span>
             </TabsTrigger>
-            <TabsTrigger value="housekeeping" className="text-xs py-2 gap-1.5 font-semibold">
+            <TabsTrigger value="housekeeping" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-300 data-[state=active]:border data-[state=active]:border-emerald-500/30 transition-all">
               <Home className="h-4 w-4 text-emerald-400" />
               <span>Housekeeping</span>
             </TabsTrigger>
-            <TabsTrigger value="admin" className="text-xs py-2 gap-1.5 font-semibold">
+            <TabsTrigger value="admin" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-orange-500/20 data-[state=active]:text-orange-300 data-[state=active]:border data-[state=active]:border-orange-500/30 transition-all">
               <ClipboardList className="h-4 w-4 text-orange-400" />
               <span>General Admin</span>
             </TabsTrigger>
-            <TabsTrigger value="fire" className="text-xs py-2 gap-1.5 font-semibold">
-              <Flame className="h-4 w-4 text-red-500" />
+            <TabsTrigger value="fire" className="text-xs sm:text-sm py-2.5 px-4 gap-2 font-semibold rounded-xl data-[state=active]:bg-red-500/20 data-[state=active]:text-red-300 data-[state=active]:border data-[state=active]:border-red-500/30 transition-all">
+              <Flame className="h-4 w-4 text-red-400" />
               <span>Fire Systems</span>
             </TabsTrigger>
           </TabsList>
         </div>
 
         {/* 1. SAFETY & POWER BI ANALYTICS (6 VIEWS) */}
-        <TabsContent value="analytics" className="space-y-4">
-          <Tabs value={activeDashboard} onValueChange={setActiveDashboard} className="w-full space-y-4">
-            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 w-full h-auto p-1 bg-muted/40 border">
-              <TabsTrigger value="executive" className="text-xs py-1.5">
-                📊 Executive View
-              </TabsTrigger>
-              <TabsTrigger value="site" className="text-xs py-1.5">
-                🏢 Site & Building
-              </TabsTrigger>
-              <TabsTrigger value="inspection" className="text-xs py-1.5">
-                🔍 Inspections
-              </TabsTrigger>
-              <TabsTrigger value="maintenance" className="text-xs py-1.5">
-                🔧 Maintenance AMC
-              </TabsTrigger>
-              <TabsTrigger value="hydro" className="text-xs py-1.5">
-                💧 Hydrostatic Test
-              </TabsTrigger>
-              <TabsTrigger value="audit" className="text-xs py-1.5">
-                📋 Audit Readiness
-              </TabsTrigger>
-            </TabsList>
+        <TabsContent value="analytics" className="space-y-6">
+          <Tabs value={activeDashboard} onValueChange={setActiveDashboard} className="w-full space-y-6">
+            <div className="overflow-x-auto pb-1">
+              <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 w-full h-auto p-1.5 bg-white/[0.02] border border-white/[0.06] rounded-2xl backdrop-blur-xl">
+                <TabsTrigger value="executive" className="text-xs sm:text-sm py-2 font-medium rounded-xl data-[state=active]:bg-white/[0.08] data-[state=active]:text-white">
+                  📊 Executive View
+                </TabsTrigger>
+                <TabsTrigger value="site" className="text-xs sm:text-sm py-2 font-medium rounded-xl data-[state=active]:bg-white/[0.08] data-[state=active]:text-white">
+                  🏢 Site & Building
+                </TabsTrigger>
+                <TabsTrigger value="inspection" className="text-xs sm:text-sm py-2 font-medium rounded-xl data-[state=active]:bg-white/[0.08] data-[state=active]:text-white">
+                  🔍 Inspections
+                </TabsTrigger>
+                <TabsTrigger value="maintenance" className="text-xs sm:text-sm py-2 font-medium rounded-xl data-[state=active]:bg-white/[0.08] data-[state=active]:text-white">
+                  🔧 Maintenance AMC
+                </TabsTrigger>
+                <TabsTrigger value="hydro" className="text-xs sm:text-sm py-2 font-medium rounded-xl data-[state=active]:bg-white/[0.08] data-[state=active]:text-white">
+                  💧 Hydrostatic Test
+                </TabsTrigger>
+                <TabsTrigger value="audit" className="text-xs sm:text-sm py-2 font-medium rounded-xl data-[state=active]:bg-white/[0.08] data-[state=active]:text-white">
+                  📋 Audit Readiness
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             {/* EXECUTIVE DASHBOARD */}
-            <TabsContent value="executive" className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-                  <span className="text-xs text-muted-foreground font-medium">Total Registered Assets</span>
-                  <p className="text-3xl font-extrabold text-foreground mt-1 font-headline">{totalAssets}</p>
-                  <span className="text-[10px] text-muted-foreground">Active in registry</span>
-                </Card>
+            <TabsContent value="executive" className="space-y-6">
+              {/* Apple/Stripe 4 Floating KPI Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {/* Total Registered Assets */}
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Registered Assets</span>
+                    <div className="icon-tile-blue h-10 w-10">
+                      <Building2 className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between">
+                    <p className="text-3xl lg:text-4xl font-extrabold text-white font-headline tracking-tight tabular-nums">{totalAssets}</p>
+                    <span className="text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full">
+                      +4.2% MoM
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                    <span className="text-xs text-slate-400">Active across 4 multi-site zones</span>
+                  </div>
+                </div>
 
-                <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-                  <span className="text-xs text-muted-foreground font-medium">Overall Compliance %</span>
-                  <p className="text-3xl font-extrabold text-emerald-400 mt-1 font-headline">{compliancePercentage}%</p>
-                  <span className="text-[10px] text-emerald-500 font-medium">BIS IS 2190 benchmark</span>
-                </Card>
+                {/* Overall Compliance */}
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Statutory Compliance</span>
+                    <div className="icon-tile-emerald h-10 w-10">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between">
+                    <p className="text-3xl lg:text-4xl font-extrabold text-emerald-400 font-headline tracking-tight tabular-nums">{compliancePercentage}%</p>
+                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                      Grade A Benchmark
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="text-xs text-emerald-400 font-medium">BIS IS 2190 statutory certification</span>
+                  </div>
+                </div>
 
-                <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-                  <span className="text-xs text-muted-foreground font-medium">Overdue Assets</span>
-                  <p className="text-3xl font-extrabold text-red-400 mt-1 font-headline">{overdueInspections}</p>
-                  <span className="text-[10px] text-red-400/80 font-medium">Requires immediate action</span>
-                </Card>
+                {/* Overdue Action Items */}
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Overdue Field Actions</span>
+                    <div className="icon-tile-red h-10 w-10">
+                      <AlertTriangle className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between">
+                    <p className="text-3xl lg:text-4xl font-extrabold text-red-400 font-headline tracking-tight tabular-nums">{overdueInspections}</p>
+                    <span className="text-xs font-semibold text-red-400 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded-full">
+                      Action Required
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+                    <span className="text-xs text-slate-400">Scheduled for technician dispatch</span>
+                  </div>
+                </div>
 
-                <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
-                  <span className="text-xs text-muted-foreground font-medium">Facility Safety Risk Score</span>
-                  <p className="text-3xl font-extrabold text-blue-400 mt-1 font-headline">9.4/10</p>
-                  <span className="text-[10px] text-blue-400/80 font-medium">Low risk rating</span>
-                </Card>
+                {/* Enterprise Safety Score */}
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Facility Risk Rating</span>
+                    <div className="icon-tile-purple h-10 w-10">
+                      <Sparkles className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between">
+                    <p className="text-3xl lg:text-4xl font-extrabold text-purple-300 font-headline tracking-tight tabular-nums">9.4<span className="text-xl text-slate-500 font-normal">/10</span></p>
+                    <span className="text-xs font-semibold text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded-full">
+                      Minimal Risk
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+                    <span className="text-xs text-purple-300 font-medium">Top quartile enterprise health</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="p-5 border bg-card/60 shadow-xs">
-                  <CardTitle className="text-sm font-bold mb-1">Monthly Compliance & Inspection Velocity</CardTitle>
-                  <CardDescription className="text-xs mb-4">Tracking monthly statutory inspection coverage.</CardDescription>
-                  <div className="h-56 w-full">
+              {/* Stripe-style Interactive Analytics Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="apple-card p-6 lg:p-7 rounded-3xl">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-white font-headline">Monthly Compliance Velocity</h3>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Statutory inspection coverage across all registered enterprise sites.</p>
+                    </div>
+                    <span className="apple-pill text-blue-400 text-xs">
+                      8-Month Horizon
+                    </span>
+                  </div>
+                  <div className="h-64 sm:h-72 w-full pt-2">
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={MONTHLY_TREND} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                      <AreaChart data={MONTHLY_TREND} margin={{ top: 10, right: 15, left: -15, bottom: 0 }}>
                         <defs>
                           <linearGradient id="execGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.4}/>
+                            <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35}/>
                             <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0}/>
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
-                        <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} />
-                        <YAxis domain={[70, 100]} tick={{ fontSize: 11, fill: '#94a3b8' }} />
-                        <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', fontSize: '12px' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
+                        <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#8e9eb5' }} axisLine={false} tickLine={false} />
+                        <YAxis domain={[70, 100]} tick={{ fontSize: 12, fill: '#8e9eb5' }} axisLine={false} tickLine={false} />
+                        <Tooltip contentStyle={{ backgroundColor: '#0b0e17', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '16px', fontSize: '13px', color: '#f8fafc', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)' }} />
                         <Area type="monotone" dataKey="compliance" stroke="#3b82f6" strokeWidth={2.5} fill="url(#execGrad)" name="Compliance %" />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="p-5 border bg-card/60 shadow-xs">
-                  <CardTitle className="text-sm font-bold mb-1">Extinguisher Hazard Class Distribution</CardTitle>
-                  <CardDescription className="text-xs mb-4">Breakdown by ABC, CO2, Foam, Clean Agent & Wet Chem.</CardDescription>
-                  <div className="h-56 w-full flex items-center justify-center">
+                <div className="apple-card p-6 lg:p-7 rounded-3xl">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-white font-headline">Extinguisher Classification</h3>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Asset distribution by hazard classification under BIS IS 2190.</p>
+                    </div>
+                    <span className="apple-pill text-orange-400 text-xs">
+                      5 Agent Classes
+                    </span>
+                  </div>
+                  <div className="h-64 sm:h-72 w-full flex items-center justify-center">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={assetTypeData}
                           cx="50%"
                           cy="50%"
-                          innerRadius={50}
-                          outerRadius={80}
-                          paddingAngle={4}
+                          innerRadius={55}
+                          outerRadius={88}
+                          paddingAngle={5}
                           dataKey="value"
                           label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                         >
@@ -269,115 +376,187 @@ export function DashboardPage() {
                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                           ))}
                         </Pie>
-                        <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', fontSize: '12px' }} />
+                        <Tooltip contentStyle={{ backgroundColor: '#0b0e17', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '16px', fontSize: '13px', color: '#f8fafc' }} />
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                </Card>
+                </div>
               </div>
             </TabsContent>
 
             {/* SITE & BUILDING DASHBOARD */}
-            <TabsContent value="site" className="space-y-4">
-              <Card className="p-5 border bg-card/60 shadow-xs">
-                <CardTitle className="text-sm font-bold mb-1">Multi-Site Compliance Index</CardTitle>
-                <CardDescription className="text-xs mb-4">Statutory score across Bangalore, Mumbai, Delhi, and Hyderabad.</CardDescription>
-                <div className="h-64 w-full">
+            <TabsContent value="site" className="space-y-6">
+              <div className="apple-card p-6 lg:p-7 rounded-3xl">
+                <div className="mb-4">
+                  <h3 className="text-base sm:text-lg font-bold text-white font-headline">Multi-Site Compliance Index</h3>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Statutory readiness scores across Bangalore, Mumbai, Delhi, and Hyderabad sites.</p>
+                </div>
+                <div className="h-72 w-full pt-2">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={siteComplianceData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#94a3b8' }} />
-                      <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#94a3b8' }} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', fontSize: '12px' }} />
-                      <Bar dataKey="compliance" fill="#10b981" radius={[6, 6, 0, 0]} name="Compliance %" />
+                    <BarChart data={siteComplianceData} margin={{ top: 10, right: 15, left: -15, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
+                      <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#8e9eb5' }} axisLine={false} tickLine={false} />
+                      <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#8e9eb5' }} axisLine={false} tickLine={false} />
+                      <Tooltip contentStyle={{ backgroundColor: '#0b0e17', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '16px', fontSize: '13px', color: '#f8fafc' }} />
+                      <Bar dataKey="compliance" fill="#10b981" radius={[8, 8, 0, 0]} name="Compliance %" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
-              </Card>
+              </div>
             </TabsContent>
 
             {/* INSPECTION DASHBOARD */}
-            <TabsContent value="inspection" className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Total Completed</span>
-                  <p className="text-2xl font-bold text-foreground mt-1">{filteredInspections.length}</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Pass Rate</span>
-                  <p className="text-2xl font-bold text-emerald-400 mt-1">100%</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Pending Approvals</span>
-                  <p className="text-2xl font-bold text-amber-400 mt-1">
+            <TabsContent value="inspection" className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Completed</span>
+                    <div className="icon-tile-blue h-10 w-10">
+                      <CheckCircle2 className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-white mt-3 font-headline tabular-nums">{filteredInspections.length}</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pass Rate</span>
+                    <div className="icon-tile-emerald h-10 w-10">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-emerald-400 mt-3 font-headline tabular-nums">100%</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pending Sign-off</span>
+                    <div className="icon-tile-amber h-10 w-10">
+                      <Clock className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-amber-400 mt-3 font-headline tabular-nums">
                     {filteredInspections.filter(i => i.status === "submitted").length}
                   </p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Defects Found</span>
-                  <p className="text-2xl font-bold text-blue-400 mt-1">0 Critical</p>
-                </Card>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Critical Defects</span>
+                    <div className="icon-tile-cyan h-10 w-10">
+                      <AlertOctagon className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-cyan-300 mt-3 font-headline">0 Critical</p>
+                </div>
               </div>
             </TabsContent>
 
             {/* MAINTENANCE DASHBOARD */}
-            <TabsContent value="maintenance" className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Total Service Spend</span>
-                  <p className="text-2xl font-bold text-green-400 mt-1 font-mono">₹{totalSpend.toLocaleString("en-IN")}</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Due for Service</span>
-                  <p className="text-2xl font-bold text-amber-400 mt-1">1 Asset</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Vendor Performance</span>
-                  <p className="text-2xl font-bold text-emerald-400 mt-1">98.5%</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Active Work Orders</span>
-                  <p className="text-2xl font-bold text-foreground mt-1">{filteredMaintenance.length}</p>
-                </Card>
+            <TabsContent value="maintenance" className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Service Spend</span>
+                    <div className="icon-tile-emerald h-10 w-10">
+                      <IndianRupee className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-emerald-400 mt-3 font-mono tabular-nums">₹{totalSpend.toLocaleString("en-IN")}</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Due for Service</span>
+                    <div className="icon-tile-amber h-10 w-10">
+                      <Clock className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-amber-400 mt-3 font-headline">1 Asset</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Vendor SLA Score</span>
+                    <div className="icon-tile-blue h-10 w-10">
+                      <Award className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-blue-400 mt-3 font-headline tabular-nums">98.5%</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Work Orders</span>
+                    <div className="icon-tile-orange h-10 w-10">
+                      <Wrench className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-white mt-3 font-headline tabular-nums">{filteredMaintenance.length}</p>
+                </div>
               </div>
             </TabsContent>
 
             {/* HYDRO TEST DASHBOARD */}
-            <TabsContent value="hydro" className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Certified Hydro Tests</span>
-                  <p className="text-2xl font-bold text-cyan-400 mt-1">{filteredHydroTests.length}</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">Volumetric Stretch Pass Rate</span>
-                  <p className="text-2xl font-bold text-emerald-400 mt-1">100%</p>
-                </Card>
-                <Card className="p-4 border bg-card/60">
-                  <span className="text-xs text-muted-foreground">5-Year Overdue Cylinders</span>
-                  <p className="text-2xl font-bold text-red-400 mt-1">1 Cylinder</p>
-                </Card>
+            <TabsContent value="hydro" className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Certified Tests</span>
+                    <div className="icon-tile-cyan h-10 w-10">
+                      <Activity className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-cyan-400 mt-3 font-headline tabular-nums">{filteredHydroTests.length}</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Stretch Pass Rate</span>
+                    <div className="icon-tile-emerald h-10 w-10">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-emerald-400 mt-3 font-headline tabular-nums">100%</p>
+                </div>
+                <div className="stat-card-glow p-6 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">5-Year Overdue</span>
+                    <div className="icon-tile-red h-10 w-10">
+                      <AlertTriangle className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-extrabold text-red-400 mt-3 font-headline">1 Cylinder</p>
+                </div>
               </div>
             </TabsContent>
 
             {/* AUDIT READINESS DASHBOARD */}
-            <TabsContent value="audit" className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="p-5 border bg-card/60">
-                  <span className="text-xs font-bold text-muted-foreground uppercase">Audit Readiness Score</span>
-                  <h3 className="text-4xl font-extrabold text-foreground mt-2">{compliancePercentage}%</h3>
-                  <p className="text-xs text-emerald-400 mt-1 font-medium">Ready for Statutory BIS Inspection</p>
-                </Card>
-                <Card className="p-5 border bg-card/60">
-                  <span className="text-xs font-bold text-muted-foreground uppercase">Missing Inspection Records</span>
-                  <h3 className="text-4xl font-extrabold text-emerald-400 mt-2">0</h3>
-                  <p className="text-xs text-muted-foreground mt-1">100% logs accounted for</p>
-                </Card>
-                <Card className="p-5 border bg-card/60">
-                  <span className="text-xs font-bold text-muted-foreground uppercase">Missing Certificates</span>
-                  <h3 className="text-4xl font-extrabold text-emerald-400 mt-2">0</h3>
-                  <p className="text-xs text-muted-foreground mt-1">All certificates signed & archived</p>
-                </Card>
+            <TabsContent value="audit" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="apple-card p-6 lg:p-7 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Audit Readiness Score</span>
+                    <div className="icon-tile-emerald h-10 w-10">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <h3 className="text-4xl font-extrabold text-white mt-4 font-headline tabular-nums">{compliancePercentage}%</h3>
+                  <p className="text-sm text-emerald-400 mt-2 font-medium">Ready for Statutory BIS Inspection</p>
+                </div>
+                <div className="apple-card p-6 lg:p-7 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Missing Inspection Records</span>
+                    <div className="icon-tile-blue h-10 w-10">
+                      <CheckCircle2 className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <h3 className="text-4xl font-extrabold text-emerald-400 mt-4 font-headline tabular-nums">0</h3>
+                  <p className="text-sm text-slate-400 mt-2">100% digital logs accounted for</p>
+                </div>
+                <div className="apple-card p-6 lg:p-7 rounded-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Missing Certificates</span>
+                    <div className="icon-tile-purple h-10 w-10">
+                      <Award className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <h3 className="text-4xl font-extrabold text-emerald-400 mt-4 font-headline tabular-nums">0</h3>
+                  <p className="text-sm text-slate-400 mt-2">All certificates signed & archived</p>
+                </div>
               </div>
             </TabsContent>
           </Tabs>

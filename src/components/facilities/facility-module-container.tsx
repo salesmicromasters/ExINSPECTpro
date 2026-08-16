@@ -53,13 +53,10 @@ export function FacilityModuleContainer({
   const { currentRole } = useRole();
   const { filteredFacilitySubmissions } = useLocalStore();
 
-  // If technician, default to execution form or their submission history
-  // If admin/manager/auditor/executive, default to submissions review & approval console
   const defaultMode = currentRole === "technician" ? "form" : "submissions";
   const [viewMode, setViewMode] = useState<"submissions" | "form" | "grid">(defaultMode);
   const [activeSubModuleId, setActiveSubModuleId] = useState<string>(subModules[0]?.id || "");
 
-  // Update view mode if role changes
   useEffect(() => {
     if (currentRole === "technician") {
       setViewMode("form");
@@ -68,7 +65,6 @@ export function FacilityModuleContainer({
     }
   }, [currentRole]);
 
-  // Submissions count for this module
   const moduleSubmissions = filteredFacilitySubmissions.filter((s) => s.module === moduleType);
   const pendingCount = moduleSubmissions.filter((s) => s.status === "pending_review").length;
   const defectCount = moduleSubmissions.filter((s) => s.status === "flagged_defect").length;
@@ -82,19 +78,19 @@ export function FacilityModuleContainer({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:space-y-8">
       {/* Module Title Header & View Switcher */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-bold font-headline text-foreground">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.08]">
+        <div className="space-y-1">
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl sm:text-2xl font-bold font-headline text-white tracking-tight">
               {moduleTitle}
             </h2>
-            <Badge variant="outline" className="text-xs capitalize font-mono">
+            <span className="apple-pill bg-blue-500/10 text-blue-400 border-blue-500/25 uppercase font-mono text-[11px] font-bold">
               {moduleType}
-            </Badge>
+            </span>
           </div>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
             {moduleDescription}
           </p>
         </div>
@@ -102,20 +98,20 @@ export function FacilityModuleContainer({
         {/* View Mode Toggle Switcher */}
         <div className="flex items-center gap-2">
           <Tabs value={viewMode} onValueChange={(val) => setViewMode(val as any)}>
-            <TabsList className="h-9 p-1 bg-card border">
-              <TabsTrigger value="submissions" className="text-xs px-3 py-1 gap-1.5 font-medium">
-                <ListOrdered className="h-3.5 w-3.5 text-primary" />
+            <TabsList className="h-10 p-1 bg-white/[0.04] border border-white/[0.08] rounded-2xl shadow-xs backdrop-blur-xl">
+              <TabsTrigger value="submissions" className="text-xs sm:text-sm px-3.5 py-1.5 gap-2 font-medium rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs">
+                <ListOrdered className="h-4 w-4 text-blue-400" />
                 <span>
                   {isReviewer ? "Submissions & Approvals" : "Logged Submissions"}
                   {pendingCount > 0 && (
-                    <span className="ml-1 px-1.5 py-0.2 bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full text-[10px] font-mono">
+                    <span className="ml-1.5 px-2 py-0.5 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-mono font-bold">
                       {pendingCount}
                     </span>
                   )}
                 </span>
               </TabsTrigger>
-              <TabsTrigger value="form" className="text-xs px-3 py-1 gap-1.5 font-medium">
-                <Plus className="h-3.5 w-3.5 text-emerald-500" />
+              <TabsTrigger value="form" className="text-xs sm:text-sm px-3.5 py-1.5 gap-2 font-medium rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs">
+                <Plus className="h-4 w-4 text-emerald-400" />
                 <span>
                   {isTechnician ? "Execute Checklist" : "Fill On-Behalf"}
                 </span>
@@ -149,3 +145,4 @@ export function FacilityModuleContainer({
     </div>
   );
 }
+

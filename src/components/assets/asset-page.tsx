@@ -122,25 +122,27 @@ export function AssetPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:space-y-8">
       {/* Top Header & Action Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-headline tracking-tight text-foreground flex items-center gap-2.5">
-            <Building2 className="h-6 w-6 text-primary" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
+        <div className="space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-headline tracking-tight text-white flex items-center gap-3">
+            <div className="icon-tile-orange h-10 w-10">
+              <Building2 className="h-5 w-5" />
+            </div>
             Fire Extinguisher Asset Register
           </h1>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
             Complete BIS IS 2190 master registry with unique QR tagging, technical specifications, and lifecycle traceability.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Button 
             variant="outline" 
             size="sm" 
             onClick={() => setBulkQrOpen(true)}
-            className="h-9 gap-1.5 text-xs bg-card"
+            className="h-10 px-3.5 gap-2 text-xs sm:text-sm font-semibold bg-card border-border rounded-xl shadow-xs"
           >
             <Printer className="h-4 w-4 text-primary" /> Bulk QR Labels
           </Button>
@@ -149,7 +151,7 @@ export function AssetPage() {
             <Button 
               size="sm" 
               onClick={() => setAddModalOpen(true)}
-              className="h-9 gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
+              className="h-10 px-4 gap-2 text-xs sm:text-sm bg-primary text-white font-bold rounded-xl shadow-md hover:bg-primary/90"
             >
               <PlusCircle className="h-4 w-4" /> Register New Asset
             </Button>
@@ -158,63 +160,71 @@ export function AssetPage() {
       </div>
 
       {/* KPI Stats Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="stat-card-glow p-6 rounded-3xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Total Extinguishers</span>
-            <Flame className="h-4 w-4 text-primary" />
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Extinguishers</span>
+            <div className="icon-tile-orange h-10 w-10">
+              <Flame className="h-5 w-5" />
+            </div>
           </div>
-          <p className="text-2xl font-bold mt-1 text-foreground">{stats.total}</p>
-          <span className="text-[10px] text-muted-foreground">Across all site buildings</span>
-        </Card>
+          <p className="text-3xl font-extrabold mt-3 text-white font-headline tabular-nums">{stats.total}</p>
+          <span className="text-xs text-slate-400 mt-1 block">Across all multi-site buildings</span>
+        </div>
 
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
+        <div className="stat-card-glow p-6 rounded-3xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Active & Compliant</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active & Compliant</span>
+            <div className="icon-tile-emerald h-10 w-10">
+              <CheckCircle2 className="h-5 w-5" />
+            </div>
           </div>
-          <p className="text-2xl font-bold mt-1 text-emerald-400">{stats.active}</p>
-          <span className="text-[10px] text-emerald-500/80 font-medium">Ready for emergencies</span>
-        </Card>
+          <p className="text-3xl font-extrabold mt-3 text-emerald-400 font-headline tabular-nums">{stats.active}</p>
+          <span className="text-xs text-emerald-400 mt-1 block font-medium">Ready for emergencies</span>
+        </div>
 
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
+        <div className="stat-card-glow p-6 rounded-3xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Monthly Inspection Due</span>
-            <AlertTriangle className="h-4 w-4 text-amber-500" />
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Monthly Inspection Due</span>
+            <div className="icon-tile-amber h-10 w-10">
+              <AlertTriangle className="h-5 w-5" />
+            </div>
           </div>
-          <p className="text-2xl font-bold mt-1 text-amber-400">{stats.needsInspection}</p>
-          <span className="text-[10px] text-amber-500/80 font-medium">Needs field technician check</span>
-        </Card>
+          <p className="text-3xl font-extrabold mt-3 text-amber-400 font-headline tabular-nums">{stats.needsInspection}</p>
+          <span className="text-xs text-amber-300/80 mt-1 block">Needs field technician check</span>
+        </div>
 
-        <Card className="p-4 bg-card/60 backdrop-blur-xs border shadow-xs">
+        <div className="stat-card-glow p-6 rounded-3xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground font-medium">Under Maintenance</span>
-            <Building2 className="h-4 w-4 text-blue-500" />
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Under Maintenance</span>
+            <div className="icon-tile-blue h-10 w-10">
+              <Building2 className="h-5 w-5" />
+            </div>
           </div>
-          <p className="text-2xl font-bold mt-1 text-blue-400">{stats.underMaintenance}</p>
-          <span className="text-[10px] text-blue-400/80 font-medium">Service order in progress</span>
-        </Card>
+          <p className="text-3xl font-extrabold mt-3 text-blue-400 font-headline tabular-nums">{stats.underMaintenance}</p>
+          <span className="text-xs text-blue-300/80 mt-1 block">Service order in progress</span>
+        </div>
       </div>
 
       {/* Filter & Search Bar */}
-      <Card className="p-3 bg-card/40">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+      <div className="apple-card p-4 sm:p-5 rounded-3xl">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div className="sm:col-span-5 relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
             <Input 
               placeholder="Search Tag, Unique ID, Serial #, Building, Zone..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 h-9 text-xs"
+              className="pl-10 h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20"
             />
           </div>
 
           <div className="sm:col-span-3">
             <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
                 <SelectItem value="ALL">All Extinguisher Types</SelectItem>
                 <SelectItem value="abc_powder">ABC Dry Chemical</SelectItem>
                 <SelectItem value="co2">CO2 Carbon Dioxide</SelectItem>
@@ -227,10 +237,10 @@ export function AssetPage() {
 
           <div className="sm:col-span-3">
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
                 <SelectItem value="ALL">All Statuses</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
                 <SelectItem value="needs_inspection">Inspection Due</SelectItem>
@@ -242,64 +252,64 @@ export function AssetPage() {
 
           <div className="sm:col-span-1 flex justify-end">
             <Button 
-              variant="ghost" 
+              variant="outline" 
               size="sm" 
               onClick={() => {
                 setSearchQuery("");
                 setTypeFilter("ALL");
                 setStatusFilter("ALL");
               }}
-              className="h-9 w-full sm:w-auto text-xs text-muted-foreground hover:text-foreground"
+              className="h-10 w-full sm:w-10 rounded-xl bg-white/[0.03] border-white/[0.08] text-slate-400 hover:text-white"
               title="Reset Filters"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-4 w-4" />
             </Button>
           </div>
         </div>
-      </Card>
+      </div>
 
       {/* Asset Table */}
-      <Card className="overflow-hidden border bg-card/60 shadow-xs">
+      <div className="apple-card rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-muted/50">
-              <TableRow>
-                <TableHead className="text-xs font-bold">Asset Tag & ID</TableHead>
-                <TableHead className="text-xs font-bold">Name & Specs</TableHead>
-                <TableHead className="text-xs font-bold">Type & Capacity</TableHead>
-                <TableHead className="text-xs font-bold">Site & Location</TableHead>
-                <TableHead className="text-xs font-bold">Next Inspection</TableHead>
-                <TableHead className="text-xs font-bold">Status</TableHead>
-                <TableHead className="text-xs font-bold text-right">Actions</TableHead>
+            <TableHeader className="bg-white/[0.02]">
+              <TableRow className="border-white/[0.06]">
+                <TableHead className="text-xs font-bold uppercase text-slate-400 py-4 pl-6">Asset Tag & ID</TableHead>
+                <TableHead className="text-xs font-bold uppercase text-slate-400">Name & Specs</TableHead>
+                <TableHead className="text-xs font-bold uppercase text-slate-400">Type & Capacity</TableHead>
+                <TableHead className="text-xs font-bold uppercase text-slate-400">Site & Location</TableHead>
+                <TableHead className="text-xs font-bold uppercase text-slate-400">Next Inspection</TableHead>
+                <TableHead className="text-xs font-bold uppercase text-slate-400">Status</TableHead>
+                <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {displayAssets.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="h-32 text-center text-xs text-muted-foreground">
+                  <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
                     No fire extinguishers found matching your filters.
                   </TableCell>
                 </TableRow>
               ) : (
                 displayAssets.map((asset) => (
-                  <TableRow key={asset.id} className="hover:bg-muted/30 transition-colors">
+                  <TableRow key={asset.id} className="hover:bg-white/[0.03] border-white/[0.06] transition-colors">
                     {/* Tag & Unique ID */}
-                    <TableCell>
+                    <TableCell className="py-4 pl-6">
                       <div className="space-y-0.5">
-                        <span className="font-mono text-xs font-bold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
+                        <span className="font-mono text-xs font-bold text-primary px-2.5 py-1 rounded-md bg-primary/10 border border-primary/30">
                           {asset.assetTag}
                         </span>
-                        <p className="font-mono text-[10px] text-muted-foreground">{asset.uniqueAssetId}</p>
+                        <p className="font-mono text-xs text-slate-400 mt-1">{asset.uniqueAssetId}</p>
                       </div>
                     </TableCell>
 
                     {/* Name & Serial */}
                     <TableCell>
                       <div className="space-y-0.5">
-                        <p className="text-xs font-semibold text-foreground hover:text-primary cursor-pointer" onClick={() => handleOpenDetail(asset)}>
+                        <p className="text-sm font-semibold text-white hover:text-primary cursor-pointer transition-colors" onClick={() => handleOpenDetail(asset)}>
                           {asset.name}
                         </p>
-                        <p className="text-[10px] text-muted-foreground font-mono">SN: {asset.serialNumber}</p>
+                        <p className="text-xs text-slate-400 font-mono">SN: {asset.serialNumber}</p>
                       </div>
                     </TableCell>
 
@@ -307,27 +317,27 @@ export function AssetPage() {
                     <TableCell>
                       <div className="space-y-1">
                         {getTypeBadge(asset.type)}
-                        <p className="text-[11px] font-medium text-foreground">{asset.capacity}</p>
+                        <p className="text-xs font-semibold text-slate-200">{asset.capacity}</p>
                       </div>
                     </TableCell>
 
                     {/* Location */}
                     <TableCell>
-                      <div className="space-y-0.5 text-xs">
-                        <p className="font-medium text-foreground">{asset.location.building}</p>
-                        <p className="text-[10px] text-muted-foreground">{asset.location.floor} • {asset.location.zone}</p>
+                      <div className="space-y-0.5 text-sm">
+                        <p className="font-medium text-white">{asset.location.building}</p>
+                        <p className="text-xs text-slate-400">{asset.location.floor} • {asset.location.zone}</p>
                       </div>
                     </TableCell>
 
                     {/* Next Inspection */}
                     <TableCell>
                       <div className="space-y-0.5">
-                        <p className={`font-mono text-xs font-semibold ${
+                        <p className={`font-mono text-xs font-bold ${
                           new Date(asset.nextInspectionDue || "") < new Date() ? "text-red-400" : "text-emerald-400"
                         }`}>
                           {asset.nextInspectionDue || "2026-09-10"}
                         </p>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-slate-400">
                           {new Date(asset.nextInspectionDue || "") < new Date() ? "Overdue" : "Scheduled"}
                         </span>
                       </div>
@@ -339,12 +349,12 @@ export function AssetPage() {
                     </TableCell>
 
                     {/* Action Buttons */}
-                    <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-1.5">
+                    <TableCell className="text-right pr-6">
+                      <div className="flex items-center justify-end gap-2">
                         <Button 
-                          variant="ghost" 
+                          variant="outline" 
                           size="icon" 
-                          className="h-7 w-7 text-primary hover:bg-primary/10"
+                          className="h-8 w-8 text-primary border-white/[0.1] bg-white/[0.03] hover:bg-primary/10 rounded-xl"
                           onClick={() => setQrModalAsset(asset)}
                           title="Generate QR Label"
                         >
@@ -354,10 +364,10 @@ export function AssetPage() {
                         <Button 
                           variant="outline" 
                           size="sm" 
-                          className="h-7 px-2 text-xs gap-1"
+                          className="h-8 px-3 text-xs font-semibold gap-1.5 rounded-xl bg-white/[0.04] border-white/[0.1] hover:border-primary/50 text-slate-200"
                           onClick={() => handleOpenDetail(asset)}
                         >
-                          <Eye className="h-3.5 w-3.5" /> Details
+                          <Eye className="h-3.5 w-3.5 text-primary" /> Details
                         </Button>
                       </div>
                     </TableCell>
@@ -367,7 +377,7 @@ export function AssetPage() {
             </TableBody>
           </Table>
         </div>
-      </Card>
+      </div>
 
       {/* Asset Detail Drawer */}
       <AssetDetailDrawer 
