@@ -58,6 +58,7 @@ import { SecurityTab } from "./security-tab";
 import { HousekeepingTab } from "./housekeeping-tab";
 import { GeneralAdminTab } from "./general-admin-tab";
 import { FireProtectionTab } from "./fire-protection-tab";
+import { DragScrollContainer } from "@/components/ui/drag-scroll-container";
 
 const MONTHLY_TREND = [
   { month: "Jan", compliance: 88, inspections: 40 },
@@ -178,9 +179,9 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Main Operational Modules Switcher Tabs */}
+      {/* Main Operational Modules Switcher Tabs with Mouse Drag Scroll */}
       <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="w-full min-w-0 max-w-full space-y-5 lg:space-y-6">
-        <div className="overflow-x-auto pb-1.5 -mx-1 px-1 no-scrollbar w-full max-w-full">
+        <DragScrollContainer className="pb-1.5 -mx-1 px-1">
           <TabsList className="flex w-max xl:w-full h-auto p-1.5 bg-white/[0.03] border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-md gap-1.5">
             <TabsTrigger value="analytics" className="text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-4 gap-1.5 sm:gap-2 font-semibold rounded-xl data-[state=active]:bg-white/[0.1] data-[state=active]:text-white data-[state=active]:shadow-xs data-[state=active]:border data-[state=active]:border-white/20 transition-all shrink-0">
               <BarChart3 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-400" />
@@ -215,7 +216,7 @@ export function DashboardPage() {
               <span>Fire Systems</span>
             </TabsTrigger>
           </TabsList>
-        </div>
+        </DragScrollContainer>
 
         {/* 1. SAFETY & POWER BI ANALYTICS (6 VIEWS) */}
         <TabsContent value="analytics" className="space-y-5 lg:space-y-6 w-full min-w-0 max-w-full">

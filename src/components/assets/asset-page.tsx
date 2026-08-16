@@ -31,6 +31,7 @@ import { AssetDetailDrawer } from "@/components/assets/asset-detail-drawer";
 import { AddAssetModal } from "@/components/assets/add-asset-modal";
 import { QRGeneratorModal } from "@/components/qr/qr-generator-modal";
 import { BulkQRModal } from "@/components/qr/bulk-qr-modal";
+import { DragScrollContainer } from "@/components/ui/drag-scroll-container";
 import type { Asset } from "@/lib/types";
 import { useRouter } from "next/navigation";
 
@@ -346,9 +347,9 @@ export function AssetPage() {
         )}
       </div>
 
-      {/* Desktop / Tablet Asset Table (Hidden on mobile) */}
+      {/* Desktop / Tablet Asset Table (Hidden on mobile) with Mouse Drag Scroll */}
       <div className="hidden md:block apple-card rounded-3xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <DragScrollContainer>
           <Table>
             <TableHeader className="bg-white/[0.02]">
               <TableRow className="border-white/[0.06]">
@@ -399,18 +400,21 @@ export function AssetPage() {
                       </div>
                     </TableCell>
 
-                    {/* Location */}
+                    {/* Site & Location */}
                     <TableCell>
-                      <div className="space-y-0.5 text-sm">
-                        <p className="font-medium text-white">{asset.location.building}</p>
-                        <p className="text-xs text-slate-400">{asset.location.floor} • {asset.location.zone}</p>
+                      <div className="space-y-0.5">
+                        <p className="text-sm text-white font-medium">{asset.location.siteName}</p>
+                        <span className="text-xs text-slate-400 flex items-center gap-1">
+                          <MapPin className="h-3 w-3 text-slate-400" />
+                          {asset.location.building}, {asset.location.floor} ({asset.location.zone})
+                        </span>
                       </div>
                     </TableCell>
 
                     {/* Next Inspection */}
                     <TableCell>
                       <div className="space-y-0.5">
-                        <p className={`font-mono text-xs font-bold ${
+                        <p className={`text-xs font-mono font-bold ${
                           new Date(asset.nextInspectionDue || "") < new Date() ? "text-red-400" : "text-emerald-400"
                         }`}>
                           {asset.nextInspectionDue || "2026-09-10"}
@@ -454,7 +458,7 @@ export function AssetPage() {
               )}
             </TableBody>
           </Table>
-        </div>
+        </DragScrollContainer>
       </div>
 
       {/* Asset Detail Drawer */}

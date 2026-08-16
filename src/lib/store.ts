@@ -1715,9 +1715,77 @@ export function useLocalStore() {
     state.activeJurisdictionId || "IND-KA-BLR"
   );
 
+  const addJurisdiction = (newJ: JurisdictionRule, currentUser: string = "Vikram Sharma", currentRole: string = "Admin") => {
+    const list = globalStoreState.jurisdictions || GLOBAL_JURISDICTIONS;
+    const updated = [...list.filter(j => j.id !== newJ.id), newJ];
+    const auditEntry: AuditLogEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp: new Date().toISOString().replace("T", " ").substring(0, 16),
+      userName: currentUser,
+      userRole: currentRole,
+      action: "CREATE_ASSET",
+      entityType: "settings",
+      entityId: newJ.id,
+      details: `Onboarded new country/jurisdiction ${newJ.country} (${newJ.provinceOrState}) under AHJ ${newJ.ahj.code}.`
+    };
+    globalStoreState = {
+      ...globalStoreState,
+      jurisdictions: updated,
+      auditLogs: [auditEntry, ...globalStoreState.auditLogs]
+    };
+    notifyListeners();
+    return newJ;
+  };
+
+  const addSite = (newSite: SiteLocation, currentUser: string = "Vikram Sharma", currentRole: string = "Admin") => {
+    const updated = [...globalStoreState.sites.filter(s => s.id !== newSite.id), newSite];
+    const auditEntry: AuditLogEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp: new Date().toISOString().replace("T", " ").substring(0, 16),
+      userName: currentUser,
+      userRole: currentRole,
+      action: "CREATE_ASSET",
+      entityType: "settings",
+      entityId: newSite.id,
+      details: `Onboarded new facility site ${newSite.name} (${newSite.code}) in ${newSite.city}, ${newSite.country}.`
+    };
+    globalStoreState = {
+      ...globalStoreState,
+      sites: updated,
+      auditLogs: [auditEntry, ...globalStoreState.auditLogs]
+    };
+    notifyListeners();
+    return newSite;
+  };
+
+  const addBuilding = (siteId: string, buildingName: string, currentUser: string = "Vikram Sharma", currentRole: string = "Admin") => {
+    const updatedSites = globalStoreState.sites.map(s => {
+      if (s.id === siteId && !s.buildings.includes(buildingName)) {
+        return { ...s, buildings: [...s.buildings, buildingName] };
+      }
+      return s;
+    });
+    const auditEntry: AuditLogEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp: new Date().toISOString().replace("T", " ").substring(0, 16),
+      userName: currentUser,
+      userRole: currentRole,
+      action: "CREATE_ASSET",
+      entityType: "settings",
+      entityId: siteId,
+      details: `Added new building ${buildingName} to site ${siteId}.`
+    };
+    globalStoreState = {
+      ...globalStoreState,
+      sites: updatedSites,
+      auditLogs: [auditEntry, ...globalStoreState.auditLogs]
+    };
+    notifyListeners();
+  };
+
   return {
     ...state,
-    jurisdictions: GLOBAL_JURISDICTIONS,
+    jurisdictions: globalStoreState.jurisdictions || GLOBAL_JURISDICTIONS,
     activeJurisdiction,
     filteredAssets,
     filteredInspections,
@@ -1737,6 +1805,9 @@ export function useLocalStore() {
     setSelectedSite,
     setActiveJurisdictionId,
     setActiveJurisdiction: setActiveJurisdictionId,
+    addJurisdiction,
+    addSite,
+    addBuilding,
     syncLiveStandards,
     toggleOfflineMode,
     markNotificationRead,

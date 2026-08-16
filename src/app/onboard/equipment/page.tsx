@@ -1,8 +1,7 @@
-
 import { AppSidebar } from "@/components/layout/sidebar";
 import { AppHeader } from "@/components/layout/header";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
-import { OnboardEquipmentPage } from "@/components/onboard/onboard-equipment-page";
+import { EnterpriseOnboardingHub } from "@/components/onboard/enterprise-onboarding-hub";
 
 export default function OnboardEquipment() {
   return (
@@ -10,8 +9,8 @@ export default function OnboardEquipment() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-6">
-          <OnboardEquipmentPage />
+        <main className="p-3 sm:p-4 lg:p-6 min-w-0 w-full max-w-full overflow-x-hidden">
+          <EnterpriseOnboardingHub />
         </main>
       </SidebarInset>
     </SidebarProvider>

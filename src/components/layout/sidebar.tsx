@@ -347,64 +347,27 @@ export function AppSidebar() {
         </SidebarGroup>
 
         {/* Multi-Site Onboarding (Admin / Managers) */}
+        {/* Multi-Site Onboarding (Admin / Managers) */}
         {!isTechnician && !isAuditor && !isExecutive && (
           <SidebarGroup>
             <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5">
-              Multi-Site Hierarchy
+              Provisioning & Setup
             </SidebarGroupLabel>
             <SidebarMenu>
-              <Collapsible open={onboardOpen} onOpenChange={setOnboardOpen}>
-                <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton className="h-10 px-3 rounded-xl text-sm font-semibold hover:bg-white/[0.04]">
-                      <div className="h-7 w-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
-                        <Layers className="h-4 w-4" />
-                      </div>
-                      <span>Facility Onboarding</span>
-                      <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", onboardOpen && "rotate-180")} />
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
-                </SidebarMenuItem>
-                <CollapsibleContent>
-                  <SidebarMenuSub className="ml-5 pl-3 border-l border-white/[0.08] space-y-1 my-1">
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/country" onClick={handleNavClick}><Landmark className="h-3.5 w-3.5 text-slate-400" />Country</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/city" onClick={handleNavClick}><MapPin className="h-3.5 w-3.5 text-slate-400" />City</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/facility" onClick={handleNavClick}><Building className="h-3.5 w-3.5 text-slate-400" />Facility Site</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/building" onClick={handleNavClick}><Building2 className="h-3.5 w-3.5 text-slate-400" />Building</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/floor" onClick={handleNavClick}><Layers2 className="h-3.5 w-3.5 text-slate-400" />Floor</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/room" onClick={handleNavClick}><LayoutGrid className="h-3.5 w-3.5 text-slate-400" />Room / Zone</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/user" onClick={handleNavClick}><User className="h-3.5 w-3.5 text-slate-400" />User & Roles</Link>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                  </SidebarMenuSub>
-                </CollapsibleContent>
-              </Collapsible>
+              <SidebarMenuItem>
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname === "/onboard"}
+                  className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-indigo-500/[0.12] data-[active=true]:text-indigo-400 data-[active=true]:border data-[active=true]:border-indigo-500/30 data-[active=true]:shadow-xs"
+                >
+                  <Link href="/onboard" onClick={handleNavClick} className="flex items-center gap-3">
+                    <div className="h-7 w-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                      <Layers className="h-4 w-4" />
+                    </div>
+                    <span>Enterprise Onboarding Hub</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
         )}

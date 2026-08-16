@@ -1,8 +1,7 @@
-
 import { AppSidebar } from "@/components/layout/sidebar";
 import { AppHeader } from "@/components/layout/header";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
-import { OnboardCountryPage } from "@/components/onboard/onboard-country-page";
+import { EnterpriseOnboardingHub } from "@/components/onboard/enterprise-onboarding-hub";
 
 export default function OnboardCountry() {
   return (
@@ -10,8 +9,8 @@ export default function OnboardCountry() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-6">
-          <OnboardCountryPage />
+        <main className="p-3 sm:p-4 lg:p-6 min-w-0 w-full max-w-full overflow-x-hidden">
+          <EnterpriseOnboardingHub />
         </main>
       </SidebarInset>
     </SidebarProvider>
