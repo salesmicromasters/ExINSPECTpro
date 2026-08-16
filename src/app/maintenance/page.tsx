@@ -120,7 +120,7 @@ export default function MaintenancePage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
@@ -219,71 +219,73 @@ export default function MaintenancePage() {
               </div>
             </CardHeader>
 
-            <Table>
-              <TableHeader className="bg-slate-900/80">
-                <TableRow className="border-border/60">
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Work Order #</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Service Type</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Assigned Vendor & Tech</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Cost (INR)</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Workflow Stage</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {displayList.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
-                      No maintenance work orders found.
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table className="min-w-[750px]">
+                <TableHeader className="bg-slate-900/80">
+                  <TableRow className="border-border/60">
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5 pl-6">Work Order #</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Service Type</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Assigned Vendor & Tech</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Cost (INR)</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Workflow Stage</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Actions</TableHead>
                   </TableRow>
-                ) : (
-                  displayList.map((wo) => {
-                    const stageConfig = STAGES.find(s => s.stage === wo.workflowStage) || STAGES[0];
-                    return (
-                      <TableRow key={wo.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
-                        <TableCell className="py-4">
-                          <span className="font-mono text-sm font-bold text-primary">{wo.workOrderNumber}</span>
-                        </TableCell>
-                        <TableCell>
-                          <div>
-                            <span className="font-mono text-xs font-bold text-slate-400">[{wo.assetTag}]</span>
-                            <p className="text-sm font-semibold text-white">{wo.assetName}</p>
-                          </div>
-                        </TableCell>
-                        <TableCell className="capitalize text-xs sm:text-sm text-slate-300">
-                          {wo.serviceType.replace("_", " ")}
-                        </TableCell>
-                        <TableCell className="text-xs sm:text-sm">
-                          <p className="font-medium text-white">{wo.vendorName}</p>
-                          <p className="text-xs text-slate-400">Tech: {wo.technicianAssigned}</p>
-                        </TableCell>
-                        <TableCell className="font-mono text-sm font-bold text-emerald-400">
-                          ₹{wo.serviceCost.toLocaleString("en-IN")}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className={`text-xs uppercase font-bold px-2.5 py-0.5 ${stageConfig.color}`}>
-                            {stageConfig.label}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-right pr-6">
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="h-7 px-2 text-xs gap-1"
-                        onClick={() => setSelectedWO(wo)}
-                      >
-                        <Eye className="h-3.5 w-3.5" /> View Stepper
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
-      </Card>
+                </TableHeader>
+                <TableBody>
+                  {displayList.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
+                        No maintenance work orders found.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    displayList.map((wo) => {
+                      const stageConfig = STAGES.find(s => s.stage === wo.workflowStage) || STAGES[0];
+                      return (
+                        <TableRow key={wo.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                          <TableCell className="py-4 pl-6">
+                            <span className="font-mono text-sm font-bold text-primary">{wo.workOrderNumber}</span>
+                          </TableCell>
+                          <TableCell>
+                            <div>
+                              <span className="font-mono text-xs font-bold text-slate-400">[{wo.assetTag}]</span>
+                              <p className="text-sm font-semibold text-white">{wo.assetName}</p>
+                            </div>
+                          </TableCell>
+                          <TableCell className="capitalize text-xs sm:text-sm text-slate-300">
+                            {wo.serviceType.replace("_", " ")}
+                          </TableCell>
+                          <TableCell className="text-xs sm:text-sm">
+                            <p className="font-medium text-white">{wo.vendorName}</p>
+                            <p className="text-xs text-slate-400">Tech: {wo.technicianAssigned}</p>
+                          </TableCell>
+                          <TableCell className="font-mono text-sm font-bold text-emerald-400">
+                            ₹{wo.serviceCost.toLocaleString("en-IN")}
+                          </TableCell>
+                          <TableCell>
+                            <Badge variant="outline" className={`text-xs uppercase font-bold px-2.5 py-0.5 ${stageConfig.color}`}>
+                              {stageConfig.label}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-right pr-6">
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="h-8 px-3 text-xs gap-1 rounded-xl bg-white/[0.04] border-white/[0.1] hover:border-primary/50 text-slate-200"
+                              onClick={() => setSelectedWO(wo)}
+                            >
+                              <Eye className="h-3.5 w-3.5" /> Stepper
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+          </Card>
 
       {/* 6-Stage Workflow Modal Detail */}
       {selectedWO && (

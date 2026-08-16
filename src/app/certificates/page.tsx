@@ -33,7 +33,7 @@ export default function CertificatesPage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
@@ -105,67 +105,69 @@ export default function CertificatesPage() {
               </div>
             </CardHeader>
 
-            <Table>
-              <TableHeader className="bg-slate-900/80">
-                <TableRow className="border-border/60">
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Certificate #</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher Asset</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Standard</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Issued By & Approver</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Issue Date</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Validity Expiry</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {displayCerts.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
-                      No certificates found matching your search.
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table className="min-w-[750px]">
+                <TableHeader className="bg-slate-900/80">
+                  <TableRow className="border-border/60">
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5 pl-6">Certificate #</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher Asset</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Standard</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Issued By & Approver</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Issue Date</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Validity Expiry</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Actions</TableHead>
                   </TableRow>
-                ) : (
-                  displayCerts.map((cert) => (
-                    <TableRow key={cert.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
-                      <TableCell className="py-4">
-                        <span className="font-mono text-sm font-bold text-yellow-400 bg-yellow-500/10 px-2.5 py-1 rounded-md border border-yellow-500/30">
-                          {cert.certificateNumber}
-                        </span>
-                      </TableCell>
-                      <TableCell>
-                        <div>
-                          <span className="font-mono text-xs text-slate-400 font-bold">[{cert.assetTag}]</span>
-                          <p className="text-sm font-semibold text-white">{cert.assetName}</p>
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-mono text-xs sm:text-sm text-slate-300">
-                        {cert.complianceStandard}
-                      </TableCell>
-                      <TableCell className="text-xs sm:text-sm">
-                        <p className="font-medium text-white">{cert.issuedBy}</p>
-                        <p className="text-xs text-slate-400">Appr: {cert.approvedBy}</p>
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-slate-400">
-                        {cert.issueDate}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs font-bold text-emerald-400">
-                        {cert.expiryDate}
-                      </TableCell>
-                      <TableCell className="text-right pr-6">
-                        <Button 
-                          size="sm" 
-                          variant="outline" 
-                          className="h-8 px-3 text-xs font-semibold gap-1.5 rounded-lg hover:border-primary hover:text-primary"
-                          onClick={() => setSelectedCert(cert)}
-                        >
-                          <Eye className="h-3.5 w-3.5" /> View & Print
-                        </Button>
+                </TableHeader>
+                <TableBody>
+                  {displayCerts.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
+                        No certificates found matching your search.
                       </TableCell>
                     </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+                  ) : (
+                    displayCerts.map((cert) => (
+                      <TableRow key={cert.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                        <TableCell className="py-4 pl-6">
+                          <span className="font-mono text-sm font-bold text-yellow-400 bg-yellow-500/10 px-2.5 py-1 rounded-md border border-yellow-500/30">
+                            {cert.certificateNumber}
+                          </span>
+                        </TableCell>
+                        <TableCell>
+                          <div>
+                            <span className="font-mono text-xs text-slate-400 font-bold">[{cert.assetTag}]</span>
+                            <p className="text-sm font-semibold text-white">{cert.assetName}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="font-mono text-xs sm:text-sm text-slate-300">
+                          {cert.complianceStandard}
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm">
+                          <p className="font-medium text-white">{cert.issuedBy}</p>
+                          <p className="text-xs text-slate-400">Appr: {cert.approvedBy}</p>
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-slate-400">
+                          {cert.issueDate}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs font-bold text-emerald-400">
+                          {cert.expiryDate}
+                        </TableCell>
+                        <TableCell className="text-right pr-6">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="h-8 px-3 text-xs font-semibold gap-1.5 rounded-xl bg-white/[0.04] border-white/[0.1] hover:border-primary/50 text-slate-200"
+                            onClick={() => setSelectedCert(cert)}
+                          >
+                            <Eye className="h-3.5 w-3.5" /> View & Print
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </div>
           </Card>
 
           {/* Certificate Viewer Modal */}

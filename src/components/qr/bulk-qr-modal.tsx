@@ -21,18 +21,18 @@ export function BulkQRModal({ open, onOpenChange }: BulkQRModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto p-6 bg-card">
-        <DialogHeader>
-          <DialogTitle className="flex items-center justify-between">
-            <span className="flex items-center gap-2">
+      <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto p-4 sm:p-6 bg-card">
+        <DialogHeader className="space-y-3 border-b pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <DialogTitle className="flex items-center gap-2 text-base sm:text-lg">
               <QrCode className="h-5 w-5 text-primary" />
               Bulk Asset QR Sticker Sheet ({filteredAssets.length} Assets)
-            </span>
-            <Button size="sm" onClick={handlePrint} className="mr-6">
+            </DialogTitle>
+            <Button size="sm" onClick={handlePrint} className="w-full sm:w-auto font-semibold">
               <Printer className="h-4 w-4 mr-1.5" /> Print All Labels
             </Button>
-          </DialogTitle>
-          <DialogDescription>
+          </div>
+          <DialogDescription className="text-xs">
             Printable 2x3 grid label format compliant with standard Avery / industrial vinyl sticker paper.
           </DialogDescription>
         </DialogHeader>

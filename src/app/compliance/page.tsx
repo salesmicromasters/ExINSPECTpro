@@ -70,7 +70,7 @@ export default function CompliancePage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
@@ -153,7 +153,7 @@ export default function CompliancePage() {
 
               <div className="h-56 sm:h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={COMPLIANCE_TREND_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <AreaChart data={COMPLIANCE_TREND_DATA} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
                     <defs>
                       <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#10b981" stopOpacity={0.4}/>
@@ -161,8 +161,8 @@ export default function CompliancePage() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
-                    <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#94a3b8' }} />
-                    <YAxis domain={[75, 100]} tick={{ fontSize: 12, fill: '#94a3b8' }} />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                    <YAxis domain={[75, 100]} tick={{ fontSize: 11, fill: '#94a3b8' }} />
                     <Tooltip 
                       contentStyle={{ backgroundColor: '#070A12', borderColor: '#334155', borderRadius: '12px', fontSize: '13px', color: '#fff' }}
                     />
@@ -180,32 +180,34 @@ export default function CompliancePage() {
                 <CardTitle className="text-base font-bold text-white font-headline">BIS Standard Clause Breakdown</CardTitle>
                 <CardDescription className="text-xs text-slate-400">Statutory verification against IS 2190 & IS 15683 protocols.</CardDescription>
               </CardHeader>
-              <Table>
-                <TableHeader className="bg-slate-900/80">
-                  <TableRow className="border-border/60">
-                    <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Clause & Protocol</TableHead>
-                    <TableHead className="text-xs font-bold uppercase text-slate-400">Scope Description</TableHead>
-                    <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Adherence</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {BIS_CLAUSES.map((item, idx) => (
-                    <TableRow key={idx} className="hover:bg-slate-800/40 border-border/60 transition-colors">
-                      <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary py-4">
-                        {item.clause}
-                      </TableCell>
-                      <TableCell className="text-xs sm:text-sm text-white font-medium">
-                        {item.title}
-                      </TableCell>
-                      <TableCell className="text-right pr-6">
-                        <Badge variant="outline" className="text-xs uppercase font-mono font-bold text-emerald-400 bg-emerald-500/15 border-emerald-500/30 px-2.5 py-0.5">
-                          {item.score}
-                        </Badge>
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table className="min-w-[450px]">
+                  <TableHeader className="bg-slate-900/80">
+                    <TableRow className="border-border/60">
+                      <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5 pl-6">Clause & Protocol</TableHead>
+                      <TableHead className="text-xs font-bold uppercase text-slate-400">Scope Description</TableHead>
+                      <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Adherence</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {BIS_CLAUSES.map((item, idx) => (
+                      <TableRow key={idx} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                        <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary py-4 pl-6">
+                          {item.clause}
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm text-white font-medium">
+                          {item.title}
+                        </TableCell>
+                        <TableCell className="text-right pr-6">
+                          <Badge variant="outline" className="text-xs uppercase font-mono font-bold text-emerald-400 bg-emerald-500/15 border-emerald-500/30 px-2.5 py-0.5">
+                            {item.score}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </Card>
 
             {/* Exception Reporting & Overdue Assets */}
@@ -214,53 +216,55 @@ export default function CompliancePage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <CardTitle className="text-base font-bold text-red-400 flex items-center gap-2 font-headline">
-                      <AlertTriangle className="h-5 w-5 text-red-500" /> Non-Compliance & Exception Reports
+                      <AlertTriangle className="h-5 w-5 text-red-500 shrink-0" /> Non-Compliance & Exception Reports
                     </CardTitle>
                     <CardDescription className="text-xs text-slate-400">Assets requiring immediate field remediation.</CardDescription>
                   </div>
-                  <Badge variant="destructive" className="text-xs font-bold px-2.5 py-0.5">
+                  <Badge variant="destructive" className="text-xs font-bold px-2.5 py-0.5 shrink-0">
                     {overdueAssets.length} Exceptions
                   </Badge>
                 </div>
               </CardHeader>
-              <Table>
-                <TableHeader className="bg-slate-900/80">
-                  <TableRow className="border-border/60">
-                    <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Asset Tag</TableHead>
-                    <TableHead className="text-xs font-bold uppercase text-slate-400">Location</TableHead>
-                    <TableHead className="text-xs font-bold uppercase text-slate-400">Exception Issue</TableHead>
-                    <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Severity</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {overdueAssets.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={4} className="h-36 text-center text-sm text-slate-400">
-                        🎉 No active exceptions or overdue assets! Full compliance achieved.
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table className="min-w-[450px]">
+                  <TableHeader className="bg-slate-900/80">
+                    <TableRow className="border-border/60">
+                      <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5 pl-6">Asset Tag</TableHead>
+                      <TableHead className="text-xs font-bold uppercase text-slate-400">Location</TableHead>
+                      <TableHead className="text-xs font-bold uppercase text-slate-400">Exception Issue</TableHead>
+                      <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Severity</TableHead>
                     </TableRow>
-                  ) : (
-                    overdueAssets.map((asset) => (
-                      <TableRow key={asset.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
-                        <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary py-4">
-                          {asset.assetTag}
-                        </TableCell>
-                        <TableCell className="text-xs sm:text-sm text-slate-200">
-                          {asset.location.building} • {asset.location.floor}
-                        </TableCell>
-                        <TableCell className="text-xs sm:text-sm font-semibold text-red-400">
-                          Monthly Inspection Overdue
-                        </TableCell>
-                        <TableCell className="text-right pr-6">
-                          <Badge variant="outline" className="text-xs font-bold text-red-400 bg-red-500/15 border-red-500/30 px-2.5 py-0.5">
-                            CRITICAL
-                          </Badge>
+                  </TableHeader>
+                  <TableBody>
+                    {overdueAssets.length === 0 ? (
+                      <TableRow>
+                        <TableCell colSpan={4} className="h-36 text-center text-sm text-slate-400">
+                          🎉 No active exceptions or overdue assets! Full compliance achieved.
                         </TableCell>
                       </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
+                    ) : (
+                      overdueAssets.map((asset) => (
+                        <TableRow key={asset.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                          <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary py-4 pl-6">
+                            {asset.assetTag}
+                          </TableCell>
+                          <TableCell className="text-xs sm:text-sm text-slate-200">
+                            {asset.location.building} • {asset.location.floor}
+                          </TableCell>
+                          <TableCell className="text-xs sm:text-sm font-semibold text-red-400">
+                            Monthly Inspection Overdue
+                          </TableCell>
+                          <TableCell className="text-right pr-6">
+                            <Badge variant="outline" className="text-xs font-bold text-red-400 bg-red-500/15 border-red-500/30 px-2.5 py-0.5">
+                              CRITICAL
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
+                  </TableBody>
+                </Table>
+              </div>
             </Card>
           </div>
 

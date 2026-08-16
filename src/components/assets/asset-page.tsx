@@ -207,24 +207,24 @@ export function AssetPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="apple-card p-4 sm:p-5 rounded-3xl">
+      <div className="apple-card p-4 sm:p-5 rounded-2xl sm:rounded-3xl">
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div className="sm:col-span-5 relative">
             <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
             <Input 
-              placeholder="Search Tag, Unique ID, Serial #, Building, Zone..." 
+              placeholder="Search Tag, Serial #, Building, Zone..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20"
+              className="pl-10 h-10 text-xs sm:text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20"
             />
           </div>
 
           <div className="sm:col-span-3">
             <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
+              <SelectTrigger className="h-10 text-xs sm:text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
-              <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
+              <SelectContent className="text-xs sm:text-sm bg-[#0B0E17] border-white/[0.1]">
                 <SelectItem value="ALL">All Extinguisher Types</SelectItem>
                 <SelectItem value="abc_powder">ABC Dry Chemical</SelectItem>
                 <SelectItem value="co2">CO2 Carbon Dioxide</SelectItem>
@@ -237,10 +237,10 @@ export function AssetPage() {
 
           <div className="sm:col-span-3">
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="h-10 text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
+              <SelectTrigger className="h-10 text-xs sm:text-sm bg-white/[0.03] border-white/[0.08] rounded-xl hover:border-white/20">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
-              <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
+              <SelectContent className="text-xs sm:text-sm bg-[#0B0E17] border-white/[0.1]">
                 <SelectItem value="ALL">All Statuses</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
                 <SelectItem value="needs_inspection">Inspection Due</SelectItem>
@@ -263,13 +263,91 @@ export function AssetPage() {
               title="Reset Filters"
             >
               <RefreshCw className="h-4 w-4" />
+              <span className="sm:hidden ml-2 text-xs font-semibold">Reset</span>
             </Button>
           </div>
         </div>
       </div>
 
-      {/* Asset Table */}
-      <div className="apple-card rounded-3xl overflow-hidden">
+      {/* Mobile Card List (Visible on mobile screens) */}
+      <div className="block md:hidden space-y-3">
+        {displayAssets.length === 0 ? (
+          <div className="apple-card p-6 text-center text-sm text-slate-400 rounded-2xl">
+            No fire extinguishers found matching your filters.
+          </div>
+        ) : (
+          displayAssets.map((asset) => (
+            <div key={asset.id} className="apple-card p-4 rounded-2xl space-y-3 border border-white/[0.08]">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-primary px-2.5 py-0.5 rounded-md bg-primary/10 border border-primary/30">
+                      {asset.assetTag}
+                    </span>
+                    {getStatusBadge(asset.status)}
+                  </div>
+                  <h3 
+                    className="text-sm font-bold text-white hover:text-primary cursor-pointer transition-colors"
+                    onClick={() => handleOpenDetail(asset)}
+                  >
+                    {asset.name}
+                  </h3>
+                </div>
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 text-primary border-white/[0.1] bg-white/[0.03] hover:bg-primary/10 rounded-xl shrink-0"
+                  onClick={() => setQrModalAsset(asset)}
+                  title="Generate QR Label"
+                >
+                  <QrCode className="h-4 w-4" />
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-white/[0.06]">
+                <div>
+                  <span className="text-slate-400 block text-[11px]">Type & Capacity:</span>
+                  <div className="mt-1 flex items-center gap-1.5">
+                    {getTypeBadge(asset.type)}
+                    <span className="text-slate-200 font-semibold">{asset.capacity}</span>
+                  </div>
+                </div>
+                <div>
+                  <span className="text-slate-400 block text-[11px]">Location:</span>
+                  <span className="text-white font-medium block mt-1 truncate">
+                    {asset.location.building} ({asset.location.floor})
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] text-xs">
+                <div>
+                  <span className="text-slate-400 text-[11px] block">Next Inspection:</span>
+                  <span className={`font-mono font-bold text-xs ${
+                    new Date(asset.nextInspectionDue || "") < new Date() ? "text-red-400" : "text-emerald-400"
+                  }`}>
+                    {asset.nextInspectionDue || "2026-09-10"}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="h-8 px-3 text-xs font-semibold gap-1.5 rounded-xl bg-white/[0.04] border-white/[0.1] hover:border-primary/50 text-slate-200"
+                    onClick={() => handleOpenDetail(asset)}
+                  >
+                    <Eye className="h-3.5 w-3.5 text-primary" /> View Details
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop / Tablet Asset Table (Hidden on mobile) */}
+      <div className="hidden md:block apple-card rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader className="bg-white/[0.02]">

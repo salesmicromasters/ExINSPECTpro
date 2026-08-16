@@ -100,7 +100,7 @@ export default function HydroTestPage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
@@ -220,67 +220,69 @@ export default function HydroTestPage() {
               </div>
             </CardHeader>
 
-            <Table>
-              <TableHeader className="bg-slate-900/80">
-                <TableRow className="border-border/60">
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Test ID & Cert #</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Asset Tag</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Test Pressure</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Holding Duration</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Authorized Inspector</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Test Date</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Next Due</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Result</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {displayTests.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={8} className="h-36 text-center text-sm text-slate-400">
-                      No hydrostatic tests found matching your search.
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table className="min-w-[800px]">
+                <TableHeader className="bg-slate-900/80">
+                  <TableRow className="border-border/60">
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5 pl-6">Test ID & Cert #</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Asset Tag</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Test Pressure</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Holding Duration</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Authorized Inspector</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Test Date</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Next Due</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Result</TableHead>
                   </TableRow>
-                ) : (
-                  displayTests.map((test) => (
-                    <TableRow key={test.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
-                      <TableCell className="py-4">
-                        <div className="space-y-0.5">
-                          <span className="font-mono text-sm font-bold text-primary">{test.testId}</span>
-                          <p className="font-mono text-xs text-slate-400">{test.certificateNumber}</p>
-                        </div>
+                </TableHeader>
+                <TableBody>
+                  {displayTests.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={8} className="h-36 text-center text-sm text-slate-400">
+                        No hydrostatic tests found matching your search.
                       </TableCell>
-                      <TableCell>
-                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-primary/10 border border-primary/30 text-primary">
-                          {test.assetTag}
-                        </span>
-                      </TableCell>
-                      <TableCell className="font-mono text-sm font-bold text-cyan-400">
-                        {test.testPressureBar} bar
-                      </TableCell>
-                      <TableCell className="text-xs sm:text-sm font-mono text-slate-300">
-                        {test.holdingDurationMinutes} mins
-                      </TableCell>
-                      <TableCell className="text-xs sm:text-sm">
-                        <p className="font-medium text-white">{test.certifiedInspector}</p>
-                        <p className="text-xs text-slate-400 truncate max-w-[200px]">{test.testedByVendor}</p>
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-slate-400">
-                        {test.testDate}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs font-bold text-emerald-400">
-                    {test.nextHydroDue}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Badge variant="outline" className="text-[10px] uppercase font-bold text-emerald-400 bg-emerald-500/10 border-emerald-500/30">
-                      {test.result}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </Card>
+                    </TableRow>
+                  ) : (
+                    displayTests.map((test) => (
+                      <TableRow key={test.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                        <TableCell className="py-4 pl-6">
+                          <div className="space-y-0.5">
+                            <span className="font-mono text-sm font-bold text-primary">{test.testId}</span>
+                            <p className="font-mono text-xs text-slate-400">{test.certificateNumber}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-primary/10 border border-primary/30 text-primary">
+                            {test.assetTag}
+                          </span>
+                        </TableCell>
+                        <TableCell className="font-mono text-sm font-bold text-cyan-400">
+                          {test.testPressureBar} bar
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm font-mono text-slate-300">
+                          {test.holdingDurationMinutes} mins
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm">
+                          <p className="font-medium text-white">{test.certifiedInspector}</p>
+                          <p className="text-xs text-slate-400 truncate max-w-[200px]">{test.testedByVendor}</p>
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-slate-400">
+                          {test.testDate}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs font-bold text-emerald-400">
+                          {test.nextHydroDue}
+                        </TableCell>
+                        <TableCell className="text-right pr-6">
+                          <Badge variant="outline" className="text-xs uppercase font-bold text-emerald-400 bg-emerald-500/10 border-emerald-500/30 px-2.5 py-0.5">
+                            {test.result}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+          </Card>
 
       {/* Record Hydro Test Modal */}
       <Dialog open={createModalOpen} onOpenChange={setCreateModalOpen}>

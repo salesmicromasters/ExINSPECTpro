@@ -65,21 +65,21 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 flex h-16 lg:h-18 items-center gap-3 border-b border-white/[0.08] bg-[#05070D]/75 px-4 backdrop-blur-2xl lg:px-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)]">
-        <div className="md:hidden">
+      <header className="sticky top-0 z-20 flex h-14 sm:h-16 lg:h-18 items-center gap-1.5 sm:gap-3 border-b border-white/[0.08] bg-[#05070D]/85 px-2.5 sm:px-4 lg:px-7 backdrop-blur-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)] w-full max-w-full min-w-0">
+        <div className="md:hidden shrink-0">
           <SidebarTrigger />
         </div>
 
         {/* Site Switcher */}
-        <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-xl bg-blue-500/10 border border-blue-500/20 hidden sm:flex items-center justify-center text-blue-400">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+          <div className="h-8 w-8 rounded-xl bg-blue-500/10 border border-blue-500/20 hidden md:flex items-center justify-center text-blue-400 shrink-0">
             <Building2 className="h-4 w-4" />
           </div>
           <Select value={selectedSite} onValueChange={setSelectedSite}>
-            <SelectTrigger className="h-9 text-xs sm:text-sm font-medium w-[160px] sm:w-[250px] bg-white/[0.04] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] rounded-xl shadow-xs transition-all">
-              <SelectValue placeholder="Select Facility Site" />
+            <SelectTrigger className="h-8 sm:h-9 text-xs sm:text-sm font-medium w-[125px] xs:w-[150px] sm:w-[220px] md:w-[250px] bg-white/[0.04] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] rounded-xl shadow-xs transition-all truncate">
+              <SelectValue placeholder="Facility Site" />
             </SelectTrigger>
-            <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1] backdrop-blur-xl">
+            <SelectContent className="text-xs sm:text-sm bg-[#0B0E17] border-white/[0.1] backdrop-blur-xl max-w-[95vw]">
               <SelectItem value="ALL">🌐 Multi-Site Global Overview</SelectItem>
               {sites.map(s => (
                 <SelectItem key={s.id} value={s.id}>
@@ -91,13 +91,14 @@ export function AppHeader() {
         </div>
 
         {/* Action Controls & Role Persona Switcher */}
-        <div className="flex items-center gap-2.5 ml-auto">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 ml-auto shrink-0">
           {/* Quick QR Scanner Button */}
           <Button 
             variant="outline" 
             size="sm" 
-            className="h-9 gap-2 text-xs sm:text-sm font-semibold bg-white/[0.03] hover:bg-blue-500/10 border-white/[0.08] hover:border-blue-500/30 text-slate-200 hover:text-blue-300 rounded-xl transition-all shadow-xs"
+            className="h-8 sm:h-9 px-2 sm:px-3 gap-1.5 text-xs sm:text-sm font-semibold bg-white/[0.03] hover:bg-blue-500/10 border-white/[0.08] hover:border-blue-500/30 text-slate-200 hover:text-blue-300 rounded-xl transition-all shadow-xs"
             onClick={() => setQrScannerOpen(true)}
+            title="Scan QR Code"
           >
             <QrCode className="h-4 w-4 text-blue-400" />
             <span className="hidden sm:inline">Scan QR</span>
@@ -108,7 +109,7 @@ export function AppHeader() {
             variant="ghost"
             size="sm"
             onClick={toggleOfflineMode}
-            className={`h-8 gap-2 text-xs font-semibold px-3 rounded-full border transition-all ${
+            className={`h-8 gap-1.5 text-xs font-semibold px-2 sm:px-3 rounded-full border transition-all ${
               isOffline 
                 ? "bg-amber-500/15 border-amber-500/40 text-amber-300 animate-pulse" 
                 : "bg-emerald-500/10 border-emerald-500/25 text-emerald-300 hover:bg-emerald-500/15"
@@ -119,13 +120,13 @@ export function AppHeader() {
               <>
                 <WifiOff className="h-3.5 w-3.5 text-amber-400" />
                 <span className="hidden md:inline font-mono text-[11px]">
-                  Offline ({offlineQueueCount} queued)
+                  Offline ({offlineQueueCount})
                 </span>
               </>
             ) : (
               <>
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="hidden md:inline text-[11px] font-medium">Online Sync</span>
+                <span className="hidden md:inline text-[11px] font-medium">Sync</span>
               </>
             )}
           </Button>
@@ -137,7 +138,7 @@ export function AppHeader() {
           <Button 
             variant="ghost" 
             size="icon" 
-            className="h-9 w-9 text-slate-400 hover:text-slate-100 hover:bg-white/[0.05] hidden sm:flex rounded-xl"
+            className="h-8 sm:h-9 w-8 sm:w-9 text-slate-400 hover:text-slate-100 hover:bg-white/[0.05] hidden sm:flex rounded-xl"
             onClick={handleReset}
             title="Reset to Demo State"
           >
@@ -147,22 +148,22 @@ export function AppHeader() {
           {/* Role Persona Switcher Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9 lg:h-10 gap-2.5 pl-1.5 pr-3.5 rounded-full border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 shadow-xs transition-all">
-                <Avatar className="h-7 w-7 ring-1 ring-white/20">
+              <Button variant="outline" size="sm" className="h-8 sm:h-9 lg:h-10 gap-1.5 sm:gap-2.5 px-1.5 sm:pl-1.5 sm:pr-3.5 rounded-full border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 shadow-xs transition-all">
+                <Avatar className="h-6 w-6 sm:h-7 sm:h-7 ring-1 ring-white/20">
                   <AvatarImage src={roleConfig.avatar} />
                   <AvatarFallback className="font-bold text-xs bg-primary/20 text-primary">{roleConfig.fallback}</AvatarFallback>
                 </Avatar>
-                <div className="flex flex-col items-start text-left">
-                  <span className="text-xs sm:text-sm font-semibold leading-tight truncate max-w-[110px] sm:max-w-[140px] text-slate-200">
+                <div className="hidden sm:flex flex-col items-start text-left">
+                  <span className="text-xs sm:text-sm font-semibold leading-tight truncate max-w-[90px] md:max-w-[130px] text-slate-200">
                     {roleConfig.badge}
                   </span>
                 </div>
                 <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-84 p-2.5 bg-[#0B0E17]/95 border-white/[0.1] backdrop-blur-2xl shadow-2xl rounded-2xl">
+            <DropdownMenuContent align="end" className="w-[290px] sm:w-84 p-2.5 bg-[#0B0E17]/95 border-white/[0.1] backdrop-blur-2xl shadow-2xl rounded-2xl max-w-[95vw]">
               <DropdownMenuLabel className="font-semibold text-sm flex items-center justify-between">
-                <span className="text-white font-headline">Active User Persona</span>
+                <span className="text-white font-headline">Active Persona</span>
                 <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/30 font-mono px-2 py-0.5">
                   {roleConfig.badge}
                 </Badge>
@@ -171,19 +172,19 @@ export function AppHeader() {
               <DropdownMenuSeparator className="bg-white/[0.08]" />
 
               <DropdownMenuLabel className="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">
-                Switch Role (Demo Simulator):
+                Switch Role (Demo):
               </DropdownMenuLabel>
               <DropdownMenuRadioGroup value={currentRole} onValueChange={(val) => handleRoleChange(val as UserRole)}>
                 {(Object.keys(USER_ROLES) as UserRole[]).map((r) => {
                   const rc = USER_ROLES[r];
                   return (
-                    <DropdownMenuRadioItem key={r} value={r} className="cursor-pointer py-2.5 items-start gap-3 rounded-xl hover:bg-white/[0.06] transition-colors">
-                      <Avatar className="h-8 w-8 mt-0.5 border border-white/[0.1]">
+                    <DropdownMenuRadioItem key={r} value={r} className="cursor-pointer py-2 items-start gap-2.5 rounded-xl hover:bg-white/[0.06] transition-colors">
+                      <Avatar className="h-7 w-7 mt-0.5 border border-white/[0.1] shrink-0">
                         <AvatarImage src={rc.avatar} />
                         <AvatarFallback>{rc.fallback}</AvatarFallback>
                       </Avatar>
-                      <div className="flex flex-col">
-                        <span className="text-xs font-bold text-white">{rc.name}</span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-xs font-bold text-white truncate">{rc.name}</span>
                         <span className="text-[11px] text-primary font-medium">{rc.badge} • {rc.department}</span>
                         <span className="text-[10px] text-slate-400 mt-0.5 line-clamp-1">{rc.description}</span>
                       </div>

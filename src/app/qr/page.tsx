@@ -28,7 +28,7 @@ export default function QRHubPage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-3xl font-extrabold font-headline tracking-tight text-white flex items-center gap-3">
@@ -177,9 +177,9 @@ export default function QRHubPage() {
                     </Badge>
                   </div>
 
-                  <div className="grid grid-cols-5 gap-4 items-center">
-                    <div className="col-span-2 p-3 bg-white rounded-xl border border-slate-300 shadow-xs flex flex-col items-center justify-center">
-                      <svg viewBox="0 0 100 100" className="w-full h-full text-black">
+                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 items-center">
+                    <div className="sm:col-span-2 p-3 bg-white rounded-xl border border-slate-300 shadow-xs flex flex-col items-center justify-center max-w-[180px] mx-auto sm:max-w-none w-full">
+                      <svg viewBox="0 0 100 100" className="w-28 sm:w-full h-28 sm:h-full text-black">
                         <rect width="100" height="100" fill="white" />
                         <rect x="5" y="5" width="26" height="26" fill="black" />
                         <rect x="9" y="9" width="18" height="18" fill="white" />
@@ -203,27 +203,27 @@ export default function QRHubPage() {
                       <span className="text-xs font-mono font-bold text-gray-900 mt-1.5">{selectedAssetForQR.assetTag}</span>
                     </div>
 
-                    <div className="col-span-3 space-y-2 text-xs sm:text-sm">
+                    <div className="sm:col-span-3 space-y-2 text-xs sm:text-sm">
                       <div>
-                        <span className="text-xs text-slate-400 uppercase font-semibold">Unique ID:</span>
-                        <p className="font-mono font-bold text-white text-sm">{selectedAssetForQR.uniqueAssetId}</p>
+                        <span className="text-[11px] sm:text-xs text-slate-400 uppercase font-semibold">Unique ID:</span>
+                        <p className="font-mono font-bold text-white text-xs sm:text-sm truncate">{selectedAssetForQR.uniqueAssetId}</p>
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <span className="text-xs text-slate-400">Capacity:</span>
+                          <span className="text-[11px] sm:text-xs text-slate-400">Capacity:</span>
                           <p className="font-semibold text-slate-200">{selectedAssetForQR.capacity}</p>
                         </div>
                         <div>
-                          <span className="text-xs text-slate-400">Serial No:</span>
+                          <span className="text-[11px] sm:text-xs text-slate-400">Serial No:</span>
                           <p className="font-medium text-slate-200 truncate">{selectedAssetForQR.serialNumber}</p>
                         </div>
                       </div>
                       <div>
-                        <span className="text-xs text-slate-400">Location:</span>
+                        <span className="text-[11px] sm:text-xs text-slate-400">Location:</span>
                         <p className="font-medium text-slate-200 truncate">{selectedAssetForQR.location.building} • {selectedAssetForQR.location.floor}</p>
                       </div>
                       <div>
-                        <span className="text-xs text-slate-400">Next Insp. Due:</span>
+                        <span className="text-[11px] sm:text-xs text-slate-400">Next Insp. Due:</span>
                         <p className="font-bold text-emerald-400">{selectedAssetForQR.nextInspectionDue || "2026-09-10"}</p>
                       </div>
                     </div>

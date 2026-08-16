@@ -48,14 +48,14 @@ export function InspectionApprovalModal({ inspection, open, onOpenChange }: Insp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-6 bg-card">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 bg-card">
         <DialogHeader className="border-b pb-3">
-          <div className="flex items-center justify-between">
-            <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-              <ShieldCheck className="h-5 w-5 text-primary" />
-              Manager Inspection Review & Sign-Off
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold">
+              <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
+              Manager Review & Sign-Off
             </DialogTitle>
-            <Badge variant="outline" className="font-mono text-xs text-primary bg-primary/10">
+            <Badge variant="outline" className="font-mono text-xs text-primary bg-primary/10 w-fit">
               {inspection.inspectionNumber}
             </Badge>
           </div>
@@ -66,20 +66,20 @@ export function InspectionApprovalModal({ inspection, open, onOpenChange }: Insp
 
         <div className="space-y-4 pt-2">
           {/* Target Asset Summary */}
-          <div className="rounded-lg border p-3 bg-muted/20 flex items-center justify-between">
+          <div className="rounded-lg border p-3 bg-muted/20 flex flex-col xs:flex-row xs:items-center justify-between gap-2">
             <div>
               <span className="text-[10px] uppercase font-bold text-muted-foreground">Asset Tag & Target</span>
               <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5 mt-0.5">
-                <Flame className="h-4 w-4 text-red-500" />
+                <Flame className="h-4 w-4 text-red-500 shrink-0" />
                 {inspection.assetName} ({inspection.assetTag})
               </h4>
               <p className="text-[11px] text-muted-foreground">
                 Location: {inspection.building} • {inspection.floor} ({inspection.zone})
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-left xs:text-right">
               <span className="text-[10px] uppercase font-bold text-muted-foreground">Technician Result</span>
-              <Badge className={`block text-xs uppercase font-mono mt-0.5 ${
+              <Badge className={`block text-xs uppercase font-mono mt-0.5 w-fit xs:ml-auto ${
                 inspection.result === "pass" ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-red-500/20 text-red-400 border-red-500/40"
               }`}>
                 {inspection.result}
@@ -98,22 +98,22 @@ export function InspectionApprovalModal({ inspection, open, onOpenChange }: Insp
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 text-[11px]">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Pressure: {inspection.checklist.pressureValue || 15} bar
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> Pressure: {inspection.checklist.pressureValue || 15} bar
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Safety Pin Intact
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> Safety Pin Intact
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Tamper Seal Intact
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> Tamper Seal Intact
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> No Physical Damage
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> No Damage
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Mounting Bracket OK
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> Mounting OK
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Hose & Horn Clear
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> Hose Clear
               </div>
             </div>
           </div>
@@ -157,16 +157,16 @@ export function InspectionApprovalModal({ inspection, open, onOpenChange }: Insp
           />
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-2 border-t pt-4">
-            <Button variant="outline" size="sm" onClick={() => onOpenChange(false)} className="text-xs">
+          <div className="flex flex-col-reverse xs:flex-row items-center justify-end gap-2 border-t pt-4">
+            <Button variant="outline" size="sm" onClick={() => onOpenChange(false)} className="text-xs w-full xs:w-auto">
               Close
             </Button>
             <Button 
               size="sm" 
               onClick={handleApprove}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5 font-bold"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5 font-bold w-full xs:w-auto"
             >
-              <FileCheck className="h-4 w-4" /> Authorize & Generate Certificate
+              <FileCheck className="h-4 w-4" /> Authorize & Issue Certificate
             </Button>
           </div>
         </div>

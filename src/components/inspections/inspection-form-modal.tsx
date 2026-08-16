@@ -353,24 +353,24 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
           />
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-between border-t pt-4">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between border-t pt-4 gap-2.5">
             <Button 
               type="button" 
               variant="outline" 
               size="sm" 
               onClick={() => handleSubmit(true)}
-              className="text-xs gap-1.5"
+              className="text-xs gap-1.5 w-full sm:w-auto"
             >
               <Save className="h-4 w-4" /> Save as Draft
             </Button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col xs:flex-row items-center gap-2 w-full sm:w-auto">
               <Button 
                 type="button" 
                 variant="outline" 
                 size="sm" 
                 onClick={() => onOpenChange(false)}
-                className="text-xs"
+                className="text-xs w-full xs:w-auto"
               >
                 Cancel
               </Button>
@@ -378,9 +378,9 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
                 type="button" 
                 size="sm" 
                 onClick={() => handleSubmit(false)}
-                className="bg-primary text-primary-foreground text-xs gap-1.5 font-semibold"
+                className="bg-primary text-primary-foreground text-xs gap-1.5 font-semibold w-full xs:w-auto"
               >
-                <Send className="h-4 w-4" /> Submit for Manager Approval
+                <Send className="h-4 w-4" /> Submit for Approval
               </Button>
             </div>
           </div>

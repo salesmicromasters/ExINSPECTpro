@@ -65,6 +65,12 @@
   * {
     @apply border-border;
   }
+  html,
+  body {
+    @apply max-w-full overflow-x-hidden;
+    width: 100%;
+    min-height: 100%;
+  }
   body {
     @apply bg-background text-foreground antialiased font-body text-sm;
     background-image: 
@@ -131,5 +137,19 @@
 /* Stat card polish */
 .stat-card-glow {
   @apply apple-card apple-card-hover;
+}
+
+/* Hide scrollbars for smooth touch swiping */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Touch-action helper for canvas drawing */
+.touch-signature {
+  touch-action: none;
 }
 

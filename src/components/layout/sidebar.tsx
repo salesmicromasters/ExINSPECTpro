@@ -50,6 +50,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -61,6 +62,13 @@ export function AppSidebar() {
   const [onboardOpen, setOnboardOpen] = useState(false);
   const pathname = usePathname();
   const { currentRole, roleConfig } = useRole();
+  const { setOpenMobile, isMobile } = useSidebar();
+
+  const handleNavClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   const isTechnician = currentRole === "technician";
   const isAuditor = currentRole === "auditor";
@@ -96,7 +104,7 @@ export function AppSidebar() {
                 isActive={pathname === "/"} 
                 className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-blue-500/[0.12] data-[active=true]:text-blue-400 data-[active=true]:border data-[active=true]:border-blue-500/30 data-[active=true]:shadow-xs"
               >
-                <Link href="/" className="flex items-center gap-3">
+                <Link href="/" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-7 w-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
                     <BarChart3 className="h-4 w-4" />
                   </div>
@@ -113,7 +121,7 @@ export function AppSidebar() {
                   isActive={pathname.startsWith("/assets")}
                   className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-orange-500/[0.12] data-[active=true]:text-orange-400 data-[active=true]:border data-[active=true]:border-orange-500/30 data-[active=true]:shadow-xs"
                 >
-                  <Link href="/assets" className="flex items-center gap-3">
+                  <Link href="/assets" onClick={handleNavClick} className="flex items-center gap-3">
                     <div className="h-7 w-7 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400">
                       <Building2 className="h-4 w-4" />
                     </div>
@@ -131,7 +139,7 @@ export function AppSidebar() {
                   isActive={pathname.startsWith("/qr")}
                   className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-cyan-500/[0.12] data-[active=true]:text-cyan-400 data-[active=true]:border data-[active=true]:border-cyan-500/30 data-[active=true]:shadow-xs"
                 >
-                  <Link href="/qr" className="flex items-center gap-3">
+                  <Link href="/qr" onClick={handleNavClick} className="flex items-center gap-3">
                     <div className="h-7 w-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
                       <QrCode className="h-4 w-4" />
                     </div>
@@ -149,7 +157,7 @@ export function AppSidebar() {
                   isActive={pathname.startsWith("/inspections")}
                   className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-emerald-500/[0.12] data-[active=true]:text-emerald-400 data-[active=true]:border data-[active=true]:border-emerald-500/30 data-[active=true]:shadow-xs"
                 >
-                  <Link href="/inspections" className="flex items-center gap-3">
+                  <Link href="/inspections" onClick={handleNavClick} className="flex items-center gap-3">
                     <div className="h-7 w-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                       <CheckCircle2 className="h-4 w-4" />
                     </div>
@@ -167,7 +175,7 @@ export function AppSidebar() {
                   isActive={pathname.startsWith("/maintenance")}
                   className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-amber-500/[0.12] data-[active=true]:text-amber-400 data-[active=true]:border data-[active=true]:border-amber-500/30 data-[active=true]:shadow-xs"
                 >
-                  <Link href="/maintenance" className="flex items-center gap-3">
+                  <Link href="/maintenance" onClick={handleNavClick} className="flex items-center gap-3">
                     <div className="h-7 w-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
                       <Wrench className="h-4 w-4" />
                     </div>
@@ -185,7 +193,7 @@ export function AppSidebar() {
                   isActive={pathname.startsWith("/hydro-test")}
                   className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-sky-500/[0.12] data-[active=true]:text-sky-400 data-[active=true]:border data-[active=true]:border-sky-500/30 data-[active=true]:shadow-xs"
                 >
-                  <Link href="/hydro-test" className="flex items-center gap-3">
+                  <Link href="/hydro-test" onClick={handleNavClick} className="flex items-center gap-3">
                     <div className="h-7 w-7 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400">
                       <Activity className="h-4 w-4" />
                     </div>
@@ -203,7 +211,7 @@ export function AppSidebar() {
                   isActive={pathname.startsWith("/certificates")}
                   className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-yellow-500/[0.12] data-[active=true]:text-yellow-400 data-[active=true]:border data-[active=true]:border-yellow-500/30 data-[active=true]:shadow-xs"
                 >
-                  <Link href="/certificates" className="flex items-center gap-3">
+                  <Link href="/certificates" onClick={handleNavClick} className="flex items-center gap-3">
                     <div className="h-7 w-7 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400">
                       <Award className="h-4 w-4" />
                     </div>
@@ -223,7 +231,7 @@ export function AppSidebar() {
           <SidebarMenu className="space-y-1">
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=eandm" className="flex items-center gap-3">
+                <Link href="/?tab=eandm" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-amber-500/10 flex items-center justify-center text-amber-400">
                     <Zap className="h-3.5 w-3.5" />
                   </div>
@@ -234,7 +242,7 @@ export function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=utilities" className="flex items-center gap-3">
+                <Link href="/?tab=utilities" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-blue-500/10 flex items-center justify-center text-blue-400">
                     <Car className="h-3.5 w-3.5" />
                   </div>
@@ -245,7 +253,7 @@ export function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=hvac" className="flex items-center gap-3">
+                <Link href="/?tab=hvac" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-cyan-500/10 flex items-center justify-center text-cyan-400">
                     <Thermometer className="h-3.5 w-3.5" />
                   </div>
@@ -256,7 +264,7 @@ export function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=security" className="flex items-center gap-3">
+                <Link href="/?tab=security" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-purple-500/10 flex items-center justify-center text-purple-400">
                     <Shield className="h-3.5 w-3.5" />
                   </div>
@@ -267,7 +275,7 @@ export function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=housekeeping" className="flex items-center gap-3">
+                <Link href="/?tab=housekeeping" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                     <Home className="h-3.5 w-3.5" />
                   </div>
@@ -278,7 +286,7 @@ export function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=admin" className="flex items-center gap-3">
+                <Link href="/?tab=admin" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-orange-500/10 flex items-center justify-center text-orange-400">
                     <ClipboardList className="h-3.5 w-3.5" />
                   </div>
@@ -289,7 +297,7 @@ export function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-9 px-3 rounded-xl text-sm font-medium hover:bg-white/[0.04]">
-                <Link href="/?tab=fire" className="flex items-center gap-3">
+                <Link href="/?tab=fire" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-md bg-red-500/10 flex items-center justify-center text-red-400">
                     <Flame className="h-3.5 w-3.5" />
                   </div>
@@ -312,7 +320,7 @@ export function AppSidebar() {
                 isActive={pathname.startsWith("/compliance")}
                 className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-emerald-500/[0.12] data-[active=true]:text-emerald-400 data-[active=true]:border data-[active=true]:border-emerald-500/30 data-[active=true]:shadow-xs"
               >
-                <Link href="/compliance" className="flex items-center gap-3">
+                <Link href="/compliance" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-7 w-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                     <BadgeCheck className="h-4 w-4" />
                   </div>
@@ -327,7 +335,7 @@ export function AppSidebar() {
                 isActive={pathname.startsWith("/audit")}
                 className="h-10 px-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/[0.04] data-[active=true]:bg-purple-500/[0.12] data-[active=true]:text-purple-400 data-[active=true]:border data-[active=true]:border-purple-500/30 data-[active=true]:shadow-xs"
               >
-                <Link href="/audit" className="flex items-center gap-3">
+                <Link href="/audit" onClick={handleNavClick} className="flex items-center gap-3">
                   <div className="h-7 w-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
                     <History className="h-4 w-4" />
                   </div>
@@ -361,37 +369,37 @@ export function AppSidebar() {
                   <SidebarMenuSub className="ml-5 pl-3 border-l border-white/[0.08] space-y-1 my-1">
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/country"><Landmark className="h-3.5 w-3.5 text-slate-400" />Country</Link>
+                        <Link href="/onboard/country" onClick={handleNavClick}><Landmark className="h-3.5 w-3.5 text-slate-400" />Country</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/city"><MapPin className="h-3.5 w-3.5 text-slate-400" />City</Link>
+                        <Link href="/onboard/city" onClick={handleNavClick}><MapPin className="h-3.5 w-3.5 text-slate-400" />City</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/facility"><Building className="h-3.5 w-3.5 text-slate-400" />Facility Site</Link>
+                        <Link href="/onboard/facility" onClick={handleNavClick}><Building className="h-3.5 w-3.5 text-slate-400" />Facility Site</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/building"><Building2 className="h-3.5 w-3.5 text-slate-400" />Building</Link>
+                        <Link href="/onboard/building" onClick={handleNavClick}><Building2 className="h-3.5 w-3.5 text-slate-400" />Building</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/floor"><Layers2 className="h-3.5 w-3.5 text-slate-400" />Floor</Link>
+                        <Link href="/onboard/floor" onClick={handleNavClick}><Layers2 className="h-3.5 w-3.5 text-slate-400" />Floor</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/room"><LayoutGrid className="h-3.5 w-3.5 text-slate-400" />Room / Zone</Link>
+                        <Link href="/onboard/room" onClick={handleNavClick}><LayoutGrid className="h-3.5 w-3.5 text-slate-400" />Room / Zone</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild className="h-8 text-xs font-medium">
-                        <Link href="/onboard/user"><User className="h-3.5 w-3.5 text-slate-400" />User & Roles</Link>
+                        <Link href="/onboard/user" onClick={handleNavClick}><User className="h-3.5 w-3.5 text-slate-400" />User & Roles</Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   </SidebarMenuSub>
@@ -416,7 +424,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={pathname.startsWith("/settings")} className="h-10 px-3 rounded-xl text-sm font-semibold hover:bg-white/[0.04]">
-              <Link href="/settings" className="flex items-center gap-3">
+              <Link href="/settings" onClick={handleNavClick} className="flex items-center gap-3">
                 <div className="h-7 w-7 rounded-lg bg-white/[0.05] flex items-center justify-center text-slate-300">
                   <Settings className="h-4 w-4" />
                 </div>

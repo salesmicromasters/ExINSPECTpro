@@ -10,7 +10,7 @@ export default function Reports() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-6">
+        <main className="p-3.5 sm:p-4 lg:p-6 min-w-0 w-full max-w-full overflow-x-hidden">
           <ReportsPage />
         </main>
       </SidebarInset>

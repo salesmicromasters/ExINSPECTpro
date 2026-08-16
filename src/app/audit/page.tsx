@@ -49,7 +49,7 @@ export default function AuditPage() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
@@ -154,47 +154,49 @@ export default function AuditPage() {
 
           {/* Audit Log Table */}
           <Card className="overflow-hidden border border-border/80 bg-card/90 rounded-2xl shadow-md">
-            <Table>
-              <TableHeader className="bg-slate-900/80">
-                <TableRow className="border-border/60">
-                  <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5">Timestamp</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">User & Persona</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Action Event</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Target Entity ID</TableHead>
-                  <TableHead className="text-xs font-bold uppercase text-slate-400">Event Details & Audit Notes</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {displayLogs.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={5} className="h-36 text-center text-sm text-slate-400">
-                      No audit logs found matching criteria.
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table className="min-w-[700px]">
+                <TableHeader className="bg-slate-900/80">
+                  <TableRow className="border-border/60">
+                    <TableHead className="text-xs font-bold uppercase text-slate-400 py-3.5 pl-6">Timestamp</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">User & Persona</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Action Event</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Target Entity ID</TableHead>
+                    <TableHead className="text-xs font-bold uppercase text-slate-400">Event Details & Audit Notes</TableHead>
                   </TableRow>
-                ) : (
-                  displayLogs.map((log) => (
-                    <TableRow key={log.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
-                      <TableCell className="py-4 font-mono text-xs text-slate-400 whitespace-nowrap">
-                        {log.timestamp}
-                      </TableCell>
-                      <TableCell className="text-xs sm:text-sm">
-                        <p className="font-semibold text-white">{log.userName}</p>
-                        <p className="text-xs text-slate-400 font-mono capitalize">{log.userRole}</p>
-                      </TableCell>
-                      <TableCell>
-                        {getActionBadge(log.action)}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary">
-                        {log.entityId}
-                      </TableCell>
-                      <TableCell className="text-xs sm:text-sm text-slate-300 max-w-md">
-                        {log.details}
+                </TableHeader>
+                <TableBody>
+                  {displayLogs.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={5} className="h-36 text-center text-sm text-slate-400">
+                        No audit logs found matching criteria.
                       </TableCell>
                     </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+                  ) : (
+                    displayLogs.map((log) => (
+                      <TableRow key={log.id} className="hover:bg-slate-800/40 border-border/60 transition-colors">
+                        <TableCell className="py-4 pl-6 font-mono text-xs text-slate-400 whitespace-nowrap">
+                          {log.timestamp}
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm">
+                          <p className="font-semibold text-white">{log.userName}</p>
+                          <p className="text-xs text-slate-400 font-mono capitalize">{log.userRole}</p>
+                        </TableCell>
+                        <TableCell>
+                          {getActionBadge(log.action)}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs sm:text-sm font-bold text-primary">
+                          {log.entityId}
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm text-slate-300 max-w-md pr-6">
+                          {log.details}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </div>
           </Card>
         </main>
       </SidebarInset>

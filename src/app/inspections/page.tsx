@@ -64,7 +64,7 @@ function InspectionsContent() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 lg:p-8 space-y-6 lg:space-y-8">
+        <main className="p-3.5 sm:p-4 lg:p-8 space-y-5 sm:space-y-6 lg:space-y-8 min-w-0 w-full max-w-full overflow-x-hidden">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
             <div className="space-y-1">
@@ -165,71 +165,154 @@ function InspectionsContent() {
 
             {/* TAB 1: All Inspections */}
             <TabsContent value="all">
-              <div className="apple-card rounded-3xl overflow-hidden">
-                <Table>
-                  <TableHeader className="bg-white/[0.02]">
-                    <TableRow className="border-white/[0.06]">
-                      <TableHead className="text-xs font-bold uppercase text-slate-400 py-4 pl-6">Inspection #</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Location</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Technician</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Date & Time</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Result</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Status</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Action</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {displayInspections.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={8} className="h-36 text-center text-sm text-slate-400">
-                          No inspections found matching search criteria.
-                        </TableCell>
+              <div className="apple-card rounded-2xl sm:rounded-3xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <Table className="min-w-[700px]">
+                    <TableHeader className="bg-white/[0.02]">
+                      <TableRow className="border-white/[0.06]">
+                        <TableHead className="text-xs font-bold uppercase text-slate-400 py-4 pl-6">Inspection #</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Location</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Technician</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Date & Time</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Result</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Status</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Action</TableHead>
                       </TableRow>
-                    ) : (
-                      displayInspections.map((ins) => (
-                        <TableRow key={ins.id} className="hover:bg-white/[0.03] border-white/[0.06] transition-colors">
-                          <TableCell className="py-4 pl-6">
-                            <span className="font-mono text-sm font-bold text-primary">
-                              {ins.inspectionNumber}
-                            </span>
+                    </TableHeader>
+                    <TableBody>
+                      {displayInspections.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={8} className="h-36 text-center text-sm text-slate-400">
+                            No inspections found matching search criteria.
                           </TableCell>
-                          <TableCell>
-                            <div>
-                              <span className="font-mono text-xs font-bold text-slate-400">[{ins.assetTag}]</span>
-                              <p className="text-sm font-semibold text-white">{ins.assetName}</p>
-                            </div>
+                        </TableRow>
+                      ) : (
+                        displayInspections.map((ins) => (
+                          <TableRow key={ins.id} className="hover:bg-white/[0.03] border-white/[0.06] transition-colors">
+                            <TableCell className="py-4 pl-6">
+                              <span className="font-mono text-sm font-bold text-primary">
+                                {ins.inspectionNumber}
+                              </span>
+                            </TableCell>
+                            <TableCell>
+                              <div>
+                                <span className="font-mono text-xs font-bold text-slate-400">[{ins.assetTag}]</span>
+                                <p className="text-sm font-semibold text-white">{ins.assetName}</p>
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-sm">
+                              <p className="font-medium text-white">{ins.building}</p>
+                              <p className="text-xs text-slate-400">{ins.floor} ({ins.zone})</p>
+                            </TableCell>
+                            <TableCell className="text-sm font-medium text-slate-200">
+                              {ins.technicianName}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs text-slate-400">
+                              {ins.completedAt}
+                            </TableCell>
+                            <TableCell>
+                              <Badge variant="outline" className={`text-xs uppercase font-mono px-2.5 py-0.5 ${
+                                ins.result === "pass" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-bold" : "bg-red-500/15 text-red-400 border-red-500/30 font-bold"
+                              }`}>
+                                {ins.result}
+                              </Badge>
+                            </TableCell>
+                            <TableCell>
+                              <Badge className={`text-xs uppercase font-semibold px-2.5 py-0.5 ${
+                                ins.status === "approved" 
+                                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" 
+                                  : ins.status === "submitted"
+                                  ? "bg-amber-500/20 text-amber-300 border-amber-500/40 animate-pulse"
+                                  : "bg-muted text-slate-300"
+                              }`}>
+                                {ins.status}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-right pr-6">
+                              {ins.status === "submitted" && (can("approve:inspection") || currentRole === "admin") ? (
+                                <Button 
+                                  size="sm" 
+                                  className="h-8 px-3 text-xs gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
+                                  onClick={() => setSelectedInspectionForApproval(ins)}
+                                >
+                                  <FileCheck className="h-3.5 w-3.5" /> Review & Approve
+                                </Button>
+                              ) : (
+                                <Button 
+                                  variant="outline" 
+                                  size="sm" 
+                                  className="h-8 px-3 text-xs gap-1.5 rounded-xl bg-white/[0.04] border-white/[0.1] hover:border-primary/50 text-slate-200"
+                                  onClick={() => setSelectedInspectionForApproval(ins)}
+                                >
+                                  <Eye className="h-3.5 w-3.5" /> View Sign-off
+                                </Button>
+                              )}
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* TAB 2: Pending Approvals Only */}
+            <TabsContent value="pending">
+              <div className="apple-card rounded-2xl sm:rounded-3xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <Table className="min-w-[700px]">
+                    <TableHeader className="bg-white/[0.02]">
+                      <TableRow className="border-white/[0.06]">
+                        <TableHead className="text-xs font-bold uppercase text-slate-400 py-4 pl-6">Inspection #</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Location</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Technician</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Submitted At</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400">Result</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Review Action</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {pendingApprovals.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
+                            No inspections currently pending approval. All caught up!
                           </TableCell>
-                          <TableCell className="text-sm">
-                            <p className="font-medium text-white">{ins.building}</p>
-                            <p className="text-xs text-slate-400">{ins.floor} ({ins.zone})</p>
-                          </TableCell>
-                          <TableCell className="text-sm font-medium text-slate-200">
-                            {ins.technicianName}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs text-slate-400">
-                            {ins.completedAt}
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant="outline" className={`text-xs uppercase font-mono px-2.5 py-0.5 ${
-                              ins.result === "pass" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-bold" : "bg-red-500/15 text-red-400 border-red-500/30 font-bold"
-                            }`}>
-                              {ins.result}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
-                            <Badge className={`text-xs uppercase font-semibold px-2.5 py-0.5 ${
-                              ins.status === "approved" 
-                                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" 
-                                : ins.status === "submitted"
-                                ? "bg-amber-500/20 text-amber-300 border-amber-500/40 animate-pulse"
-                                : "bg-muted text-slate-300"
-                            }`}>
-                              {ins.status}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="text-right pr-6">
-                            {ins.status === "submitted" && (can("approve:inspection") || currentRole === "admin") ? (
+                        </TableRow>
+                      ) : (
+                        pendingApprovals.map((ins) => (
+                          <TableRow key={ins.id} className="hover:bg-white/[0.03] border-white/[0.06] transition-colors">
+                            <TableCell className="py-4 pl-6">
+                              <span className="font-mono text-sm font-bold text-amber-400">
+                                {ins.inspectionNumber}
+                              </span>
+                            </TableCell>
+                            <TableCell>
+                              <div>
+                                <span className="font-mono text-xs font-bold text-slate-400">[{ins.assetTag}]</span>
+                                <p className="text-sm font-semibold text-white">{ins.assetName}</p>
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-sm">
+                              <p className="font-medium text-white">{ins.building}</p>
+                              <p className="text-xs text-slate-400">{ins.floor}</p>
+                            </TableCell>
+                            <TableCell className="text-sm font-medium text-slate-200">
+                              {ins.technicianName}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs text-slate-400">
+                              {ins.completedAt}
+                            </TableCell>
+                            <TableCell>
+                              <Badge variant="outline" className={`text-xs uppercase font-mono px-2.5 py-0.5 ${
+                                ins.result === "pass" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-bold" : "bg-red-500/15 text-red-400 border-red-500/30 font-bold"
+                              }`}>
+                                {ins.result}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-right pr-6">
                               <Button 
                                 size="sm" 
                                 className="h-8 px-3 text-xs gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
@@ -237,85 +320,13 @@ function InspectionsContent() {
                               >
                                 <FileCheck className="h-3.5 w-3.5" /> Review & Approve
                               </Button>
-                            ) : (
-                              <Button 
-                                variant="outline" 
-                                size="sm" 
-                                className="h-8 px-3 text-xs gap-1.5 rounded-xl bg-white/[0.04] border-white/[0.1] hover:border-primary/50 text-slate-200"
-                                onClick={() => setSelectedInspectionForApproval(ins)}
-                              >
-                                <Eye className="h-3.5 w-3.5" /> View Sign-off
-                              </Button>
-                            )}
-                          </TableCell>
-                        </TableRow>
-                      ))
-                    )}
-                  </TableBody>
-                </Table>
-              </div>
-            </TabsContent>
-
-            {/* TAB 2: Pending Approvals Only */}
-            <TabsContent value="pending">
-              <div className="apple-card rounded-3xl overflow-hidden">
-                <Table>
-                  <TableHeader className="bg-white/[0.02]">
-                    <TableRow className="border-white/[0.06]">
-                      <TableHead className="text-xs font-bold uppercase text-slate-400 py-4 pl-6">Inspection #</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Extinguisher</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Location</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Technician</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Submitted At</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400">Result</TableHead>
-                      <TableHead className="text-xs font-bold uppercase text-slate-400 text-right pr-6">Approval Action</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {pendingApprovals.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={7} className="h-36 text-center text-sm text-slate-400">
-                          🎉 All submitted inspections have been approved! No pending reviews.
-                        </TableCell>
-                      </TableRow>
-                    ) : (
-                      pendingApprovals.map((ins) => (
-                        <TableRow key={ins.id} className="hover:bg-white/[0.03] border-white/[0.06] transition-colors">
-                          <TableCell className="py-4 pl-6 font-mono text-sm font-bold text-primary">
-                            {ins.inspectionNumber}
-                          </TableCell>
-                          <TableCell>
-                            <span className="font-mono text-xs font-bold text-slate-400">[{ins.assetTag}]</span>
-                            <p className="text-sm font-semibold text-white">{ins.assetName}</p>
-                          </TableCell>
-                          <TableCell className="text-sm text-slate-200">
-                            {ins.building} • {ins.floor}
-                          </TableCell>
-                          <TableCell className="text-sm font-medium text-slate-200">
-                            {ins.technicianName}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs text-slate-400">
-                            {ins.submittedAt || ins.completedAt}
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant="outline" className="text-xs uppercase font-bold text-emerald-400 bg-emerald-500/15 border-emerald-500/30 px-2.5 py-0.5">
-                              {ins.result}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="text-right pr-6">
-                            <Button 
-                              size="sm" 
-                              className="h-8 px-3.5 text-xs gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
-                              onClick={() => setSelectedInspectionForApproval(ins)}
-                            >
-                              <FileCheck className="h-3.5 w-3.5" /> Sign & Authorize
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      ))
-                    )}
-                  </TableBody>
-                </Table>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
+                </div>
               </div>
             </TabsContent>
           </Tabs>

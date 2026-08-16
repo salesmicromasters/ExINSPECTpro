@@ -455,7 +455,7 @@ export function FacilityChecklistForm({
                   </div>
 
                   {/* Input fields row: Numeric/Text value & Notes */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pl-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pl-0 sm:pl-8">
                     <div>
                       <Label htmlFor={`val-${item.id}`} className="text-xs font-medium text-slate-300 mb-1 block">
                         Measured Value / Reading (Optional):
@@ -484,7 +484,7 @@ export function FacilityChecklistForm({
                   </div>
 
                   {/* Multimedia attachments: Camera and Audio Recording */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 pl-8 pt-3 border-t border-border/50 text-xs sm:text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pl-0 sm:pl-8 pt-3 border-t border-border/50 text-xs sm:text-sm">
                     {/* Photo Upload */}
                     <div className="flex items-center gap-3">
                       <Input
