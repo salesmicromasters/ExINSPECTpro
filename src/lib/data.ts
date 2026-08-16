@@ -1,13 +1,13 @@
 import type { Asset, Inspection, Alert, ChecklistItem } from '@/lib/types';
 
-export const assets: Asset[] = [
-  { id: '1', type: 'hydrant', code: 'HYD-001', location: 'Gate A', status: 'active' },
-  { id: '2', type: 'pump', code: 'PMP-001', location: 'Pump House 1', status: 'active' },
-  { id: '3', type: 'sprinkler', code: 'SPK-L1-01', location: 'Level 1, Zone A', status: 'maintenance' },
-  { id: '4', type: 'hose_reel', code: 'HREEL-005', location: 'Basement 1', status: 'active' },
+export const assets: any[] = [
+  { id: '1', type: 'hydrant', code: 'HYD-001', location: { country: 'India', city: 'Bengaluru', facility: 'Campus', siteId: 'BLR-CAMPUS', siteName: 'Bangalore Tech Campus', building: 'Tower A', floor: 'Ground Floor', zone: 'Gate A' }, status: 'active' },
+  { id: '2', type: 'pump', code: 'PMP-001', location: { country: 'India', city: 'Bengaluru', facility: 'Campus', siteId: 'BLR-CAMPUS', siteName: 'Bangalore Tech Campus', building: 'Utility Complex', floor: 'Ground Floor', zone: 'Pump House 1' }, status: 'active' },
+  { id: '3', type: 'sprinkler', code: 'SPK-L1-01', location: { country: 'India', city: 'Bengaluru', facility: 'Campus', siteId: 'BLR-CAMPUS', siteName: 'Bangalore Tech Campus', building: 'Tower A', floor: 'Floor 1', zone: 'Zone A' }, status: 'needs_inspection' },
+  { id: '4', type: 'hose_reel', code: 'HREEL-005', location: { country: 'India', city: 'Bengaluru', facility: 'Campus', siteId: 'BLR-CAMPUS', siteName: 'Bangalore Tech Campus', building: 'Tower A', floor: 'Basement 1', zone: 'Basement 1' }, status: 'active' },
 ];
 
-export const inspections: Inspection[] = [
+export const inspections: any[] = [
   { id: '1', assetCode: 'HYD-001', performedBy: 'John Doe', completedAt: '2025-10-19 10:30', status: 'submitted' },
   { id: '2', assetCode: 'PMP-001', performedBy: 'Jane Smith', completedAt: '2025-10-19 09:45', status: 'approved' },
   { id: '3', assetCode: 'SPK-L1-01', performedBy: 'John Doe', completedAt: '2025-10-18 14:00', status: 'approved' },
