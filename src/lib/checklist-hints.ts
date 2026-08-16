@@ -1,4 +1,4 @@
-import type { ChecklistItem } from './types';
+import type { ChecklistItem, JurisdictionRule } from './types';
 
 export interface ChecklistHints {
   guidance: string;
@@ -8,9 +8,9 @@ export interface ChecklistHints {
 
 /**
  * Returns tailored, question-specific guidance, value placeholders, and observation note examples
- * based on the question label and context.
+ * dynamically adapted to the active jurisdiction's electrical and mechanical standards.
  */
-export function getChecklistHints(item: ChecklistItem): ChecklistHints {
+export function getChecklistHints(item: ChecklistItem, jurisdiction?: JurisdictionRule): ChecklistHints {
   // If explicitly configured on the item, prefer that
   if ((item as any).hint || (item as any).placeholder || (item as any).notesHint) {
     return {
@@ -21,13 +21,43 @@ export function getChecklistHints(item: ChecklistItem): ChecklistHints {
   }
 
   const label = item.label.toLowerCase();
+  const country = jurisdiction?.countryCode?.toUpperCase() || 'IND';
 
   // 1. Electrical: Voltage, Current, Frequency, Power Factor, HT/LT
-  if (label.includes('voltage') || label.includes('volt') || label.includes('phase balance') || label.includes('incomer')) {
+  if (label.includes('voltage') || label.includes('volt') || label.includes('phase balance') || label.includes('incomer') || label.includes('alt_readings')) {
+    if (country === 'USA') {
+      return {
+        guidance: `Verify 3-phase line-to-line (480V / 208V ±5%) and line-to-neutral (120V / 277V) voltage stability at 60 Hz per NEC NFPA 70.`,
+        valuePlaceholder: 'e.g. 480 V (A-B: 479V, B-C: 481V, C-A: 480V) • 60.0 Hz',
+        notesPlaceholder: `e.g. Phase voltages balanced across main switchgear, power factor 0.98, zero harmonics per NFPA 70E.`,
+      };
+    }
+    if (country === 'GBR') {
+      return {
+        guidance: `Verify 3-phase line-to-line (400V ±10%) and line-to-neutral (230V +10%/-6%) voltage stability at 50 Hz per BS 7671 (IET Regs).`,
+        valuePlaceholder: 'e.g. 400 V (L1-L2: 398V, L2-L3: 401V, L3-L1: 400V) • 50.0 Hz',
+        notesPlaceholder: `e.g. Phase balance verified within statutory tolerance, RCD trip test normal per BS 7671.`,
+      };
+    }
+    if (country === 'ARE') {
+      return {
+        guidance: `Verify 3-phase line-to-line (400V ±5%) and line-to-neutral (230V ±5%) voltage stability at 50 Hz per DEWA Regulations.`,
+        valuePlaceholder: 'e.g. 400 V / 230 V • 50.0 Hz • 0.97 PF',
+        notesPlaceholder: `e.g. Incomer busbar thermal scan verified normal, DEWA smart metering telemetry active.`,
+      };
+    }
+    if (country === 'AUS') {
+      return {
+        guidance: `Verify 3-phase line-to-line (400V +10%/-6%) and line-to-neutral (230V) voltage stability at 50 Hz per AS/NZS 3000.`,
+        valuePlaceholder: 'e.g. 400 V (A-B: 402V, B-C: 399V, C-A: 400V) • 50.0 Hz',
+        notesPlaceholder: `e.g. Main switchboard voltage drop within 5% limit, phase sequence correct per AS/NZS 3000.`,
+      };
+    }
+    // Default (India / CEA / IE Rules)
     return {
-      guidance: 'Verify 3-phase line-to-line (415V ±5%) and line-to-neutral (230V ±5%) voltage stability.',
-      valuePlaceholder: 'e.g. 415 V (R-Y: 414V, Y-B: 415V, B-R: 415V)',
-      notesPlaceholder: 'e.g. Phase voltages balanced, no harmonics or flickering observed on breaker.',
+      guidance: 'Verify 3-phase line-to-line (415V ±5%) and line-to-neutral (230V ±5%) voltage stability at 50 Hz per CEA / IE Rules.',
+      valuePlaceholder: 'e.g. 415 V (R-Y: 414V, Y-B: 415V, B-R: 415V) • 50.0 Hz',
+      notesPlaceholder: 'e.g. Phase voltages balanced, no harmonics or flickering observed on incomer breaker.',
     };
   }
 

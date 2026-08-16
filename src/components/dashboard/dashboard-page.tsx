@@ -73,7 +73,7 @@ const MONTHLY_TREND = [
 const COLORS = ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6", "#06b6d4"];
 
 export function DashboardPage() {
-  const { filteredAssets, filteredInspections, filteredMaintenance, filteredHydroTests, certificates, sites, selectedSite } = useLocalStore();
+  const { filteredAssets, filteredInspections, filteredMaintenance, filteredHydroTests, certificates, sites, selectedSite, activeJurisdiction } = useLocalStore();
   const { currentRole } = useRole();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
@@ -133,7 +133,7 @@ export function DashboardPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="apple-pill bg-emerald-500/10 border-emerald-500/25 text-emerald-300 text-[11px] sm:text-xs">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                Live Multi-Site Feed • BIS Certified
+                {activeJurisdiction.flagEmoji} {activeJurisdiction.country} • {activeJurisdiction.ahj.code} ({activeJurisdiction.primaryStandardCode})
               </span>
               <span className="apple-pill text-slate-300 text-[11px] sm:text-xs">
                 Persona: <strong className="text-white ml-1">{currentRole}</strong>

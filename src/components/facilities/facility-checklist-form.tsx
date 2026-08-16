@@ -31,6 +31,7 @@ import { useRole } from "@/context/role-context";
 import { useToast } from "@/hooks/use-toast";
 import { getAudioFeedback } from "@/app/actions";
 import { getChecklistHints } from "@/lib/checklist-hints";
+import { getRegionalChecklistItems } from "@/lib/jurisdiction-checklists";
 import type { ChecklistItem, FacilityModuleType } from "@/lib/types";
 
 interface SubModuleOption {
@@ -71,7 +72,7 @@ export function FacilityChecklistForm({
   onBackToList,
   onSubmissionSuccess,
 }: FacilityChecklistFormProps) {
-  const { submitFacilityChecklist, sites, selectedSite } = useLocalStore();
+  const { submitFacilityChecklist, sites, selectedSite, activeJurisdiction } = useLocalStore();
   const { currentUser, currentRole } = useRole();
   const { toast } = useToast();
 
@@ -101,8 +102,8 @@ export function FacilityChecklistForm({
   // Find active submodule
   const currentSubModule = subModules.find((sm) => sm.id === activeSubModuleId) || subModules[0];
 
-  // Resolve checklist items based on submodule and frequency
-  const activeItems: ChecklistItem[] = (() => {
+  // Resolve base checklist items based on submodule and frequency
+  const baseItems: ChecklistItem[] = (() => {
     if (!currentSubModule) return [];
     if (currentSubModule.frequencies) {
       if (frequency === "daily" && currentSubModule.frequencies.daily) return currentSubModule.frequencies.daily;
@@ -112,6 +113,9 @@ export function FacilityChecklistForm({
     }
     return currentSubModule.items || [];
   })();
+
+  // Dynamically adapt checklist questions to active country/state/AHJ codes
+  const activeItems: ChecklistItem[] = getRegionalChecklistItems(baseItems, activeJurisdiction);
 
   // Current Site details
   const currentSiteObj = sites.find((s) => s.id === selectedSite) || sites[0];
@@ -293,11 +297,16 @@ export function FacilityChecklistForm({
             </Button>
           )}
           <div>
-            <h3 className="text-base sm:text-lg font-bold font-headline text-white">
-              {currentSubModule.name} Execution
-            </h3>
+            <div className="flex flex-wrap items-center gap-2 mb-0.5">
+              <h3 className="text-base sm:text-lg font-bold font-headline text-white">
+                {currentSubModule.name} Execution
+              </h3>
+              <Badge variant="outline" className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border-emerald-500/30">
+                {activeJurisdiction.flagEmoji} {activeJurisdiction.ahj.code}
+              </Badge>
+            </div>
             <p className="text-xs sm:text-sm text-slate-300">
-              {currentSubModule.description || "Daily/weekly standard operating procedure checklist."}
+              {currentSubModule.description || "Standard operating procedure checklist."}
             </p>
           </div>
         </div>
@@ -411,7 +420,7 @@ export function FacilityChecklistForm({
               const checked = isItemChecked(item.id);
               const audioObj = itemAudio[item.id];
               const photoObj = itemPhotos[item.id];
-              const hints = getChecklistHints(item);
+              const hints = getChecklistHints(item, activeJurisdiction);
 
               return (
                 <div

@@ -24,6 +24,7 @@ import { useRole } from "@/context/role-context";
 import { useToast } from "@/hooks/use-toast";
 import { SignaturePad } from "@/components/shared/signature-pad";
 import { CameraPhotoUploader } from "@/components/shared/camera-photo-uploader";
+import { getExtinguisherInspectionProtocol } from "@/lib/jurisdiction-checklists";
 import type { Asset, AssetPhoto, InspectionChecklist } from "@/lib/types";
 
 interface InspectionFormModalProps {
@@ -33,15 +34,14 @@ interface InspectionFormModalProps {
 }
 
 export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }: InspectionFormModalProps) {
-  const { filteredAssets, addInspection } = useLocalStore();
+  const { filteredAssets, addInspection, activeJurisdiction } = useLocalStore();
   const { currentUser, currentRole } = useRole();
   const { toast } = useToast();
 
   const [selectedAssetId, setSelectedAssetId] = useState<string>(initialAsset?.id || filteredAssets[0]?.id || "");
+  const [photos, setPhotos] = useState<AssetPhoto[]>([]);
+  const [technicianSignature, setTechnicianSignature] = useState<string>("");
   
-  const currentAsset = filteredAssets.find(a => a.id === selectedAssetId) || initialAsset || filteredAssets[0];
-
-  // 11-point Checklist State
   const [checklist, setChecklist] = useState<InspectionChecklist>({
     assetPresence: true,
     accessibility: true,
@@ -49,73 +49,66 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
     pressureValue: 15.0,
     safetyPin: true,
     tamperSeal: true,
-    physicalDamage: false, // false = no damage (pass)
-    corrosion: false, // false = no corrosion (pass)
+    physicalDamage: false,
+    corrosion: false,
     hoseInspection: true,
     labelInspection: true,
     mountingCondition: true,
-    observationNotes: "Inspected in accordance with BIS IS 2190. All visual criteria normal.",
+    observationNotes: ""
   });
 
-  const [photos, setPhotos] = useState<AssetPhoto[]>([]);
-  const [technicianSignature, setTechnicianSignature] = useState<string>("");
+  const protocol = getExtinguisherInspectionProtocol(activeJurisdiction);
+  const currentAsset = filteredAssets.find(a => a.id === selectedAssetId) || initialAsset || filteredAssets[0];
 
   const handleCheckboxChange = (field: keyof InspectionChecklist, value: boolean) => {
-    setChecklist(prev => ({ ...prev, [field]: value }));
+    setChecklist(prev => ({
+      ...prev,
+      [field]: value
+    }));
   };
 
-  const isFailed = 
-    !checklist.assetPresence || 
-    !checklist.accessibility || 
-    !checklist.pressureGauge || 
-    !checklist.safetyPin || 
-    !checklist.tamperSeal || 
-    checklist.physicalDamage || 
-    checklist.corrosion || 
-    !checklist.hoseInspection || 
-    !checklist.labelInspection || 
-    !checklist.mountingCondition;
-
-  const calculatedResult = isFailed ? "fail" : "pass";
-
-  const handleSubmit = (isDraft: boolean = false) => {
+  const handleSave = (status: "submitted" | "draft") => {
     if (!currentAsset) return;
 
-    if (!isDraft && !technicianSignature) {
-      toast({
-        title: "Signature Required",
-        description: "Please sign in the technician signature box before submitting.",
-        variant: "destructive"
-      });
-      return;
-    }
+    // Check if any check failed
+    const hasDefects = 
+      !checklist.assetPresence ||
+      !checklist.accessibility ||
+      !checklist.pressureGauge ||
+      !checklist.safetyPin ||
+      !checklist.tamperSeal ||
+      checklist.physicalDamage ||
+      checklist.corrosion ||
+      !checklist.hoseInspection ||
+      !checklist.labelInspection ||
+      !checklist.mountingCondition;
 
-    const newInspection = addInspection(
-      {
-        assetId: currentAsset.id,
-        assetTag: currentAsset.assetTag,
-        assetName: currentAsset.name,
-        site: currentAsset.location.siteId,
-        building: currentAsset.location.building,
-        floor: currentAsset.location.floor,
-        zone: currentAsset.location.zone,
-        checklist,
-        status: isDraft ? "draft" : "submitted",
-        result: calculatedResult,
-        performedBy: currentUser.name,
-        technicianName: currentUser.name,
-        technicianSignature,
-        technicianSignedAt: new Date().toISOString().replace("T", " ").substring(0, 16),
-        photos,
-        completedAt: new Date().toISOString().replace("T", " ").substring(0, 16),
-      },
-      currentUser.name,
-      currentRole
-    );
+    const result: "pass" | "fail" = hasDefects ? "fail" : "pass";
+
+    addInspection({
+      assetId: currentAsset.id,
+      assetTag: currentAsset.assetTag,
+      assetName: currentAsset.name,
+      site: currentAsset.location.siteId,
+      building: currentAsset.location.building,
+      floor: currentAsset.location.floor,
+      zone: currentAsset.location.zone || "Zone A",
+      status,
+      result,
+      checklist,
+      performedBy: currentUser.name,
+      technicianName: currentUser.name,
+      technicianSignature: technicianSignature || undefined,
+      technicianSignedAt: new Date().toISOString().replace("T", " ").substring(0, 16),
+      completedAt: new Date().toISOString().replace("T", " ").substring(0, 16),
+      photos
+    }, currentUser.name, currentRole);
 
     toast({
-      title: isDraft ? "Inspection Saved as Draft" : "Inspection Submitted for Approval",
-      description: `Inspection ${newInspection.inspectionNumber} for ${currentAsset.assetTag} logged successfully.`,
+      title: status === "submitted" ? "Inspection Submitted for Approval" : "Draft Saved",
+      description: status === "submitted" 
+        ? `Inspection submitted for ${currentAsset.assetTag} under ${protocol.standardCitation}.`
+        : "Inspection draft saved locally.",
     });
 
     onOpenChange(false);
@@ -123,44 +116,36 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto p-6 bg-card">
+      <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
         <DialogHeader className="border-b pb-3">
-          <div className="flex items-center justify-between">
-            <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-              <ClipboardCheck className="h-5 w-5 text-primary" />
-              Monthly Fire Extinguisher Inspection (IS 2190)
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold">
+              <ClipboardCheck className="h-5 w-5 text-primary shrink-0" />
+              {protocol.protocolTitle}
             </DialogTitle>
-            <Badge 
-              variant="outline" 
-              className={`text-xs uppercase font-mono font-bold ${
-                calculatedResult === "pass" 
-                  ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" 
-                  : "bg-red-500/15 text-red-400 border-red-500/30"
-              }`}
-            >
-              Result: {calculatedResult.toUpperCase()}
+            <Badge variant="outline" className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border-emerald-500/30">
+              {activeJurisdiction.flagEmoji} {activeJurisdiction.ahj.code}
             </Badge>
           </div>
-          <DialogDescription className="text-xs">
-            Complete the mandatory 11-point inspection protocol, attach photo evidence, and provide digital signature.
+          <DialogDescription className="text-xs text-muted-foreground">
+            Perform statutory verification in compliance with <strong>{protocol.codeName}</strong>.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-5 pt-2">
-          {/* Target Asset Selector */}
-          <div className="rounded-lg border p-3 bg-muted/20 space-y-2">
-            <label className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
-              <Flame className="h-4 w-4 text-red-500" /> Target Extinguisher
+        <div className="space-y-4 py-2">
+          {/* Target Asset Selector Card */}
+          <div className="rounded-xl border p-3.5 bg-muted/20 space-y-2">
+            <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
+              Target Extinguisher Asset
             </label>
             <Select value={selectedAssetId} onValueChange={setSelectedAssetId}>
-              <SelectTrigger className="h-9 text-xs">
-                <SelectValue placeholder="Select asset to inspect..." />
+              <SelectTrigger className="bg-background text-xs sm:text-sm font-semibold">
+                <SelectValue placeholder="Select an extinguisher" />
               </SelectTrigger>
               <SelectContent>
                 {filteredAssets.map(a => (
-                  <SelectItem key={a.id} value={a.id}>
-                    <span className="font-mono font-bold text-primary mr-2">[{a.assetTag}]</span>
-                    {a.name} • {a.location.building} ({a.capacity})
+                  <SelectItem key={a.id} value={a.id} className="text-xs">
+                    🏷️ {a.assetTag} - {a.name} ({a.location.building}, {a.location.floor})
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -176,167 +161,71 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
             )}
           </div>
 
-          {/* 11-Point BIS IS 2190 Checklist */}
+          {/* Dynamic 11-Point Region-Specific Checklist */}
           <div className="rounded-xl border p-4 bg-muted/10 space-y-3">
             <div className="flex items-center justify-between border-b pb-2">
               <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Mandatory 11-Point Visual Inspection Protocol
+                Mandatory Inspection Criteria ({protocol.codeName})
               </h4>
-              <span className="text-[10px] text-muted-foreground font-mono">IS 2190:2010 Cl 12.1</span>
+              <span className="text-[10px] text-primary font-mono font-bold">{protocol.standardCitation}</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              {/* Check 1: Asset Presence */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.assetPresence} 
-                  onCheckedChange={(val) => handleCheckboxChange("assetPresence", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">1. Asset Presence Check</span>
-                  <p className="text-[11px] text-muted-foreground">Extinguisher is physically present at its designated location.</p>
-                </div>
-              </label>
+              {protocol.points.map((pt) => {
+                const isChecked = pt.isNegativeCheck 
+                  ? !checklist[pt.fieldKey as keyof InspectionChecklist] 
+                  : !!checklist[pt.fieldKey as keyof InspectionChecklist];
 
-              {/* Check 2: Accessibility */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.accessibility} 
-                  onCheckedChange={(val) => handleCheckboxChange("accessibility", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">2. Accessibility & Clearance</span>
-                  <p className="text-[11px] text-muted-foreground">Unobstructed access with minimum 1-meter clear perimeter.</p>
-                </div>
-              </label>
-
-              {/* Check 3: Pressure Gauge */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.pressureGauge} 
-                  onCheckedChange={(val) => handleCheckboxChange("pressureGauge", !!val)} 
-                  className="mt-0.5"
-                />
-                <div className="flex-1">
-                  <span className="font-semibold block">3. Pressure Gauge in Green Band</span>
-                  <p className="text-[11px] text-muted-foreground">Indicator needle is firmly inside the operable green sector.</p>
-                  <div className="mt-1.5 flex items-center gap-2">
-                    <span className="text-[10px] text-muted-foreground">Gauge Reading (bar):</span>
-                    <Input 
-                      type="number" 
-                      step="0.1" 
-                      value={checklist.pressureValue || 15}
-                      onChange={(e) => setChecklist(p => ({ ...p, pressureValue: parseFloat(e.target.value) || 0 }))}
-                      className="h-6 w-20 text-xs font-mono"
+                return (
+                  <label 
+                    key={pt.id} 
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg border transition-colors cursor-pointer ${
+                      isChecked ? "bg-background/60 hover:bg-background" : "bg-red-500/10 border-red-500/40"
+                    }`}
+                  >
+                    <Checkbox 
+                      checked={isChecked} 
+                      onCheckedChange={(val) => {
+                        const targetValue = pt.isNegativeCheck ? !val : !!val;
+                        handleCheckboxChange(pt.fieldKey as keyof InspectionChecklist, targetValue);
+                      }} 
+                      className="mt-0.5"
                     />
-                  </div>
-                </div>
-              </label>
-
-              {/* Check 4: Safety Pin */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.safetyPin} 
-                  onCheckedChange={(val) => handleCheckboxChange("safetyPin", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">4. Safety Pin Intact</span>
-                  <p className="text-[11px] text-muted-foreground">Metal pull pin is securely seated in the valve lever.</p>
-                </div>
-              </label>
-
-              {/* Check 5: Tamper Seal */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.tamperSeal} 
-                  onCheckedChange={(val) => handleCheckboxChange("tamperSeal", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">5. Tamper Seal Unbroken</span>
-                  <p className="text-[11px] text-muted-foreground">Plastic tamper tie / wire lead seal is unbroken and untampered.</p>
-                </div>
-              </label>
-
-              {/* Check 6: Physical Damage */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={!checklist.physicalDamage} 
-                  onCheckedChange={(val) => handleCheckboxChange("physicalDamage", !val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">6. Physical Damage Free</span>
-                  <p className="text-[11px] text-muted-foreground">No cylinder dents, deep gouges, deformed handles, or nozzle cracks.</p>
-                </div>
-              </label>
-
-              {/* Check 7: Corrosion */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={!checklist.corrosion} 
-                  onCheckedChange={(val) => handleCheckboxChange("corrosion", !val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">7. Corrosion & Rust Free</span>
-                  <p className="text-[11px] text-muted-foreground">No rust or surface oxidation on cylinder body, base ring, or skirt.</p>
-                </div>
-              </label>
-
-              {/* Check 8: Hose Inspection */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.hoseInspection} 
-                  onCheckedChange={(val) => handleCheckboxChange("hoseInspection", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">8. Hose & Horn Integrity</span>
-                  <p className="text-[11px] text-muted-foreground">Discharge hose is pliable, free from dry rot, and nozzle is unobstructed.</p>
-                </div>
-              </label>
-
-              {/* Check 9: Operating Label */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.labelInspection} 
-                  onCheckedChange={(val) => handleCheckboxChange("labelInspection", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">9. Operating Instructions Legible</span>
-                  <p className="text-[11px] text-muted-foreground">PASS instructions label, BIS marking, and hazard pictograms are clear.</p>
-                </div>
-              </label>
-
-              {/* Check 10: Mounting Condition */}
-              <label className="flex items-start gap-2.5 p-2 rounded-lg border bg-background/50 hover:bg-background cursor-pointer">
-                <Checkbox 
-                  checked={checklist.mountingCondition} 
-                  onCheckedChange={(val) => handleCheckboxChange("mountingCondition", !!val)} 
-                  className="mt-0.5"
-                />
-                <div>
-                  <span className="font-semibold block">10. Mounting Bracket Secure</span>
-                  <p className="text-[11px] text-muted-foreground">Wall bracket or stand is firmly anchored at compliant height (1-1.5m).</p>
-                </div>
-              </label>
+                    <div className="flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-semibold text-foreground block">{pt.title}</span>
+                        <span className="text-[9px] font-mono text-slate-400 shrink-0">{pt.codeCitation}</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-snug">{pt.description}</p>
+                      
+                      {pt.fieldKey === "pressureGauge" && (
+                        <div className="mt-2 flex items-center gap-2 pt-1 border-t border-border/40">
+                          <span className="text-[10px] text-muted-foreground font-medium">Pressure Value ({protocol.requiredGaugeUnit}):</span>
+                          <Input 
+                            type="number" 
+                            step="0.1" 
+                            value={checklist.pressureValue || protocol.defaultPressure} 
+                            onChange={(e) => setChecklist(p => ({ ...p, pressureValue: parseFloat(e.target.value) || 0 }))} 
+                            className="h-6 w-24 text-xs font-mono bg-slate-900/60"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </label>
+                );
+              })}
             </div>
 
             {/* Check 11: Observation Notes */}
             <div className="pt-2">
               <label className="text-xs font-semibold text-foreground block mb-1">
-                11. Observation Notes & Defect Findings
+                11. Observation Notes & Defect Findings ({activeJurisdiction.ahj.code})
               </label>
               <Textarea 
                 value={checklist.observationNotes}
                 onChange={(e) => setChecklist(p => ({ ...p, observationNotes: e.target.value }))}
-                placeholder="e.g. Pressure gauge needle centered at 15.0 bar, tamper seal intact, discharge horn unobstructed, bracket secure at 1.2m height. Conforms to BIS IS 2190."
-                className="text-xs h-20 resize-none"
+                placeholder={`e.g. Operating pressure verified normal, pull pin sealed, discharge horn unobstructed, bracket firmly anchored. Conforms to ${protocol.standardCitation} and ${activeJurisdiction.ahj.name}.`}
+                className="text-xs h-20 resize-none placeholder:text-slate-500"
               />
             </div>
           </div>
@@ -358,7 +247,7 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
               type="button" 
               variant="outline" 
               size="sm" 
-              onClick={() => handleSubmit(true)}
+              onClick={() => handleSave("draft")}
               className="text-xs gap-1.5 w-full sm:w-auto"
             >
               <Save className="h-4 w-4" /> Save as Draft
@@ -377,7 +266,7 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
               <Button 
                 type="button" 
                 size="sm" 
-                onClick={() => handleSubmit(false)}
+                onClick={() => handleSave("submitted")}
                 className="bg-primary text-primary-foreground text-xs gap-1.5 font-semibold w-full xs:w-auto"
               >
                 <Send className="h-4 w-4" /> Submit for Approval

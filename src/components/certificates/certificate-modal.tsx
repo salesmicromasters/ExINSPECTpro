@@ -18,7 +18,8 @@ import {
   Building2
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import type { CertificateRecord } from "@/lib/types";
+import { useLocalStore } from "@/lib/store";
+import type { CertificateRecord, SiteLocation } from "@/lib/types";
 
 interface CertificateModalProps {
   certificate: CertificateRecord | null;
@@ -47,6 +48,12 @@ export function CertificateModal({ certificate, open, onOpenChange }: Certificat
     }, 1200);
   };
 
+  const { activeJurisdiction, sites } = useLocalStore();
+  const targetSite = sites.find((s: SiteLocation) => s.id === certificate.site || s.name === certificate.site);
+  const ahjBadge = targetSite?.ahjName || activeJurisdiction.ahj.name;
+  const ahjCode = targetSite?.ahjCode || activeJurisdiction.ahj.code;
+  const standardText = targetSite?.primaryStandard || certificate.complianceStandard || activeJurisdiction.primaryStandardCode;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto p-3.5 sm:p-6 bg-card">
@@ -54,10 +61,10 @@ export function CertificateModal({ certificate, open, onOpenChange }: Certificat
           <div>
             <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold">
               <Award className="h-5 w-5 text-yellow-400 shrink-0" />
-              Statutory Fire Compliance Certificate
+              Statutory Fire Compliance Certificate ({ahjCode})
             </DialogTitle>
             <DialogDescription className="text-xs">
-              Official certificate issued under BIS IS 2190:2010 / IS 15683 and PESO.
+              Official certificate issued under {standardText} & {ahjBadge}.
             </DialogDescription>
           </div>
 
@@ -103,9 +110,11 @@ export function CertificateModal({ certificate, open, onOpenChange }: Certificat
                   Ex-INSPECT PRO SAFETY SYSTEMS
                 </h2>
                 <p className="text-[11px] sm:text-xs text-slate-600 font-sans uppercase tracking-wider font-semibold">
-                  Department of Fire Engineering & Compliance
+                  Department of Fire Engineering & Statutory Compliance
                 </p>
-                <p className="text-[9px] sm:text-[10px] text-slate-500 font-mono">Accredited by BIS & PESO</p>
+                <p className="text-[9px] sm:text-[10px] text-slate-500 font-mono">
+                  Accredited by: {ahjBadge}
+                </p>
               </div>
             </div>
 
@@ -124,7 +133,7 @@ export function CertificateModal({ certificate, open, onOpenChange }: Certificat
               {certificate.type === "hydro_test" && "Hydrostatic Pressure Test Certificate"}
             </h3>
             <p className="text-xs text-slate-600 italic">
-              Conforming to Standard: <strong className="text-slate-900 font-mono">{certificate.complianceStandard}</strong>
+              Conforming to Standard: <strong className="text-slate-900 font-mono">{standardText}</strong>
             </p>
           </div>
 

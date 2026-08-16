@@ -51,7 +51,7 @@ export function FacilityModuleContainer({
   subModules,
 }: FacilityModuleContainerProps) {
   const { currentRole } = useRole();
-  const { filteredFacilitySubmissions } = useLocalStore();
+  const { filteredFacilitySubmissions, activeJurisdiction } = useLocalStore();
 
   const defaultMode = currentRole === "technician" ? "form" : "submissions";
   const [viewMode, setViewMode] = useState<"submissions" | "form" | "grid">(defaultMode);
@@ -82,12 +82,15 @@ export function FacilityModuleContainer({
       {/* Module Title Header & View Switcher */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.08]">
         <div className="space-y-1">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-xl sm:text-2xl font-bold font-headline text-white tracking-tight">
               {moduleTitle}
             </h2>
             <span className="apple-pill bg-blue-500/10 text-blue-400 border-blue-500/25 uppercase font-mono text-[11px] font-bold">
               {moduleType}
+            </span>
+            <span className="apple-pill bg-emerald-500/10 text-emerald-300 border-emerald-500/30 text-xs font-semibold">
+              {activeJurisdiction.flagEmoji} {activeJurisdiction.country} • {activeJurisdiction.ahj.code}
             </span>
           </div>
           <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">

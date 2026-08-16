@@ -37,13 +37,25 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useRole } from "@/context/role-context";
 import { useLocalStore } from "@/lib/store";
 import { USER_ROLES, UserRole } from "@/lib/roles";
+import { GLOBAL_JURISDICTIONS } from "@/lib/jurisdictions";
 import { NotificationCenter } from "@/components/notifications/notification-center";
 import { QRScannerModal } from "@/components/qr/qr-scanner-modal";
 import { useToast } from "@/hooks/use-toast";
 
 export function AppHeader() {
   const { currentRole, setRole, roleConfig } = useRole();
-  const { selectedSite, setSelectedSite, sites, isOffline, toggleOfflineMode, offlineQueueCount, resetToDemoDefaults } = useLocalStore();
+  const { 
+    selectedSite, 
+    setSelectedSite, 
+    sites, 
+    isOffline, 
+    toggleOfflineMode, 
+    offlineQueueCount, 
+    resetToDemoDefaults,
+    activeJurisdictionId,
+    setActiveJurisdiction,
+    activeJurisdiction
+  } = useLocalStore();
   const [qrScannerOpen, setQrScannerOpen] = useState(false);
   const { toast } = useToast();
 
@@ -58,32 +70,62 @@ export function AppHeader() {
   const handleReset = () => {
     resetToDemoDefaults();
     toast({
-      title: "Demo Data Reset",
-      description: "Local database restored to fresh initial state with sample sites and extinguishers.",
+      title: "Data Reset Complete",
+      description: "Local data restored to statutory demo defaults.",
     });
   };
 
   return (
     <>
-      <header className="sticky top-0 z-20 flex h-14 sm:h-16 lg:h-18 items-center gap-1.5 sm:gap-3 border-b border-white/[0.08] bg-[#05070D]/85 px-2.5 sm:px-4 lg:px-7 backdrop-blur-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)] w-full max-w-full min-w-0">
-        <div className="md:hidden shrink-0">
+      <header className="sticky top-0 z-30 flex h-14 sm:h-16 items-center gap-2 sm:gap-4 border-b border-white/[0.08] bg-[#0A0D14]/80 px-3 sm:px-6 backdrop-blur-2xl transition-all w-full min-w-0 max-w-full overflow-x-hidden">
+        {/* Mobile Hamburger Sidebar Trigger */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <SidebarTrigger />
         </div>
 
-        {/* Site Switcher */}
+        {/* Site Switcher with Flags */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
           <div className="h-8 w-8 rounded-xl bg-blue-500/10 border border-blue-500/20 hidden md:flex items-center justify-center text-blue-400 shrink-0">
             <Building2 className="h-4 w-4" />
           </div>
           <Select value={selectedSite} onValueChange={setSelectedSite}>
-            <SelectTrigger className="h-8 sm:h-9 text-xs sm:text-sm font-medium w-[125px] xs:w-[150px] sm:w-[220px] md:w-[250px] bg-white/[0.04] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] rounded-xl shadow-xs transition-all truncate">
+            <SelectTrigger className="h-8 sm:h-9 text-xs sm:text-sm font-medium w-[135px] xs:w-[160px] sm:w-[220px] md:w-[260px] bg-white/[0.04] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] rounded-xl shadow-xs transition-all truncate">
               <SelectValue placeholder="Facility Site" />
             </SelectTrigger>
             <SelectContent className="text-xs sm:text-sm bg-[#0B0E17] border-white/[0.1] backdrop-blur-xl max-w-[95vw]">
-              <SelectItem value="ALL">🌐 Multi-Site Global Overview</SelectItem>
-              {sites.map(s => (
-                <SelectItem key={s.id} value={s.id}>
-                  🏢 {s.name} ({s.code})
+              <SelectItem value="ALL">🌐 All Sites ({activeJurisdiction.flagEmoji} {activeJurisdiction.country})</SelectItem>
+              {sites.map(s => {
+                const flag = s.countryCode === 'USA' ? '🇺🇸' : s.countryCode === 'GBR' ? '🇬🇧' : s.countryCode === 'ARE' ? '🇦🇪' : s.countryCode === 'AUS' ? '🇦🇺' : '🇮🇳';
+                return (
+                  <SelectItem key={s.id} value={s.id}>
+                    {flag} {s.name} ({s.code})
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Dedicated Region / AHJ Standard Pill Switcher */}
+        <div className="hidden lg:flex items-center">
+          <Select value={activeJurisdictionId} onValueChange={setActiveJurisdiction}>
+            <SelectTrigger className="h-8 text-xs font-semibold bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/15 rounded-xl px-2.5 shadow-xs">
+              <span className="flex items-center gap-1.5 truncate">
+                <span>{activeJurisdiction.flagEmoji}</span>
+                <span className="font-bold">{activeJurisdiction.country}</span>
+                <span className="text-emerald-400/70 font-mono text-[10px]">({activeJurisdiction.ahj.code})</span>
+              </span>
+            </SelectTrigger>
+            <SelectContent className="text-xs bg-[#0B0E17] border-white/[0.1] backdrop-blur-xl">
+              {GLOBAL_JURISDICTIONS.map(j => (
+                <SelectItem key={j.id} value={j.id} className="text-xs py-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">{j.flagEmoji}</span>
+                    <div>
+                      <span className="font-semibold text-white block">{j.country} — {j.provinceOrState}</span>
+                      <span className="text-[10px] text-emerald-400 font-mono">{j.ahj.code} • {j.primaryStandardCode}</span>
+                    </div>
+                  </div>
                 </SelectItem>
               ))}
             </SelectContent>

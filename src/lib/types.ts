@@ -50,6 +50,11 @@ export interface AssetPhoto {
 
 export interface AssetLocation {
   country: string;
+  countryCode?: string;
+  stateOrProvince?: string;
+  countyOrDistrict?: string;
+  jurisdictionId?: string;
+  ahjCode?: string;
   city: string;
   facility: string;
   siteId: string;
@@ -270,8 +275,16 @@ export interface SiteLocation {
   id: string;
   name: string;
   code: string;
+  country: string;
+  countryCode: string;
+  stateOrProvince: string;
+  countyOrDistrict: string;
   city: string;
-  state: string;
+  state: string; // for backward compatibility
+  jurisdictionId: string;
+  ahjName: string;
+  ahjCode: string;
+  primaryStandard: string;
   buildings: string[];
 }
 
@@ -329,5 +342,75 @@ export interface FacilityChecklistSubmission {
     hasDefects: boolean;
     defectSummary?: string;
   };
+}
+
+export interface AHJProfile {
+  id: string;
+  code: string;
+  name: string;
+  jurisdictionLevel: 'national' | 'state' | 'county' | 'municipal';
+  country: string;
+  countryCode: string;
+  stateOrProvince: string;
+  countyOrDistrict?: string;
+  city?: string;
+  chiefOfficer: string;
+  headquarters: string;
+  officialPortal: string;
+  emergencyContact: string;
+  primaryFireCode: string;
+  codeEdition: string;
+  statutoryAuditCycle: 'annual' | 'bi-annual' | 'quarterly';
+  filingRequirement: string;
+  penaltyClause: string;
+  mandatoryRetrofits?: string[];
+  sealBadgeText: string;
+}
+
+export interface ComplianceClause {
+  clause: string;
+  title: string;
+  requirement: string;
+  status: 'Compliant' | 'Attention Needed' | 'Critical';
+  score: string;
+  penaltyRisk: string;
+  lastAuditedDate?: string;
+}
+
+export interface JurisdictionRule {
+  id: string;
+  name: string;
+  country: string;
+  countryCode: string;
+  region: string;
+  provinceOrState: string;
+  countyOrDistrict?: string;
+  flagEmoji: string;
+  primaryStandardCode: string;
+  primaryStandardTitle: string;
+  currentEdition: string;
+  lastAmendedDate: string;
+  ahj: AHJProfile;
+  hydroTestIntervalYears: number;
+  hydroTestPressureBar: number;
+  visualInspectionFrequency: string;
+  annualMaintenanceRequired: boolean;
+  tamperSealRequired: boolean;
+  barcodingMandate: boolean;
+  clauses: ComplianceClause[];
+  officialGazetteReference: string;
+}
+
+export interface LiveStandardsSyncResult {
+  jurisdictionId: string;
+  jurisdictionName: string;
+  countryCode: string;
+  syncedAt: string;
+  latestEdition: string;
+  amendmentNumber: string;
+  regulatoryBulletin: string;
+  rulesAppliedCount: number;
+  complianceDeltaPercent: number;
+  status: 'synced' | 'up-to-date' | 'amendment-applied';
 }
 
