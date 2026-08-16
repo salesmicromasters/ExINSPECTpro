@@ -30,6 +30,7 @@ import { useLocalStore } from "@/lib/store";
 import { useRole } from "@/context/role-context";
 import { useToast } from "@/hooks/use-toast";
 import { getAudioFeedback } from "@/app/actions";
+import { getChecklistHints } from "@/lib/checklist-hints";
 import type { ChecklistItem, FacilityModuleType } from "@/lib/types";
 
 interface SubModuleOption {
@@ -410,6 +411,7 @@ export function FacilityChecklistForm({
               const checked = isItemChecked(item.id);
               const audioObj = itemAudio[item.id];
               const photoObj = itemPhotos[item.id];
+              const hints = getChecklistHints(item);
 
               return (
                 <div
@@ -426,15 +428,18 @@ export function FacilityChecklistForm({
                         onCheckedChange={() => handleCheckboxToggle(item.id)}
                         className="mt-1 h-5 w-5 rounded-md border-border data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
                       />
-                      <div>
+                      <div className="space-y-1">
                         <Label
                           htmlFor={item.id}
                           className="text-sm sm:text-base font-semibold text-white cursor-pointer leading-snug block"
                         >
                           {item.label}
                         </Label>
-                        <span className="text-xs text-slate-400 mt-1 block">
-                          {checked ? "Status: Normal / Compliant" : "Status: Defect / Non-Compliant"}
+                        <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed font-normal">
+                          💡 <span className="text-slate-300 font-medium">Guidance:</span> {hints.guidance}
+                        </p>
+                        <span className={`text-[11px] font-mono font-medium block pt-0.5 ${checked ? "text-emerald-400" : "text-red-400"}`}>
+                          {checked ? "✓ Verified Normal / Compliant" : "⚠ Defect / Non-Compliant Flagged"}
                         </span>
                       </div>
                     </div>
@@ -443,7 +448,7 @@ export function FacilityChecklistForm({
                       type="button"
                       variant={checked ? "outline" : "destructive"}
                       size="sm"
-                      className={`h-8 px-3 text-xs font-bold rounded-lg ${
+                      className={`h-8 px-3 text-xs font-bold rounded-lg shrink-0 ${
                         checked 
                           ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20" 
                           : "bg-red-600 text-white font-bold"
@@ -462,10 +467,10 @@ export function FacilityChecklistForm({
                       </Label>
                       <Input
                         id={`val-${item.id}`}
-                        placeholder="e.g. 24.5 V / 6.2 bar / 80%"
+                        placeholder={hints.valuePlaceholder}
                         value={itemValues[item.id] || ""}
                         onChange={(e) => setItemValues((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl"
+                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl placeholder:text-slate-500"
                       />
                     </div>
 
@@ -475,10 +480,10 @@ export function FacilityChecklistForm({
                       </Label>
                       <Input
                         id={`note-${item.id}`}
-                        placeholder="Add field observation or comments..."
+                        placeholder={hints.notesPlaceholder}
                         value={audioObj?.english || itemNotes[item.id] || ""}
                         onChange={(e) => setItemNotes((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl"
+                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl placeholder:text-slate-500"
                       />
                     </div>
                   </div>

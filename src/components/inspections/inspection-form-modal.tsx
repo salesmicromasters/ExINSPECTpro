@@ -335,8 +335,8 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
               <Textarea 
                 value={checklist.observationNotes}
                 onChange={(e) => setChecklist(p => ({ ...p, observationNotes: e.target.value }))}
-                placeholder="Enter any additional observations, corrective actions taken, or maintenance recommendations..."
-                className="text-xs h-18 resize-none"
+                placeholder="e.g. Pressure gauge needle centered at 15.0 bar, tamper seal intact, discharge horn unobstructed, bracket secure at 1.2m height. Conforms to BIS IS 2190."
+                className="text-xs h-20 resize-none"
               />
             </div>
           </div>
