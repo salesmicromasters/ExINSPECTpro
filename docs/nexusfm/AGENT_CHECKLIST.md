@@ -22,8 +22,8 @@ Update checkboxes live as work progresses: `[ ]` Pending · `[/]` In Progress ·
 - [x] Author migration & seed runner scripts (`scripts/migrate.mjs`, `scripts/seed.mjs`) — ready for `pg` + `DATABASE_URL`
 - [x] Run live migration + seed against PostgreSQL 19 (`nexusfm_ai`)
 - [x] Install `pg` + `@types/pg`, add `src/lib/db/pool.ts`, and wire `/api/health` readiness endpoint
-- [ ] Mount real Auth session middleware + RBAC/SoD guard helpers across `/api/v1/*`
-- [ ] Remove `ignoreBuildErrors` and `ignoreDuringBuilds` from `next.config.ts` and resolve all lint/TS errors
+- [x] Mount real Auth session middleware + RBAC/SoD guard helpers across `/api/v1/*` (`src/lib/auth/session.ts`, `src/lib/auth/rbac.ts`, `src/app/api/v1/auth/*`, `scripts/seed-users.mjs`, `src/server/modules/audit/audit-service.ts`)
+- [x] Remove `ignoreBuildErrors` and `ignoreDuringBuilds` from `next.config.ts` and resolve all lint/TS errors (strict `next build` passed cleanly!)
 
 ## Phase 1 — Generic Estate, Asset Registry & Extension Framework
 - [ ] Implement `src/server/modules/estate/` + `/api/v1/estate/*` (enterprise → portfolio → site → building → floor → space + outdoor)
