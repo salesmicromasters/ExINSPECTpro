@@ -32,6 +32,8 @@ import { useToast } from "@/hooks/use-toast";
 import { getAudioFeedback } from "@/app/actions";
 import { getChecklistHints } from "@/lib/checklist-hints";
 import { getRegionalChecklistItems } from "@/lib/jurisdiction-checklists";
+import { LOCAL_LANGUAGES } from "@/lib/languages";
+import { useSpeechRecognition } from "@/hooks/use-speech-recognition";
 import type { ChecklistItem, FacilityModuleType } from "@/lib/types";
 
 interface SubModuleOption {
@@ -56,13 +58,7 @@ interface FacilityChecklistFormProps {
   onSubmissionSuccess?: () => void;
 }
 
-const SUPPORTED_LANGUAGES = [
-  { code: "en-US", name: "English (US)" },
-  { code: "hi-IN", name: "Hindi (हिंदी)" },
-  { code: "te-IN", name: "Telugu (తెలుగు)" },
-  { code: "ta-IN", name: "Tamil (தமிழ்)" },
-  { code: "kn-IN", name: "Kannada (ಕನ್ನಡ)" },
-];
+// Languages sourced from shared LOCAL_LANGUAGES config
 
 export function FacilityChecklistForm({
   moduleType,
@@ -94,10 +90,23 @@ export function FacilityChecklistForm({
 
   // Audio recording state
   const [isRecording, setIsRecording] = useState<string | null>(null);
-  const [selectedLanguage, setSelectedLanguage] = useState(SUPPORTED_LANGUAGES[0].code);
+  const [selectedLanguage, setSelectedLanguage] = useState(LOCAL_LANGUAGES[0].value);
   const [isProcessingAudio, setIsProcessingAudio] = useState<string | null>(null);
+  const [dictatingItemId, setDictatingItemId] = useState<string | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
+
+  const { isRecording: isDictating, toggleRecording: toggleDictation } = useSpeechRecognition({
+    language: selectedLanguage,
+    onTranscript: (transcript) => {
+      if (!dictatingItemId) return;
+      setItemNotes((prev) => ({
+        ...prev,
+        [dictatingItemId]: (prev[dictatingItemId] ? `${prev[dictatingItemId]} ${transcript}` : transcript).trim(),
+      }));
+      setDictatingItemId(null);
+    },
+  });
 
   // Find active submodule
   const currentSubModule = subModules.find((sm) => sm.id === activeSubModuleId) || subModules[0];
@@ -396,8 +405,8 @@ export function FacilityChecklistForm({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="text-sm bg-[#0B0E17] border-white/[0.1]">
-                  {SUPPORTED_LANGUAGES.map((l) => (
-                    <SelectItem key={l.code} value={l.code}>{l.name}</SelectItem>
+                  {LOCAL_LANGUAGES.map((l) => (
+                    <SelectItem key={l.value} value={l.value}>{l.label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -496,13 +505,28 @@ export function FacilityChecklistForm({
                       <Label htmlFor={`note-${item.id}`} className="text-xs font-medium text-slate-300 mb-1 block">
                         Observation Notes:
                       </Label>
-                      <Input
-                        id={`note-${item.id}`}
-                        placeholder={hints.notesPlaceholder}
-                        value={audioObj?.english || itemNotes[item.id] || ""}
-                        onChange={(e) => setItemNotes((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                        className="h-10 text-sm bg-slate-900/60 border-border rounded-xl placeholder:text-slate-500"
-                      />
+                      <div className="relative flex items-center">
+                        <Input
+                          id={`note-${item.id}`}
+                          placeholder={hints.notesPlaceholder}
+                          value={audioObj?.english || itemNotes[item.id] || ""}
+                          onChange={(e) => setItemNotes((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                          className="h-10 text-sm bg-slate-900/60 border-border rounded-xl placeholder:text-slate-500 pr-10"
+                        />
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant={isDictating && dictatingItemId === item.id ? "destructive" : "ghost"}
+                          className="absolute right-1 h-8 w-8 text-slate-400 hover:text-white"
+                          title="Dictate note in selected local language"
+                          onClick={() => {
+                            setDictatingItemId(item.id);
+                            toggleDictation();
+                          }}
+                        >
+                          <Mic className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
                     </div>
                   </div>
 

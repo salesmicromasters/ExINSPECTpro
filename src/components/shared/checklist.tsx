@@ -8,6 +8,7 @@ import { Camera, Mic, Trash2, Play, Square, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getAudioFeedback } from "@/app/actions";
+import { LOCAL_LANGUAGES } from "@/lib/languages";
 import { useToast } from "@/hooks/use-toast";
 import type { ChecklistItem } from "@/lib/types";
 
@@ -15,13 +16,7 @@ interface ChecklistProps {
   items: ChecklistItem[];
 }
 
-const supportedLanguages = [
-  { code: "en-US", name: "English (US)" },
-  { code: "hi-IN", name: "Hindi" },
-  { code: "te-IN", name: "Telugu" },
-  { code: "ta-IN", name: "Tamil" },
-  { code: "ar-SA", name: "Arabic" },
-];
+// Languages sourced from shared LOCAL_LANGUAGES config
 
 export function Checklist({ items }: ChecklistProps) {
   const { toast } = useToast();
@@ -29,7 +24,7 @@ export function Checklist({ items }: ChecklistProps) {
   const [photos, setPhotos] = useState<Record<string, string | null>>({});
   const [audio, setAudio] = useState<Record<string, { url: string; native: string; english: string } | null>>({});
   const [isRecording, setIsRecording] = useState<string | null>(null);
-  const [selectedLanguage, setSelectedLanguage] = useState(supportedLanguages[0].code);
+  const [selectedLanguage, setSelectedLanguage] = useState(LOCAL_LANGUAGES[0].value);
   const [isProcessing, setIsProcessing] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -120,8 +115,8 @@ export function Checklist({ items }: ChecklistProps) {
                 <SelectValue placeholder="Select language" />
             </SelectTrigger>
             <SelectContent>
-                {supportedLanguages.map(lang => (
-                    <SelectItem key={lang.code} value={lang.code}>{lang.name}</SelectItem>
+                {LOCAL_LANGUAGES.map(lang => (
+                    <SelectItem key={lang.value} value={lang.value}>{lang.label}</SelectItem>
                 ))}
             </SelectContent>
         </Select>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { LocalLanguageTextarea } from "@/components/shared/local-language-textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -54,7 +54,8 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
     hoseInspection: true,
     labelInspection: true,
     mountingCondition: true,
-    observationNotes: ""
+    observationNotes: "",
+    observationLanguage: "en-IN"
   });
 
   const protocol = getExtinguisherInspectionProtocol(activeJurisdiction);
@@ -239,11 +240,13 @@ export function InspectionFormModal({ asset: initialAsset, open, onOpenChange }:
               <label className="text-xs font-semibold text-foreground block mb-1">
                 11. Observation Notes & Defect Findings ({activeJurisdiction.ahj.code})
               </label>
-              <Textarea 
+              <LocalLanguageTextarea
                 value={checklist.observationNotes}
-                onChange={(e) => setChecklist(p => ({ ...p, observationNotes: e.target.value }))}
+                onChange={(val) => setChecklist(p => ({ ...p, observationNotes: val }))}
+                language={checklist.observationLanguage || "en-IN"}
+                onLanguageChange={(lang) => setChecklist(p => ({ ...p, observationLanguage: lang }))}
                 placeholder={`e.g. Operating pressure verified normal, pull pin sealed, discharge horn unobstructed, bracket firmly anchored. Conforms to ${protocol.standardCitation} and ${activeJurisdiction.ahj.name}.`}
-                className="text-xs h-20 resize-none placeholder:text-slate-500"
+                className="text-xs h-24 resize-none placeholder:text-slate-500"
               />
             </div>
           </div>

@@ -119,6 +119,7 @@ export interface InspectionChecklist {
   labelInspection: boolean;
   mountingCondition: boolean;
   observationNotes: string;
+  observationLanguage?: string;
 }
 
 export type InspectionStatus = 

@@ -5,7 +5,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, XCircle, ShieldCheck, FileCheck, Flame, Camera, PenTool } from "lucide-react";
+import { CheckCircle2, XCircle, ShieldCheck, FileCheck, Flame, Camera, PenTool, Languages } from "lucide-react";
+import { getLanguageLabel } from "@/lib/languages";
 import { useLocalStore } from "@/lib/store";
 import { useRole } from "@/context/role-context";
 import { useToast } from "@/hooks/use-toast";
@@ -89,9 +90,17 @@ export function InspectionApprovalModal({ inspection, open, onOpenChange }: Insp
 
           {/* Checklist Summary */}
           <div className="rounded-lg border p-4 bg-muted/10 space-y-2 text-xs">
-            <h5 className="font-bold text-foreground uppercase tracking-wider text-[11px]">
-              Technician Observation Notes
-            </h5>
+            <div className="flex items-center justify-between gap-2">
+              <h5 className="font-bold text-foreground uppercase tracking-wider text-[11px]">
+                Technician Observation Notes
+              </h5>
+              {inspection.checklist.observationLanguage && (
+                <Badge variant="outline" className="text-[10px] gap-1 font-normal">
+                  <Languages className="h-3 w-3 text-primary" />
+                  {getLanguageLabel(inspection.checklist.observationLanguage)}
+                </Badge>
+              )}
+            </div>
             <p className="p-2.5 rounded bg-background border text-muted-foreground italic">
               &quot;{inspection.checklist.observationNotes || "No notes logged."}&quot;
             </p>

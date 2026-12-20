@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+import { LocalLanguageTextarea } from "@/components/shared/local-language-textarea";
 import { useLocalStore } from "@/lib/store";
 import { useRole } from "@/context/role-context";
 import { useToast } from "@/hooks/use-toast";
@@ -47,6 +47,7 @@ export default function HydroTestPage() {
   const [testedByVendor, setTestedByVendor] = useState("Ceasefire Authorized Hydro Station (PESO Reg)");
   const [certifiedInspector, setCertifiedInspector] = useState("Er. Ramesh Kulkarni (PESO Reg #HY-8812)");
   const [notes, setNotes] = useState("Passed hydrostatic stretch test. Zero permanent volumetric expansion.");
+  const [notesLanguage, setNotesLanguage] = useState("en-IN");
 
   const overdueHydroAssets = filteredAssets.filter(a => {
     if (!a.nextHydroTestDue) return false;
@@ -378,10 +379,12 @@ export default function HydroTestPage() {
 
             <div>
               <label className="text-xs font-medium">Inspector Test Observations & Notes</label>
-              <Textarea 
-                value={notes} 
-                onChange={(e) => setNotes(e.target.value)} 
-                className="text-xs h-16 resize-none mt-1" 
+              <LocalLanguageTextarea
+                value={notes}
+                onChange={setNotes}
+                language={notesLanguage}
+                onLanguageChange={setNotesLanguage}
+                className="text-xs h-20 resize-none mt-1"
               />
             </div>
 
